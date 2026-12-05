@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5LXCBNQ3');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Tax Control Triangle — Three Ways Your Savings Get Taxed</title>
+  <meta name="description" content="The tax control triangle: taxable, tax-deferred, and tax-free accounts — and how drawing from all three corners cuts the worked example's $180,000 retirement income tax bill from 17% to 7%." />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BRBDZ471ZV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-BRBDZ471ZV');
+  </script>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #111111;
+      --muted-color: #555555;
+      --line-color: #dddddd;
+      --green: #188038;
+      --red: #e11d1d;
+      --later: #6b7280;
+      --tri-fill: #eef2f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      max-width: 1020px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      font-size: 17px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    h2 {
+      margin-top: 40px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .prose p {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .prose ul {
+      margin: 12px 0 0 22px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .prose li + li {
+      margin-top: 8px;
+    }
+
+    .diagram-scroll {
+      margin-top: 28px;
+      overflow-x: auto;
+    }
+
+    .diagram-scroll svg {
+      display: block;
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+    }
+
+    .diagram-scroll text {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .table-scroll {
+      margin-top: 20px;
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 560px;
+    }
+
+    th {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      text-align: left;
+      vertical-align: bottom;
+      padding: 10px 12px;
+      border-bottom: 2px solid #333333;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line-color);
+      font-size: 15px;
+      vertical-align: middle;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    tr.scenario td {
+      background-color: var(--tri-fill);
+      font-weight: 700;
+      border-bottom: 1px solid #bbbbbb;
+    }
+
+    tr.total td {
+      font-weight: 700;
+      border-top: 2px solid #333333;
+      border-bottom: 2px solid #333333;
+    }
+
+    .savings {
+      margin-top: 18px;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .footnote {
+      margin-top: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted-color);
+    }
+
+    .source {
+      margin-top: 24px;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted-color);
+    }
+
+    .source-note {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted-color);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 28px 12px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+
+    /* Fixed breadcrumb bar (site-wide): 25px, full width, above content.
+       The bar scrolls horizontally on narrow screens; the page itself
+       never gains horizontal overflow. */
+    .breadcrumb-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 25px; z-index: 100;
+      display: flex; align-items: center; gap: 8px; padding: 0 12px;
+      overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+      background: #fff; border-bottom: 1px solid #ddd;
+      font-size: 12px; line-height: 25px;
+    }
+    .breadcrumb-bar::-webkit-scrollbar { display: none; }
+    .breadcrumb-bar a { color: #234f86; text-underline-offset: .17em; }
+    .breadcrumb-bar a:hover { color: #102f58; }
+    .breadcrumb-bar a:focus-visible { outline: 2px solid #234f86; outline-offset: 2px; }
+
+    /* Curtains wipe transition (vanilla, JS-only). Without JS the overlay
+       stays hidden and navigation is plain. Transform-only panels
+       (composited); the curtain sits above the breadcrumb bar. */
+    .wipe { position: fixed; inset: 0; z-index: 200; display: flex; pointer-events: none; visibility: hidden; transition: visibility 0s linear 480ms; }
+    .wipe-panel { flex: 1; background: #111; transform: translateY(-120%) skewY(12deg); transition: transform 350ms ease; height: calc(100% + 14.2vw); margin-top: -7.1vw; }
+    .wipe-panel:nth-child(2) { transition-delay: 60ms; }
+    .wipe-panel:nth-child(3) { transition-delay: 120ms; }
+    .wipe.cover { visibility: visible; transition: none; }
+    .wipe.cover .wipe-panel { transform: translateY(0) skewY(12deg); }
+    html.wipe-in .wipe { visibility: visible; }
+    html.wipe-in .wipe-panel { transform: translateY(0) skewY(12deg); }
+    @media (prefers-reduced-motion: reduce) {
+      .wipe-panel { transition: none; }
+    }
+  </style>
+
+  <script>
+    // Wipe arrival: if the previous page set the flag, start covered; the
+    // main script at the end of <body> lifts the curtain once ready.
+    // The flag is consumed on every load; reduced motion skips the cover.
+    try {
+      if (sessionStorage.getItem("bm-wipe") === "1") {
+        sessionStorage.removeItem("bm-wipe");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("wipe-in");
+        }
+      }
+    } catch (e) { /* storage unavailable — plain load, no wipe */ }
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LXCBNQ3"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+<div class="wipe" aria-hidden="true"><div class="wipe-panel"></div><div class="wipe-panel"></div><div class="wipe-panel"></div></div>
+<nav class="breadcrumb-bar" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Finance</span><span aria-hidden="true">/</span><span>Stocks</span><span aria-hidden="true">/</span><span aria-current="page">Tax Control Triangle</span></nav>
+
+  <main class="page">
+    <h1>The Tax Control Triangle</h1>
+    <p class="subtitle">Three buckets, three tax treatments — and the one choice the IRS leaves to you.</p>
+
+    <div class="diagram-scroll">
+      <svg viewBox="0 0 920 720" role="img" aria-label="Diagram of the tax control triangle: three account buckets around a triangle of investors, divided by a dashed control line. Above the line, investors control which bucket income comes from; below it, the IRS controls the code, brackets, and rates.">
+        <title>The Tax Control Triangle diagram</title>
+        <defs>
+          <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#333333"></path>
+          </marker>
+          <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#188038"></path>
+          </marker>
+          <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#e11d1d"></path>
+          </marker>
+          <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"></path>
+          </marker>
+        </defs>
+
+        <!-- Triangle -->
+        <polygon points="460,230 225,495 695,495" fill="#eef2f7" stroke="#333333" stroke-width="2"></polygon>
+
+        <!-- Investors inside the triangle -->
+        <text x="460" y="266" text-anchor="middle" font-size="17" font-weight="700" fill="#111111">Investors</text>
+        <g stroke="#333333" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <circle cx="432" cy="292" r="8" fill="#333333" stroke="none"></circle>
+          <path d="M432,302 L432,326 M418,312 L446,312 M432,326 L422,344 M432,326 L442,344"></path>
+          <circle cx="488" cy="292" r="8" fill="#333333" stroke="none"></circle>
+          <path d="M488,302 L488,326 M474,312 L502,312 M488,326 L478,344 M488,326 L498,344"></path>
+        </g>
+
+        <!-- Annotation beside the triangle -->
+        <line x1="545" y1="320" x2="700" y2="315" stroke="#555555" stroke-width="1.5"></line>
+        <text x="710" y="302" font-size="14" fill="#111111">Family needs</text>
+        <text x="710" y="322" font-size="14" fill="#111111">$180k/year to</text>
+        <text x="710" y="342" font-size="14" fill="#111111">supplement income</text>
+
+        <!-- Control line -->
+        <line x1="30" y1="420" x2="890" y2="420" stroke="#555555" stroke-width="1.5" stroke-dasharray="8 6"></line>
+        <text x="35" y="405" font-size="15" font-weight="700" fill="#111111">Control</text>
+        <text x="170" y="405" font-size="14" fill="#111111">We do</text>
+        <text x="35" y="445" font-size="14" fill="#111111">IRS does</text>
+        <text x="35" y="468" font-size="14" fill="#111111">1. Code</text>
+        <text x="35" y="486" font-size="14" fill="#111111">2. Bracket</text>
+        <text x="35" y="504" font-size="14" fill="#111111">3. Rate</text>
+
+        <!-- Top circle: tax-free -->
+        <circle cx="460" cy="105" r="74" fill="#ffffff" stroke="#188038" stroke-width="3"></circle>
+        <text x="460" y="82" text-anchor="middle" font-size="15" fill="#111111">Roth</text>
+        <text x="460" y="102" text-anchor="middle" font-size="15" fill="#111111">529</text>
+        <text x="460" y="122" text-anchor="middle" font-size="15" fill="#111111">SDLI</text>
+        <text x="460" y="142" text-anchor="middle" font-size="15" fill="#111111">Muni</text>
+        <text x="40" y="112" font-size="18" font-weight="700" fill="#188038">TAX ME NEVER AGAIN</text>
+
+        <!-- Top paycheck arrow with Taxes branch -->
+        <line x1="880" y1="105" x2="540" y2="105" stroke="#333333" stroke-width="2" marker-end="url(#arr-dark)"></line>
+        <text x="705" y="92" text-anchor="middle" font-size="14" fill="#111111">Paycheck</text>
+        <line x1="650" y1="105" x2="650" y2="50" stroke="#333333" stroke-width="2" marker-end="url(#arr-dark)"></line>
+        <text x="662" y="64" font-size="13" fill="#111111">Taxes</text>
+
+        <!-- Down arrow to apex -->
+        <line x1="460" y1="184" x2="460" y2="224" stroke="#188038" stroke-width="2.5" marker-end="url(#arr-green)"></line>
+        <text x="474" y="210" font-size="13" font-weight="700" fill="#188038">0% Tax</text>
+
+        <!-- Bottom-left circle: taxable -->
+        <circle cx="200" cy="560" r="82" fill="#ffffff" stroke="#e11d1d" stroke-width="3"></circle>
+        <text x="200" y="522" text-anchor="middle" font-size="13.5" fill="#111111">Checking</text>
+        <text x="200" y="540" text-anchor="middle" font-size="13.5" fill="#111111">Savings</text>
+        <text x="200" y="558" text-anchor="middle" font-size="13.5" fill="#111111">Stocks</text>
+        <text x="200" y="576" text-anchor="middle" font-size="13.5" fill="#111111">Bonds</text>
+        <text x="200" y="594" text-anchor="middle" font-size="13.5" fill="#111111">Mutual Funds</text>
+        <text x="200" y="612" text-anchor="middle" font-size="13.5" fill="#111111">CDs</text>
+        <text x="15" y="592" font-size="16" font-weight="700" fill="#e11d1d">TAX ME</text>
+        <text x="15" y="614" font-size="16" font-weight="700" fill="#e11d1d">ALWAYS</text>
+
+        <!-- Bottom-left paycheck arrow with Taxes branch -->
+        <line x1="10" y1="560" x2="112" y2="560" stroke="#333333" stroke-width="2" marker-end="url(#arr-dark)"></line>
+        <text x="15" y="548" font-size="13" fill="#111111">Paycheck</text>
+        <line x1="65" y1="560" x2="65" y2="522" stroke="#333333" stroke-width="2" marker-end="url(#arr-dark)"></line>
+        <text x="76" y="535" font-size="12" fill="#111111">Taxes</text>
+
+        <!-- Arrow out of taxable circle -->
+        <line x1="200" y1="646" x2="200" y2="690" stroke="#e11d1d" stroke-width="2.5" marker-end="url(#arr-red)"></line>
+        <text x="214" y="674" font-size="13" font-weight="700" fill="#e11d1d">Taxes (STCG Interest &amp; Dividends)</text>
+
+        <!-- Arrow from taxable circle into triangle -->
+        <line x1="256" y1="500" x2="308" y2="442" stroke="#e11d1d" stroke-width="2.5" marker-end="url(#arr-red)"></line>
+        <text x="282" y="424" font-size="12.5" font-weight="700" fill="#e11d1d">Long Term Capital Gains</text>
+        <text x="282" y="442" font-size="12.5" font-weight="700" fill="#e11d1d">(partially taxable)</text>
+
+        <!-- Bottom-right circle: tax-deferred -->
+        <circle cx="720" cy="560" r="82" fill="#ffffff" stroke="#6b7280" stroke-width="3"></circle>
+        <text x="720" y="532" text-anchor="middle" font-size="14" fill="#111111">401(k)</text>
+        <text x="720" y="552" text-anchor="middle" font-size="14" fill="#111111">403(b)</text>
+        <text x="720" y="572" text-anchor="middle" font-size="14" fill="#111111">IRAs</text>
+        <text x="720" y="592" text-anchor="middle" font-size="13" fill="#111111">SIMPLE SEP etc.</text>
+        <text x="818" y="592" font-size="16" font-weight="700" fill="#6b7280">TAX ME</text>
+        <text x="818" y="614" font-size="16" font-weight="700" fill="#6b7280">LATER</text>
+
+        <!-- Bottom-right paycheck arrow with crossed-out Taxes badge -->
+        <line x1="910" y1="560" x2="808" y2="560" stroke="#333333" stroke-width="2" marker-end="url(#arr-dark)"></line>
+        <text x="862" y="548" text-anchor="middle" font-size="13" fill="#111111">Paycheck</text>
+        <circle cx="858" cy="518" r="19" fill="#ffffff" stroke="#333333" stroke-width="2"></circle>
+        <line x1="845" y1="531" x2="871" y2="505" stroke="#333333" stroke-width="2"></line>
+        <text x="858" y="522" text-anchor="middle" font-size="10" fill="#111111">Taxes</text>
+
+        <!-- Arrow from tax-deferred circle into triangle -->
+        <line x1="664" y1="500" x2="612" y2="442" stroke="#6b7280" stroke-width="2.5" marker-end="url(#arr-gray)"></line>
+        <text x="612" y="424" text-anchor="end" font-size="12.5" font-weight="700" fill="#6b7280">100% Taxable Income</text>
+      </svg>
+    </div>
+
+    <h2>The worked example: $180,000 a year, two ways</h2>
+    <div class="prose">
+      <p>The family in the diagram needs $180,000 a year to supplement income. The slide works the same $180,000 two ways: all from the tax-deferred corner, or $60,000 from each corner.</p>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th class="num">Amount</th>
+            <th class="num">Rate</th>
+            <th class="num">Tax</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="scenario">
+            <td colspan="4">Scenario 1 — the full $180,000 from tax-deferred (ordinary income through the brackets)</td>
+          </tr>
+          <tr>
+            <td>Tax-deferred, 10% bracket</td>
+            <td class="num">$19,000</td>
+            <td class="num">10%</td>
+            <td class="num">$1,900</td>
+          </tr>
+          <tr>
+            <td>Tax-deferred, 12% bracket</td>
+            <td class="num">$62,000</td>
+            <td class="num">12%</td>
+            <td class="num">$7,400</td>
+          </tr>
+          <tr>
+            <td>Tax-deferred, 22% bracket</td>
+            <td class="num">$91,000</td>
+            <td class="num">22%</td>
+            <td class="num">$20,000</td>
+          </tr>
+          <tr>
+            <td>Tax-deferred, 24% bracket</td>
+            <td class="num">$8,000</td>
+            <td class="num">24%</td>
+            <td class="num">$2,000</td>
+          </tr>
+          <tr class="total">
+            <td>Scenario 1 total — ~17% effective rate</td>
+            <td class="num">$180,000</td>
+            <td class="num"></td>
+            <td class="num">$31,300</td>
+          </tr>
+          <tr class="scenario">
+            <td colspan="4">Scenario 2 — $60,000 from each corner</td>
+          </tr>
+          <tr>
+            <td>Roth (tax-free)</td>
+            <td class="num">$60,000</td>
+            <td class="num">0%</td>
+            <td class="num">$0</td>
+          </tr>
+          <tr>
+            <td>Capital gains (taxable)</td>
+            <td class="num">$60,000</td>
+            <td class="num">10%</td>
+            <td class="num">$6,000</td>
+          </tr>
+          <tr>
+            <td>Tax-deferred</td>
+            <td class="num">$60,000</td>
+            <td class="num">12%</td>
+            <td class="num">$7,200</td>
+          </tr>
+          <tr class="total">
+            <td>Scenario 2 total — ~7% effective rate</td>
+            <td class="num">$180,000</td>
+            <td class="num"></td>
+            <td class="num">$13,200</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="savings">$18,100/year saved · × 30 years = $543,000 · invested at 5% over 30 years ≈ $1.2M</p>
+    <p class="footnote">The slide rounds each bracket step in Scenario 1 ($7,400 / $20,000 / $2,000); exact math totals $31,280. The invested figure checks out: $18,100 a year at 5% for 30 years (end-of-year annuity) = $1,202,543.</p>
+
+    <h2>The three buckets</h2>
+    <div class="prose">
+      <p>Follow the paycheck arrows. Every dollar you save lands in one of three buckets, and each bucket is taxed at a different time:</p>
+      <ul>
+        <li><strong>Tax me always (taxable)</strong> — checking, savings, stocks, bonds, mutual funds, CDs. The paycheck was already taxed on the way in, and then the account is taxed again every year on interest, dividends, and short-term gains. Long-term capital gains are only partially taxable — and only the gain portion, not the whole withdrawal.</li>
+        <li><strong>Tax me later (tax-deferred)</strong> — 401(k), 403(b), IRAs, SIMPLE and SEP plans. No tax on the way in (the crossed-out Taxes badge), but every dollar that comes out is 100% taxable income.</li>
+        <li><strong>Tax me never again (tax-free)</strong> — Roth, 529, SDLI, muni bonds. Taxed on the way in, then 0% on the way out.</li>
+      </ul>
+    </div>
+
+    <h2>The control line</h2>
+    <div class="prose">
+      <p>The dashed line is the point of the diagram. Below it, the IRS controls the code, the brackets, and the rates — none of that is up to you. Above it, you control one thing: which bucket each year's income comes from. That choice is the whole strategy, and the worked example shows what it's worth — the same $180,000, taxed at ~17% or ~7% depending on where it's drawn from.</p>
+    </div>
+
+    <h2>How to build it</h2>
+    <div class="prose">
+      <ul>
+        <li>While working, split savings across the three buckets instead of filling only one — the triangle only works if all three corners have money in them.</li>
+        <li>In low-income gap years — for example between retiring and the start of Social Security or required minimum distributions — convert tax-deferred money to Roth while your bracket is low.</li>
+        <li>In retirement, a common withdrawal order is taxable first, then tax-deferred, then Roth — though the right order depends on each year's brackets.</li>
+      </ul>
+    </div>
+
+    <h2>Watch-outs</h2>
+    <div class="prose">
+      <ul>
+        <li><strong>The worked example is the slide's illustration, not a tax return.</strong> The "12% flat tax" and "10% capital gains rate" in Scenario 2 are simplifications. Real brackets fill from the bottom, the standard deduction applies, capital gains are taxed at 0/15/20% on the gain portion only (not the full withdrawal), and state tax is ignored.</li>
+        <li><strong>SDLI is not a Roth equivalent.</strong> Self-directed life insurance sits in the slide's "never again" circle next to Roth, and the diagram keeps it because the slide does — but it's an expensive, niche, often-oversold vehicle. 529s are education money (tax-free only for qualified education expenses), and muni interest is federally exempt but not state-exempt everywhere.</li>
+        <li><strong>There's no magic equal-thirds split.</strong> The right mix depends on your brackets now vs. later — the $60k/$60k/$60k split is the slide's example, not a prescription.</li>
+      </ul>
+    </div>
+
+    <p class="source">Source: retirement-planning seminar slide</p>
+    <p class="source-note">Diagram and worked example from a retirement-planning seminar slide (owner's photographs, December 2026). This is research, not tax advice — talk to a CPA before acting.</p>
+  </main>
+
+  <script>
+    // Curtains wipe transition (vanilla). Intercepts only plain left-clicks
+    // on same-origin links: no modifiers, no middle-click, no target=_blank,
+    // no anchor-only or download links. Reduced motion: instant navigation.
+    (function () {
+      var wipe = document.querySelector(".wipe");
+      if (!wipe) return;
+
+      function reveal() {
+        document.documentElement.classList.remove("wipe-in");
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { requestAnimationFrame(reveal); });
+      } else {
+        requestAnimationFrame(reveal);
+      }
+      // bfcache restore: a page left covered must come back uncovered.
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) {
+          wipe.classList.remove("cover");
+          document.documentElement.classList.remove("wipe-in");
+        }
+      });
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      document.addEventListener("click", function (event) {
+        if (event.defaultPrevented || event.button !== 0
+            || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (wipe.classList.contains("cover")) return;
+        var a = event.target && event.target.closest ? event.target.closest("a") : null;
+        if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+        var href = a.getAttribute("href");
+        if (!href || href.charAt(0) === "#") return;
+        var url;
+        try { url = new URL(href, location.href); } catch (err) { return; }
+        if (url.origin !== location.origin) return;
+        if (url.pathname === location.pathname && url.search === location.search) return;
+        event.preventDefault();
+        try { sessionStorage.setItem("bm-wipe", "1"); } catch (err) {}
+        var done = false;
+        function go() { if (!done) { done = true; location.href = url.href; } }
+        var fallback = setTimeout(go, 600);
+        var last = wipe.children[wipe.children.length - 1];
+        if (last) {
+          last.addEventListener("transitionend", function () { clearTimeout(fallback); go(); }, { once: true });
+        }
+        wipe.classList.add("cover");
+      });
+    })();
+  </script>
+</body>
+</html>

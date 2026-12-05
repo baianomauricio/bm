@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.baianomauricio.com/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.baianomauricio.com/finance/stocks/chart_pattern.html</loc>
@@ -11,6 +11,10 @@
   <url>
     <loc>https://www.baianomauricio.com/finance/stocks/market_recovery.html</loc>
     <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.baianomauricio.com/finance/stocks/tax_control_triangle.html</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.baianomauricio.com/retirement/planning/family_trust_structure.html</loc>
