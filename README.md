@@ -20,6 +20,7 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 | `/technical/iphone_tips.html` | iPhone Tips - security, storage, hidden codes, Wi-Fi troubleshooting and a Pi-hole + Nextcloud home-server guide, collected from saved posts |
 | `/technical/mac_tips.html` | Mac Tips - privacy, trackpad and Finder settings for a new MacBook, collected from saved posts |
 | `/technical/whatsapp_tips.html` | WhatsApp Tips - two-step verification security PIN how-to and document-sharing caution |
+| `/finance/security/ssn_locks.html` | SSN Protection: 7 Free Locks - credit-bureau freezes, IRS IP PIN, E-Verify Self Lock, Social Security account block, ChexSystems, NCTUE, and Innovis & LexisNexis freezes (source: @smartfinancesociety Instagram carousel) |
 | `/ai/` | AI hobby index |
 | `/ai/claude-secret-codes.html` | Five Claude prompt shortcuts from Outskill, with attribution and unverified-claims notes |
 
@@ -38,13 +39,14 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 - https://www.baianomauricio.com/technical/iphone_tips.html (iPhone Tips reference)
 - https://www.baianomauricio.com/technical/mac_tips.html (Mac Tips reference)
 - https://www.baianomauricio.com/technical/whatsapp_tips.html (WhatsApp Tips reference)
+- https://www.baianomauricio.com/finance/security/ssn_locks.html (SSN Protection: 7 Free Locks reference)
 
 - https://www.baianomauricio.com/ai/ (AI hobby)
 - https://www.baianomauricio.com/ai/claude-secret-codes.html (Claude prompting reference)
 
 ## Repo layout
 
-- `public/` — site source and deploy directory: the `index.html` holding page plus standalone pages in `finance/stocks/`, `retirement/planning/` and `technical/`, and the AI hobby pages in `ai/`
+- `public/` — site source and deploy directory: the `index.html` holding page plus standalone pages in `finance/stocks/`, `finance/security/`, `retirement/planning/` and `technical/`, and the AI hobby pages in `ai/`
 - `firebase.json` — Hosting config (`public/` web root)
 - `.github/workflows/` — CI: pushes to `master` auto-deploy to production
 
