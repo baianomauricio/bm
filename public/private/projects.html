@@ -711,6 +711,7 @@
           if (Array.isArray(p.progress) && p.progress.length) {
             const section = detailSection(++n, "On track");
             p.progress.forEach(function (bar) {
+              if (!bar) return;
               const pct = Math.max(0, Math.min(100, Number(bar.pct) || 0));
               const item = el("div", "progress-item");
               const head = el("div", "progress-head");
