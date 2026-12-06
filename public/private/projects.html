@@ -247,11 +247,9 @@
       gap: 6px;
       background: #ffffff;
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -316,15 +314,14 @@
     }
 
     .breadcrumbs {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
     }
 
     .breadcrumbs a {
@@ -337,39 +334,41 @@
       text-decoration: underline;
     }
 
+    .breadcrumbs .sep {
+      margin: 0 6px;
+      color: #d1d5db;
+    }
+
     .breadcrumbs .current {
-      color: var(--ink);
+      color: var(--text);
     }
 
     .detail-header {
-      margin-top: 16px;
-    }
-
-    .detail-header .detail-title-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
+      margin-top: 18px;
     }
 
     .detail-header h2 {
-      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-size: 32px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
     .detail-header .detail-meta {
-      margin-top: 8px;
-      font-size: 0.85rem;
       color: var(--muted);
+      font-size: 13.5px;
+      margin-top: 6px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     .detail-body {
-      margin-top: 20px;
       background: var(--card);
       border-radius: 16px;
-      padding: 20px;
+      padding: 22px 20px;
+      margin-top: 20px;
     }
 
     .detail {
@@ -378,14 +377,14 @@
       padding-top: 14px;
     }
 
-    .detail-section { margin-top: 16px; }
+    .detail-section { margin-top: 22px; }
     .detail-section:first-child { margin-top: 0; }
 
     .detail-section h4 {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -406,25 +405,23 @@
     }
 
     .detail-section p {
-      margin-top: 6px;
-      font-size: 0.9rem;
-      line-height: 1.5;
+      margin-top: 10px;
+      font-size: 14.5px;
+      line-height: 1.45;
     }
 
     .empty-state {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 6px;
+      color: #9ca3af;
     }
 
     .blocker-box {
-      border-left: 3px solid var(--ink);
+      border-left: 3px solid var(--text);
       padding-left: 12px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .blocker-box .mini-label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -448,20 +445,12 @@
       margin-top: 10px;
     }
 
-    .progress-item:first-of-type {
-      margin-top: 8px;
-    }
-
     .progress-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.85rem;
-    }
-
-    .progress-head .progress-label {
-      font-weight: 600;
+      font-size: 14px;
     }
 
     .progress-head .progress-pct {
@@ -470,93 +459,79 @@
     }
 
     .progress-track {
-      margin-top: 4px;
-      height: 8px;
+      margin-top: 5px;
+      height: 6px;
       border-radius: 999px;
-      background: #e4e4e7;
+      background: #e5e7eb;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
       border-radius: 999px;
-      background: var(--ink);
+      background: var(--text);
     }
 
     .recent-list {
       list-style: none;
-      margin-top: 6px;
-      font-size: 0.9rem;
-      line-height: 1.5;
+      margin-top: 10px;
     }
+
     .recent-list li {
-      padding-left: 22px;
-      position: relative;
-      margin-top: 4px;
+      display: flex;
+      gap: 9px;
+      margin-top: 7px;
+      font-size: 14.5px;
+      line-height: 1.45;
     }
 
     .recent-list li::before {
       content: "✓";
-      position: absolute;
-      left: 0;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .people {
       display: flex;
-      gap: 20px;
-      margin-top: 10px;
-      position: relative;
-    }
-
-    .people::before {
-      content: "";
-      position: absolute;
-      top: 18px;
-      left: 18px;
-      right: 18px;
-      height: 2px;
-      background: #d4d4d8;
+      align-items: flex-start;
+      margin-top: 12px;
     }
 
     .person {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       text-align: center;
-      position: relative;
-      max-width: 90px;
+      width: 74px;
     }
 
     .person .avatar {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 12px;
       font-weight: 700;
-      font-size: 0.9rem;
       background: #ffffff;
-      border: 2px solid var(--ink);
-      color: var(--ink);
+      border: 1.5px solid var(--text);
+      color: var(--text);
     }
 
     .person.is-owner .avatar {
-      background: var(--ink);
+      background: var(--text);
       color: #ffffff;
     }
 
     .person .person-name {
-      margin-top: 6px;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 5px;
     }
 
     .person .person-role {
-      font-size: 0.72rem;
+      font-size: 11px;
       color: var(--muted);
     }
+
   </style>
 </head>
 <body>
@@ -722,20 +697,20 @@
       const root = el("a", null, projectsData.title || "");
       root.href = "#/";
       crumbs.appendChild(root);
-      crumbs.appendChild(el("span", null, "›"));
+      crumbs.appendChild(el("span", "sep", "›"));
       crumbs.appendChild(el("span", "current", p.title));
       detailViewEl.appendChild(crumbs);
 
       const header = el("div", "detail-header");
-      const titleRow = el("div", "detail-title-row");
-      titleRow.appendChild(el("h2", null, p.title));
+      header.appendChild(el("h2", null, p.title));
+      const meta = el("div", "detail-meta");
       const pill = el("span", "status-pill " + p.attention);
       pill.appendChild(el("span", "dot"));
       pill.appendChild(document.createTextNode(BADGES[p.attention] || p.attention));
-      titleRow.appendChild(pill);
-      header.appendChild(titleRow);
-      const meta = el("p", "detail-meta", relativeDate(p.last_activity));
-      meta.title = p.last_activity;
+      meta.appendChild(pill);
+      const activity = el("span", null, "Last activity " + relativeDate(p.last_activity) + " · " + p.group);
+      activity.title = p.last_activity;
+      meta.appendChild(activity);
       header.appendChild(meta);
       detailViewEl.appendChild(header);
 
@@ -743,29 +718,23 @@
       let n = 0;
       {
         const section = detailSection(++n, "Blocker + ask");
-        if (p.blocker || p.ask) {
-          const box = el("div", "blocker-box");
-          if (p.blocker) {
-            box.appendChild(el("div", "mini-label", "Blocker"));
-            box.appendChild(el("p", "blocker-text", p.blocker));
-          }
-          if (p.ask) {
-            box.appendChild(el("div", "mini-label ask-label", "The ask"));
-            box.appendChild(el("p", "ask-text", p.ask));
-          }
-          section.appendChild(box);
-        } else {
-          section.appendChild(el("p", "empty-state", "No blocker recorded"));
-        }
+        const box = el("div", "blocker-box");
+        box.appendChild(el("div", "mini-label", "Blocker"));
+        box.appendChild(p.blocker
+          ? el("p", "blocker-text", p.blocker)
+          : el("p", "blocker-text empty-state", "—"));
+        box.appendChild(el("div", "mini-label ask-label", "The ask"));
+        box.appendChild(p.ask
+          ? el("p", "ask-text", p.ask)
+          : el("p", "ask-text empty-state", "—"));
+        section.appendChild(box);
         body.appendChild(section);
       }
       {
         const section = detailSection(++n, "Next step");
-        if (p.next_step) {
-          section.appendChild(el("p", null, p.next_step));
-        } else {
-          section.appendChild(el("p", "empty-state", "Not set yet"));
-        }
+        section.appendChild(p.next_step
+          ? el("p", null, p.next_step)
+          : el("p", "empty-state", "—"));
         body.appendChild(section);
       }
       if (Array.isArray(p.progress) && p.progress.length) {
@@ -775,7 +744,7 @@
           const pct = Math.max(0, Math.min(100, Number(bar.pct) || 0));
           const item = el("div", "progress-item");
           const head = el("div", "progress-head");
-          head.appendChild(el("span", "progress-label", bar.label || ""));
+          head.appendChild(el("span", null, bar.label || ""));
           head.appendChild(el("span", "progress-pct", pct + "%"));
           item.appendChild(head);
           const track = el("div", "progress-track");
@@ -794,7 +763,7 @@
           p.recent.forEach(function (r) { list.appendChild(el("li", null, r)); });
           section.appendChild(list);
         } else {
-          section.appendChild(el("p", "empty-state", "No activity logged yet"));
+          section.appendChild(el("p", "empty-state", "—"));
         }
         body.appendChild(section);
       }
@@ -803,13 +772,13 @@
         if (p.owner) {
           const people = el("div", "people");
           const person = el("div", "person" + (p.owner === "Owner" ? " is-owner" : ""));
-          person.appendChild(el("div", "avatar", p.owner.charAt(0)));
-          person.appendChild(el("div", "person-name", p.owner));
+          person.appendChild(el("div", "avatar", p.owner === "Owner" ? "ME" : p.owner.slice(0, 2).toUpperCase()));
+          person.appendChild(el("div", "person-name", p.owner === "Owner" ? "You" : p.owner));
           if (ROLES[p.owner]) person.appendChild(el("div", "person-role", ROLES[p.owner]));
           people.appendChild(person);
           section.appendChild(people);
         } else {
-          section.appendChild(el("p", "empty-state", "Not assigned"));
+          section.appendChild(el("p", "empty-state", "—"));
         }
         body.appendChild(section);
       }
