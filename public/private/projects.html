@@ -8,12 +8,11 @@
   <title>Private</title>
   <style>
     :root {
-      --bg: #fafafa;
-      --text: #222222;
-      --muted: #555555;
-      --border: #dddddd;
-      --accent: #234f86;
-      --accent-hover: #102f58;
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #6b7280;
+      --card: #f4f4f5;
+      --ink: #000000;
       --action: #b3261e;
       --ontrack: #188038;
       --paused: #6b7280;
@@ -45,16 +44,15 @@
 
     h1 {
       font-size: clamp(1.8rem, 6vw, 2.6rem);
-      font-weight: 300;
-      letter-spacing: 0.025em;
-      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
     .prompt-card {
       margin-top: 28px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      background: var(--card);
+      border-radius: 16px;
       padding: 28px 24px;
       max-width: 26rem;
     }
@@ -70,31 +68,32 @@
       width: 100%;
       font-size: 1rem;
       padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      border: 1px solid #d4d4d8;
+      border-radius: 8px;
       font-family: inherit;
+      background: #ffffff;
     }
 
     .prompt-card input:focus-visible {
-      outline: 3px solid var(--accent);
+      outline: 3px solid var(--ink);
       outline-offset: 2px;
     }
 
     button {
       font-family: inherit;
       font-size: 0.95rem;
-      font-weight: 600;
-      padding: 10px 20px;
-      border: 1px solid var(--accent);
-      border-radius: 6px;
-      background: var(--accent);
+      font-weight: 700;
+      padding: 10px 22px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
       color: #ffffff;
       cursor: pointer;
       margin-top: 16px;
     }
 
     button:hover:not(:disabled) {
-      background: var(--accent-hover);
+      background: #262626;
     }
 
     button:disabled {
@@ -103,7 +102,7 @@
     }
 
     button:focus-visible {
-      outline: 3px solid var(--accent);
+      outline: 3px solid var(--ink);
       outline-offset: 2px;
     }
 
@@ -114,71 +113,161 @@
       min-height: 1.2em;
     }
 
+    .dash-header {
+      margin-top: 8px;
+    }
+
+    .kicker {
+      display: inline-block;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .dash-title {
+      margin-top: 14px;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .dash-subtitle {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .chip .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--action);
+    }
+
     .dash-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 8px;
+      margin-top: 24px;
     }
 
     .dash-head button {
       margin-top: 0;
       background: #ffffff;
-      color: var(--accent);
+      color: var(--ink);
     }
 
     .dash-head button:hover {
-      background: var(--accent);
+      background: var(--ink);
       color: #ffffff;
     }
 
     .summary {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
+      gap: 28px;
     }
 
     .summary .count {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
     }
 
     .summary .count strong {
-      font-size: 1.25rem;
-      margin-right: 6px;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
     }
 
-    .generated {
-      margin-top: 10px;
-      font-size: 0.85rem;
+    .summary .count .count-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--muted);
+      margin-top: 2px;
     }
 
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 16px;
-      margin-top: 16px;
+      margin-top: 20px;
     }
 
     .card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .card h3 {
-      font-size: 1.1rem;
-      font-weight: 600;
+      font-size: 17px;
+      font-weight: 700;
       line-height: 1.3;
     }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .status-pill.action { color: var(--action); }
+    .status-pill.action .dot { background: var(--action); }
+    .status-pill.ontrack { color: var(--ontrack); }
+    .status-pill.ontrack .dot { background: var(--ontrack); }
+    .status-pill.paused { color: var(--paused); }
+    .status-pill.paused .dot { background: var(--paused); }
 
     .card .pulse {
       margin-top: 8px;
@@ -190,24 +279,8 @@
       margin-top: 14px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
     }
-
-    .badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid currentColor;
-      white-space: nowrap;
-    }
-
-    .badge.action { color: var(--action); }
-    .badge.ontrack { color: var(--ontrack); }
-    .badge.paused { color: var(--paused); }
 
     .card .date {
       font-size: 0.85rem;
@@ -217,10 +290,10 @@
 
     .card .group-tag {
       margin-top: 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       color: var(--muted);
     }
 
@@ -230,45 +303,156 @@
       border: none;
       padding: 0;
       font-size: 0.85rem;
-      color: var(--accent);
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .detail-toggle:hover {
       background: none;
-      color: var(--accent-hover);
+      color: #404040;
     }
 
     .detail {
-      margin-top: 12px;
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
+      margin-top: 14px;
+      border-top: 1px solid #e4e4e7;
+      padding-top: 14px;
     }
 
-    .detail-block { margin-top: 10px; }
-    .detail-block:first-child { margin-top: 0; }
+    .detail-section { margin-top: 16px; }
+    .detail-section:first-child { margin-top: 0; }
 
-    .detail-block h4 {
-      font-size: 0.75rem;
+    .detail-section h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
+    }
+
+    .detail-section h4 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .detail-section p {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .blocker-box {
+      border-left: 3px solid var(--ink);
+      padding-left: 12px;
+      margin-top: 8px;
+    }
+
+    .blocker-box .mini-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--muted);
     }
 
-    .detail-block p {
-      margin-top: 4px;
-      font-size: 0.9rem;
-      line-height: 1.5;
+    .blocker-box .blocker-text {
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .blocker-box .ask-text {
+      margin-top: 2px;
+    }
+
+    .blocker-box .ask-label {
+      margin-top: 10px;
     }
 
     .recent-list {
-      margin: 4px 0 0 18px;
+      list-style: none;
+      margin-top: 6px;
       font-size: 0.9rem;
       line-height: 1.5;
     }
 
-    [hidden] {
-      display: none !important;
+    .recent-list li {
+      padding-left: 22px;
+      position: relative;
+      margin-top: 4px;
+    }
+
+    .recent-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+
+    .people {
+      display: flex;
+      gap: 20px;
+      margin-top: 10px;
+      position: relative;
+    }
+
+    .people::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      height: 2px;
+      background: #d4d4d8;
+    }
+
+    .person {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      max-width: 90px;
+    }
+
+    .person .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      color: var(--ink);
+    }
+
+    .person.is-owner .avatar {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .person .person-name {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .person .person-role {
+      font-size: 0.72rem;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -284,11 +468,16 @@
     </form>
 
     <section id="dashboard" hidden>
+      <div class="dash-header">
+        <span class="kicker">Project Status</span>
+        <h2 class="dash-title">Project Status</h2>
+        <p class="dash-subtitle">Needs action first, then most recent activity.</p>
+        <div class="chip-row" id="chip-row"></div>
+      </div>
       <div class="dash-head">
         <div class="summary" id="summary"></div>
         <button type="button" id="lock">Lock</button>
       </div>
-      <p class="generated" id="generated"></p>
       <div class="cards" id="cards"></div>
     </section>
   </main>
@@ -308,7 +497,7 @@
     const errorEl = document.getElementById("error");
     const dashboardEl = document.getElementById("dashboard");
     const summaryEl = document.getElementById("summary");
-    const generatedEl = document.getElementById("generated");
+    const chipRowEl = document.getElementById("chip-row");
     const cardsEl = document.getElementById("cards");
     const lockBtn = document.getElementById("lock");
 
@@ -371,12 +560,27 @@
       });
     }
 
-    function detailBlock(label, text) {
-      const block = el("div", "detail-block");
-      block.appendChild(el("h4", null, label));
-      block.appendChild(el("p", null, text));
-      return block;
+    function detailSection(num, label) {
+      const section = el("div", "detail-section");
+      const h = el("h4");
+      h.appendChild(el("span", "num", String(num)));
+      h.appendChild(document.createTextNode(label));
+      section.appendChild(h);
+      return section;
     }
+
+    const ROLES = {
+      "Owner": "Owner",
+      "James": "Developer",
+      "Elizabeth": "UX architect",
+      "Katie": "Dietitian",
+      "Felipe": "Sports medicine",
+      "Susie": "HR advisor",
+      "Harper": "Career mentor",
+      "Ada": "AI expert",
+      "Marco": "Photographer",
+      "Vera": "Cybersecurity"
+    };
 
     const TIER = { action: 0, ontrack: 1, paused: 2 };
 
@@ -392,13 +596,21 @@
       [["action", "Needs action"], ["ontrack", "On track"], ["paused", "Paused"]].forEach(function (pair) {
         const box = el("div", "count");
         box.appendChild(el("strong", null, String(counts[pair[0]])));
-        box.appendChild(document.createTextNode(pair[1]));
+        box.appendChild(el("span", "count-label", pair[1]));
         summaryEl.appendChild(box);
       });
 
-      generatedEl.textContent = data.generated_at
-        ? "Generated " + formatDate(data.generated_at) + " · " + relativeDate(data.generated_at)
-        : "";
+      chipRowEl.textContent = "";
+      if (data.generated_at) {
+        chipRowEl.appendChild(el("span", "chip",
+          "Generated " + formatDate(data.generated_at) + " · " + relativeDate(data.generated_at)));
+      }
+      if (counts.action > 0) {
+        const chip = el("span", "chip");
+        chip.appendChild(el("span", "dot"));
+        chip.appendChild(document.createTextNode(counts.action + " need action"));
+        chipRowEl.appendChild(chip);
+      }
 
       // Needs-action first, then most recent activity.
       const sorted = projects.slice().sort(function (a, b) {
@@ -409,11 +621,16 @@
 
       sorted.forEach(function (p) {
         const card = el("article", "card");
-        card.appendChild(el("h3", null, p.title));
+        const head = el("div", "card-head");
+        head.appendChild(el("h3", null, p.title));
+        const pill = el("span", "status-pill " + p.attention);
+        pill.appendChild(el("span", "dot"));
+        pill.appendChild(document.createTextNode(BADGES[p.attention] || p.attention));
+        head.appendChild(pill);
+        card.appendChild(head);
         card.appendChild(el("p", "group-tag", p.group));
         card.appendChild(el("p", "pulse", p.pulse));
         const meta = el("div", "meta");
-        meta.appendChild(el("span", "badge " + p.attention, BADGES[p.attention] || p.attention));
         const date = el("span", "date", relativeDate(p.last_activity));
         date.title = p.last_activity;
         meta.appendChild(date);
@@ -424,18 +641,44 @@
         if (hasDetail) {
           const detail = el("div", "detail");
           detail.hidden = true;
-          if (p.blocker) detail.appendChild(detailBlock("Blocker", p.blocker));
-          if (p.ask) detail.appendChild(detailBlock("The ask", p.ask));
-          if (p.next_step) detail.appendChild(detailBlock("Next step", p.next_step));
+          let n = 0;
+          if (p.blocker || p.ask) {
+            const section = detailSection(++n, "Blocker + ask");
+            const box = el("div", "blocker-box");
+            if (p.blocker) {
+              box.appendChild(el("div", "mini-label", "Blocker"));
+              box.appendChild(el("p", "blocker-text", p.blocker));
+            }
+            if (p.ask) {
+              box.appendChild(el("div", "mini-label ask-label", "The ask"));
+              box.appendChild(el("p", "ask-text", p.ask));
+            }
+            section.appendChild(box);
+            detail.appendChild(section);
+          }
+          if (p.next_step) {
+            const section = detailSection(++n, "Next step");
+            section.appendChild(el("p", null, p.next_step));
+            detail.appendChild(section);
+          }
           if (Array.isArray(p.recent) && p.recent.length) {
-            const block = el("div", "detail-block");
-            block.appendChild(el("h4", null, "Recent activity"));
+            const section = detailSection(++n, "Recent activity");
             const list = el("ul", "recent-list");
             p.recent.forEach(function (r) { list.appendChild(el("li", null, r)); });
-            block.appendChild(list);
-            detail.appendChild(block);
+            section.appendChild(list);
+            detail.appendChild(section);
           }
-          if (p.owner) detail.appendChild(detailBlock("Who's on it", p.owner));
+          if (p.owner) {
+            const section = detailSection(++n, "Who's on it");
+            const people = el("div", "people");
+            const person = el("div", "person" + (p.owner === "Owner" ? " is-owner" : ""));
+            person.appendChild(el("div", "avatar", p.owner.charAt(0)));
+            person.appendChild(el("div", "person-name", p.owner));
+            if (ROLES[p.owner]) person.appendChild(el("div", "person-role", ROLES[p.owner]));
+            people.appendChild(person);
+            section.appendChild(people);
+            detail.appendChild(section);
+          }
           const toggle = el("button", "detail-toggle", "Details");
           toggle.type = "button";
           toggle.setAttribute("aria-expanded", "false");
@@ -489,7 +732,7 @@
       }
       projectsData = null;
       summaryEl.textContent = "";
-      generatedEl.textContent = "";
+      chipRowEl.textContent = "";
       cardsEl.textContent = "";
       dashboardEl.hidden = true;
       promptForm.hidden = false;
