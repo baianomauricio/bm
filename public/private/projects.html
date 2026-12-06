@@ -333,6 +333,33 @@
       margin: 10px 0 0;
     }
 
+    .ga4-line {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 6px 0 0;
+    }
+
+    .metrics-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      margin-top: 14px;
+    }
+
+    .metric-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .metric-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
     .detail-header {
       margin-top: 18px;
     }
@@ -831,6 +858,29 @@
       meta.appendChild(activity);
       header.appendChild(meta);
       if (p.description) header.appendChild(el("p", "description", p.description));
+      if (p.ga4) header.appendChild(el("p", "ga4-line", "GA4: " + p.ga4));
+      if (p.metrics) {
+        const strip = el("div", "metrics-strip");
+        function metric(label, value) {
+          const m = el("div", "metric");
+          m.appendChild(el("div", "metric-label", label));
+          m.appendChild(el("div", "metric-value", value));
+          strip.appendChild(m);
+        }
+        if (p.metrics.last_activity) {
+          metric("Last activity", relativeDate(p.metrics.last_activity) + " (" + formatDate(p.metrics.last_activity) + ")");
+        }
+        if (p.metrics.days_since != null) {
+          metric("Days since update", p.metrics.days_since === 0 ? "today" : p.metrics.days_since + "d");
+        }
+        if (p.metrics.total_entries != null) {
+          metric("Activity entries", String(p.metrics.total_entries));
+        }
+        if (p.metrics.age_days != null) {
+          metric("Project age", p.metrics.age_days + "d");
+        }
+        if (strip.childNodes.length) header.appendChild(strip);
+      }
       detailViewEl.appendChild(header);
 
       const body = el("div", "detail-body");
