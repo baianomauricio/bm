@@ -379,13 +379,51 @@
       margin-top: 10px;
     }
 
+    .progress-item {
+      margin-top: 10px;
+    }
+
+    .progress-item:first-of-type {
+      margin-top: 8px;
+    }
+
+    .progress-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .progress-head .progress-label {
+      font-weight: 600;
+    }
+
+    .progress-head .progress-pct {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      margin-top: 4px;
+      height: 8px;
+      border-radius: 999px;
+      background: #e4e4e7;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--ink);
+    }
+
     .recent-list {
       list-style: none;
       margin-top: 6px;
       font-size: 0.9rem;
       line-height: 1.5;
     }
-
     .recent-list li {
       padding-left: 22px;
       position: relative;
@@ -645,6 +683,7 @@
         card.appendChild(meta);
 
         const hasDetail = (p.blocker || p.ask || p.next_step || p.owner ||
+          (Array.isArray(p.progress) && p.progress.length) ||
           (Array.isArray(p.recent) && p.recent.length));
         if (hasDetail) {
           const detail = el("div", "detail");
@@ -667,6 +706,24 @@
           if (p.next_step) {
             const section = detailSection(++n, "Next step");
             section.appendChild(el("p", null, p.next_step));
+            detail.appendChild(section);
+          }
+          if (Array.isArray(p.progress) && p.progress.length) {
+            const section = detailSection(++n, "On track");
+            p.progress.forEach(function (bar) {
+              const pct = Math.max(0, Math.min(100, Number(bar.pct) || 0));
+              const item = el("div", "progress-item");
+              const head = el("div", "progress-head");
+              head.appendChild(el("span", "progress-label", bar.label || ""));
+              head.appendChild(el("span", "progress-pct", pct + "%"));
+              item.appendChild(head);
+              const track = el("div", "progress-track");
+              const fill = el("div", "progress-fill");
+              fill.style.width = pct + "%";
+              track.appendChild(fill);
+              item.appendChild(track);
+              section.appendChild(item);
+            });
             detail.appendChild(section);
           }
           if (Array.isArray(p.recent) && p.recent.length) {
