@@ -224,6 +224,49 @@
       color: var(--muted);
     }
 
+    .detail-toggle {
+      margin-top: 12px;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    .detail-toggle:hover {
+      background: none;
+      color: var(--accent-hover);
+    }
+
+    .detail {
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .detail-block { margin-top: 10px; }
+    .detail-block:first-child { margin-top: 0; }
+
+    .detail-block h4 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .detail-block p {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .recent-list {
+      margin: 4px 0 0 18px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
     [hidden] {
       display: none !important;
     }
@@ -328,6 +371,13 @@
       });
     }
 
+    function detailBlock(label, text) {
+      const block = el("div", "detail-block");
+      block.appendChild(el("h4", null, label));
+      block.appendChild(el("p", null, text));
+      return block;
+    }
+
     const TIER = { action: 0, ontrack: 1, paused: 2 };
 
     function renderDashboard(data) {
@@ -368,6 +418,36 @@
         date.title = p.last_activity;
         meta.appendChild(date);
         card.appendChild(meta);
+
+        const hasDetail = (p.blocker || p.ask || p.next_step || p.owner ||
+          (Array.isArray(p.recent) && p.recent.length));
+        if (hasDetail) {
+          const detail = el("div", "detail");
+          detail.hidden = true;
+          if (p.blocker) detail.appendChild(detailBlock("Blocker", p.blocker));
+          if (p.ask) detail.appendChild(detailBlock("The ask", p.ask));
+          if (p.next_step) detail.appendChild(detailBlock("Next step", p.next_step));
+          if (Array.isArray(p.recent) && p.recent.length) {
+            const block = el("div", "detail-block");
+            block.appendChild(el("h4", null, "Recent activity"));
+            const list = el("ul", "recent-list");
+            p.recent.forEach(function (r) { list.appendChild(el("li", null, r)); });
+            block.appendChild(list);
+            detail.appendChild(block);
+          }
+          if (p.owner) detail.appendChild(detailBlock("Who's on it", p.owner));
+          const toggle = el("button", "detail-toggle", "Details");
+          toggle.type = "button";
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.addEventListener("click", function () {
+            const open = detail.hidden;
+            detail.hidden = !open;
+            toggle.textContent = open ? "Hide details" : "Details";
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+          card.appendChild(toggle);
+          card.appendChild(detail);
+        }
         cardsEl.appendChild(card);
       });
     }
