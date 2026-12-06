@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Private</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --text: #222222;
+      --muted: #555555;
+      --border: #dddddd;
+      --accent: #234f86;
+      --accent-hover: #102f58;
+      --action: #b3261e;
+      --ontrack: #188038;
+      --paused: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 14pt;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      max-width: 48rem;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      font-weight: 300;
+      letter-spacing: 0.025em;
+      line-height: 1.2;
+    }
+
+    .prompt-card {
+      margin-top: 28px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 24px;
+      max-width: 26rem;
+    }
+
+    .prompt-card label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .prompt-card input {
+      width: 100%;
+      font-size: 1rem;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+    }
+
+    .prompt-card input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 20px;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .error {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--action);
+      min-height: 1.2em;
+    }
+
+    .dash-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .dash-head button {
+      margin-top: 0;
+      background: #ffffff;
+      color: var(--accent);
+    }
+
+    .dash-head button:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .summary .count {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+    }
+
+    .summary .count strong {
+      font-size: 1.25rem;
+      margin-right: 6px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-top: 34px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .card .pulse {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .card .meta {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      white-space: nowrap;
+    }
+
+    .badge.action { color: var(--action); }
+    .badge.ontrack { color: var(--ontrack); }
+    .badge.paused { color: var(--paused); }
+
+    .card .date {
+      font-size: 0.85rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Private</h1>
+
+    <form class="prompt-card" id="prompt" autocomplete="off">
+      <label for="passphrase">Passphrase</label>
+      <input type="password" id="passphrase" autocomplete="current-password" />
+      <button type="submit" id="unlock">Unlock</button>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+
+    <section id="dashboard" hidden>
+      <div class="dash-head">
+        <div class="summary" id="summary"></div>
+        <button type="button" id="lock">Lock</button>
+      </div>
+      <div id="groups"></div>
+    </section>
+  </main>
+
+  <script>
+    // Client-side encrypted payload: base64(salt[16] || iv[12] || AES-GCM-256
+    // ciphertext). Key derived with PBKDF2-SHA256. The plaintext exists only
+    // in memory after a successful unlock; Lock clears it. Nothing is stored.
+    const PAYLOAD_B64 = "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";
+    const PBKDF2_ITERATIONS = 600000;
+
+    let projectsData = null;
+
+    const promptForm = document.getElementById("prompt");
+    const passInput = document.getElementById("passphrase");
+    const unlockBtn = document.getElementById("unlock");
+    const errorEl = document.getElementById("error");
+    const dashboardEl = document.getElementById("dashboard");
+    const summaryEl = document.getElementById("summary");
+    const groupsEl = document.getElementById("groups");
+    const lockBtn = document.getElementById("lock");
+
+    function base64ToBytes(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function decryptPayload(passphrase) {
+      const bytes = base64ToBytes(PAYLOAD_B64);
+      const salt = bytes.slice(0, 16);
+      const iv = bytes.slice(16, 28);
+      const ciphertext = bytes.slice(28);
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw", new TextEncoder().encode(passphrase), "PBKDF2", false, ["deriveKey"]
+      );
+      const key = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: salt, iterations: PBKDF2_ITERATIONS, hash: "SHA-256" },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+      const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ciphertext);
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+
+    const BADGES = {
+      action: "Needs action",
+      ontrack: "On track",
+      paused: "Paused"
+    };
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function renderDashboard(projects) {
+      summaryEl.textContent = "";
+      groupsEl.textContent = "";
+
+      const counts = { action: 0, ontrack: 0, paused: 0 };
+      projects.forEach(function (p) {
+        if (Object.prototype.hasOwnProperty.call(counts, p.attention)) counts[p.attention]++;
+      });
+      [["action", "Needs action"], ["ontrack", "On track"], ["paused", "Paused"]].forEach(function (pair) {
+        const box = el("div", "count");
+        box.appendChild(el("strong", null, String(counts[pair[0]])));
+        box.appendChild(document.createTextNode(pair[1]));
+        summaryEl.appendChild(box);
+      });
+
+      const groupOrder = [];
+      const byGroup = {};
+      projects.forEach(function (p) {
+        if (!byGroup[p.group]) {
+          byGroup[p.group] = [];
+          groupOrder.push(p.group);
+        }
+        byGroup[p.group].push(p);
+      });
+
+      groupOrder.forEach(function (group) {
+        groupsEl.appendChild(el("h2", null, group));
+        const cards = el("div", "cards");
+        byGroup[group].forEach(function (p) {
+          const card = el("article", "card");
+          card.appendChild(el("h3", null, p.title));
+          card.appendChild(el("p", "pulse", p.pulse));
+          const meta = el("div", "meta");
+          meta.appendChild(el("span", "badge " + p.attention, BADGES[p.attention] || p.attention));
+          meta.appendChild(el("span", "date", p.last_activity));
+          card.appendChild(meta);
+          cards.appendChild(card);
+        });
+        groupsEl.appendChild(cards);
+      });
+    }
+
+    function lock() {
+      projectsData = null;
+      summaryEl.textContent = "";
+      groupsEl.textContent = "";
+      dashboardEl.hidden = true;
+      promptForm.hidden = false;
+      passInput.value = "";
+      errorEl.textContent = "";
+      passInput.focus();
+    }
+
+    promptForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      errorEl.textContent = "";
+      unlockBtn.disabled = true;
+      unlockBtn.textContent = "Unlocking…";
+      try {
+        projectsData = await decryptPayload(passInput.value);
+        passInput.value = "";
+        renderDashboard(projectsData);
+        promptForm.hidden = true;
+        dashboardEl.hidden = false;
+      } catch (err) {
+        projectsData = null;
+        errorEl.textContent = "Incorrect passphrase.";
+      } finally {
+        unlockBtn.disabled = false;
+        unlockBtn.textContent = "Unlock";
+      }
+    });
+
+    lockBtn.addEventListener("click", lock);
+  </script>
+</body>
+</html>
