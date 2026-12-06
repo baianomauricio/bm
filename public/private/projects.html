@@ -352,6 +352,12 @@
       line-height: 1.5;
     }
 
+    .empty-state {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
     .blocker-box {
       border-left: 3px solid var(--ink);
       padding-left: 12px;
@@ -682,15 +688,12 @@
         meta.appendChild(date);
         card.appendChild(meta);
 
-        const hasDetail = (p.blocker || p.ask || p.next_step || p.owner ||
-          (Array.isArray(p.progress) && p.progress.length) ||
-          (Array.isArray(p.recent) && p.recent.length));
-        if (hasDetail) {
-          const detail = el("div", "detail");
-          detail.hidden = true;
-          let n = 0;
+        const detail = el("div", "detail");
+        detail.hidden = true;
+        let n = 0;
+        {
+          const section = detailSection(++n, "Blocker + ask");
           if (p.blocker || p.ask) {
-            const section = detailSection(++n, "Blocker + ask");
             const box = el("div", "blocker-box");
             if (p.blocker) {
               box.appendChild(el("div", "mini-label", "Blocker"));
@@ -701,41 +704,53 @@
               box.appendChild(el("p", "ask-text", p.ask));
             }
             section.appendChild(box);
-            detail.appendChild(section);
+          } else {
+            section.appendChild(el("p", "empty-state", "No blocker recorded"));
           }
+          detail.appendChild(section);
+        }
+        {
+          const section = detailSection(++n, "Next step");
           if (p.next_step) {
-            const section = detailSection(++n, "Next step");
             section.appendChild(el("p", null, p.next_step));
-            detail.appendChild(section);
+          } else {
+            section.appendChild(el("p", "empty-state", "Not set yet"));
           }
-          if (Array.isArray(p.progress) && p.progress.length) {
-            const section = detailSection(++n, "On track");
-            p.progress.forEach(function (bar) {
-              if (!bar) return;
-              const pct = Math.max(0, Math.min(100, Number(bar.pct) || 0));
-              const item = el("div", "progress-item");
-              const head = el("div", "progress-head");
-              head.appendChild(el("span", "progress-label", bar.label || ""));
-              head.appendChild(el("span", "progress-pct", pct + "%"));
-              item.appendChild(head);
-              const track = el("div", "progress-track");
-              const fill = el("div", "progress-fill");
-              fill.style.width = pct + "%";
-              track.appendChild(fill);
-              item.appendChild(track);
-              section.appendChild(item);
-            });
-            detail.appendChild(section);
-          }
+          detail.appendChild(section);
+        }
+        if (Array.isArray(p.progress) && p.progress.length) {
+          const section = detailSection(++n, "On track");
+          p.progress.forEach(function (bar) {
+            if (!bar) return;
+            const pct = Math.max(0, Math.min(100, Number(bar.pct) || 0));
+            const item = el("div", "progress-item");
+            const head = el("div", "progress-head");
+            head.appendChild(el("span", "progress-label", bar.label || ""));
+            head.appendChild(el("span", "progress-pct", pct + "%"));
+            item.appendChild(head);
+            const track = el("div", "progress-track");
+            const fill = el("div", "progress-fill");
+            fill.style.width = pct + "%";
+            track.appendChild(fill);
+            item.appendChild(track);
+            section.appendChild(item);
+          });
+          detail.appendChild(section);
+        }
+        {
+          const section = detailSection(++n, "Recent activity");
           if (Array.isArray(p.recent) && p.recent.length) {
-            const section = detailSection(++n, "Recent activity");
             const list = el("ul", "recent-list");
             p.recent.forEach(function (r) { list.appendChild(el("li", null, r)); });
             section.appendChild(list);
-            detail.appendChild(section);
+          } else {
+            section.appendChild(el("p", "empty-state", "No activity logged yet"));
           }
+          detail.appendChild(section);
+        }
+        {
+          const section = detailSection(++n, "Who's on it");
           if (p.owner) {
-            const section = detailSection(++n, "Who's on it");
             const people = el("div", "people");
             const person = el("div", "person" + (p.owner === "Owner" ? " is-owner" : ""));
             person.appendChild(el("div", "avatar", p.owner.charAt(0)));
@@ -743,20 +758,22 @@
             if (ROLES[p.owner]) person.appendChild(el("div", "person-role", ROLES[p.owner]));
             people.appendChild(person);
             section.appendChild(people);
-            detail.appendChild(section);
+          } else {
+            section.appendChild(el("p", "empty-state", "Not assigned"));
           }
-          const toggle = el("button", "detail-toggle", "Details ▾");
-          toggle.type = "button";
-          toggle.setAttribute("aria-expanded", "false");
-          toggle.addEventListener("click", function () {
-            const open = detail.hidden;
-            detail.hidden = !open;
-            toggle.textContent = open ? "Hide details ▴" : "Details ▾";
-            toggle.setAttribute("aria-expanded", open ? "true" : "false");
-          });
-          card.appendChild(toggle);
-          card.appendChild(detail);
+          detail.appendChild(section);
         }
+        const toggle = el("button", "detail-toggle", "Details ▾");
+        toggle.type = "button";
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.addEventListener("click", function () {
+          const open = detail.hidden;
+          detail.hidden = !open;
+          toggle.textContent = open ? "Hide details ▴" : "Details ▾";
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        card.appendChild(toggle);
+        card.appendChild(detail);
         cardsEl.appendChild(card);
       });
     }
