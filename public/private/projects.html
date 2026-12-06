@@ -695,19 +695,13 @@
 
     const TIER = { action: 0, ontrack: 1, paused: 2 };
 
-    function slugify(title) {
-      return String(title || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-    }
-
     let listScrollY = 0;
+    let sortedProjects = [];
 
     function route() {
       if (!projectsData) return;
-      const projects = Array.isArray(projectsData.projects) ? projectsData.projects : [];
-      const match = location.hash.match(/^#\/project\/(.+)$/);
-      const project = match
-        ? projects.find(function (p) { return slugify(p.title) === match[1]; })
-        : null;
+      const match = location.hash.match(/^#\/project\/(\d+)$/);
+      const project = match ? sortedProjects[Number(match[1])] : null;
       if (project) {
         renderDetail(project);
         listViewEl.hidden = true;
@@ -864,7 +858,8 @@
         return b.last_activity < a.last_activity ? -1 : (b.last_activity > a.last_activity ? 1 : 0);
       });
 
-      sorted.forEach(function (p) {
+      sortedProjects = sorted;
+      sorted.forEach(function (p, idx) {
         const card = el("article", "card");
         const head = el("div", "card-head");
         head.appendChild(el("h3", null, p.title));
@@ -882,7 +877,7 @@
         card.appendChild(meta);
 
         const link = el("a", "detail-toggle", "Details");
-        link.href = "#/project/" + slugify(p.title);
+        link.href = "#/project/" + idx;
         link.addEventListener("click", function () { listScrollY = window.scrollY; });
         card.appendChild(link);
         cardsEl.appendChild(card);
@@ -934,6 +929,7 @@
       detailViewEl.textContent = "";
       detailViewEl.hidden = true;
       listViewEl.hidden = false;
+      history.replaceState(null, "", "#/");
       dashboardEl.hidden = true;
       promptForm.hidden = false;
       passInput.value = "";
