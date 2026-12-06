@@ -532,6 +532,67 @@
       color: var(--muted);
     }
 
+    .completed-head {
+      margin-top: 28px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .card.completed {
+      opacity: 0.65;
+    }
+
+    .card.completed h3 {
+      color: var(--muted);
+    }
+
+    .complete-row {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .complete-btn {
+      background: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0;
+    }
+
+    .complete-btn:hover {
+      background: #262626;
+    }
+
+    .complete-btn.reopen {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .complete-btn.reopen:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .complete-note {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .completed-state {
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
   </style>
 </head>
 <body>
@@ -558,6 +619,10 @@
           <button type="button" id="lock">Lock</button>
         </div>
         <div class="cards" id="cards"></div>
+        <div id="completed-section" hidden>
+          <h3 class="completed-head" id="completed-head"></h3>
+          <div class="cards" id="completed-cards"></div>
+        </div>
       </div>
       <div id="detail-view" hidden></div>
     </section>
@@ -585,6 +650,9 @@
     const summaryEl = document.getElementById("summary");
     const chipRowEl = document.getElementById("chip-row");
     const cardsEl = document.getElementById("cards");
+    const completedSectionEl = document.getElementById("completed-section");
+    const completedHeadEl = document.getElementById("completed-head");
+    const completedCardsEl = document.getElementById("completed-cards");
     const lockBtn = document.getElementById("lock");
 
     function base64ToBytes(b64) {
@@ -669,6 +737,49 @@
     };
 
     const TIER = { action: 0, ontrack: 1, paused: 2 };
+
+    const MARKS_KEY = "dashboard-completed-v1";
+    let completedMarks = loadMarks();
+    let projectHashes = new Map();
+
+    function loadMarks() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(MARKS_KEY) || "[]");
+        if (!Array.isArray(arr)) return new Set();
+        return new Set(arr.filter(function (v) {
+          return typeof v === "string" && /^[0-9a-f]{16}$/.test(v);
+        }));
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveMarks() {
+      try {
+        localStorage.setItem(MARKS_KEY, JSON.stringify(Array.from(completedMarks)));
+      } catch (e) {}
+    }
+
+    async function computeHashes(projects) {
+      projectHashes = new Map();
+      try {
+        await Promise.all(projects.map(async function (p) {
+          const bytes = new TextEncoder().encode(p.title || "");
+          const digest = await crypto.subtle.digest("SHA-256", bytes);
+          const hex = Array.from(new Uint8Array(digest))
+            .map(function (b) { return b.toString(16).padStart(2, "0"); })
+            .join("");
+          projectHashes.set(p.title, hex.slice(0, 16));
+        }));
+      } catch (e) {
+        projectHashes = new Map();
+      }
+    }
+
+    function isCompleted(p) {
+      const hash = projectHashes.get(p.title);
+      return !!hash && completedMarks.has(hash);
+    }
 
     let listScrollY = 0;
     let sortedProjects = [];
@@ -783,6 +894,36 @@
         body.appendChild(section);
       }
       detailViewEl.appendChild(body);
+
+      const hash = projectHashes.get(p.title);
+      if (hash) {
+        const row = el("div", "complete-row");
+        if (isCompleted(p)) {
+          row.appendChild(el("div", "completed-state", "Marked completed on this device"));
+          const btn = el("button", "complete-btn reopen", "Reopen");
+          btn.type = "button";
+          btn.addEventListener("click", function () { toggleCompleted(p, false); });
+          row.appendChild(btn);
+        } else {
+          const btn = el("button", "complete-btn", "✓ Mark completed");
+          btn.type = "button";
+          btn.addEventListener("click", function () { toggleCompleted(p, true); });
+          row.appendChild(btn);
+          row.appendChild(el("div", "complete-note", "Marks it completed on this device. Tell Muse in chat to close it for real."));
+        }
+        detailViewEl.appendChild(row);
+      }
+    }
+
+    function toggleCompleted(p, done) {
+      const hash = projectHashes.get(p.title);
+      if (!hash) return;
+      if (done) completedMarks.add(hash); else completedMarks.delete(hash);
+      saveMarks();
+      renderDashboard(projectsData);
+      const idx = sortedProjects.indexOf(p);
+      history.replaceState(null, "", "#/project/" + idx);
+      renderDetail(p);
     }
 
     window.addEventListener("hashchange", route);
@@ -796,9 +937,21 @@
 
       summaryEl.textContent = "";
       cardsEl.textContent = "";
+      completedCardsEl.textContent = "";
+
+      // Needs-action first, then most recent activity.
+      const sorted = projects.slice().sort(function (a, b) {
+        const tierDiff = (TIER[a.attention] ?? 3) - (TIER[b.attention] ?? 3);
+        if (tierDiff !== 0) return tierDiff;
+        return b.last_activity < a.last_activity ? -1 : (b.last_activity > a.last_activity ? 1 : 0);
+      });
+
+      const active = sorted.filter(function (p) { return !isCompleted(p); });
+      const completed = sorted.filter(function (p) { return isCompleted(p); });
+      sortedProjects = active.concat(completed);
 
       const counts = { action: 0, ontrack: 0, paused: 0 };
-      projects.forEach(function (p) {
+      active.forEach(function (p) {
         if (Object.prototype.hasOwnProperty.call(counts, p.attention)) counts[p.attention]++;
       });
       [["action", "Needs action"], ["ontrack", "On track"], ["paused", "Paused"]].forEach(function (pair) {
@@ -820,16 +973,8 @@
         chipRowEl.appendChild(chip);
       }
 
-      // Needs-action first, then most recent activity.
-      const sorted = projects.slice().sort(function (a, b) {
-        const tierDiff = (TIER[a.attention] ?? 3) - (TIER[b.attention] ?? 3);
-        if (tierDiff !== 0) return tierDiff;
-        return b.last_activity < a.last_activity ? -1 : (b.last_activity > a.last_activity ? 1 : 0);
-      });
-
-      sortedProjects = sorted;
-      sorted.forEach(function (p, idx) {
-        const card = el("article", "card");
+      function buildCard(p, idx, done) {
+        const card = el("article", "card" + (done ? " completed" : ""));
         const head = el("div", "card-head");
         head.appendChild(el("h3", null, p.title));
         const pill = el("span", "status-pill " + p.attention);
@@ -849,7 +994,17 @@
         link.href = "#/project/" + idx;
         link.addEventListener("click", function () { listScrollY = window.scrollY; });
         card.appendChild(link);
-        cardsEl.appendChild(card);
+        return card;
+      }
+
+      active.forEach(function (p, i) {
+        cardsEl.appendChild(buildCard(p, i, false));
+      });
+
+      completedSectionEl.hidden = completed.length === 0;
+      completedHeadEl.textContent = "Completed (" + completed.length + ")";
+      completed.forEach(function (p, i) {
+        completedCardsEl.appendChild(buildCard(p, active.length + i, true));
       });
     }
 
@@ -890,12 +1045,15 @@
       }
       projectsData = null;
       sortedProjects = [];
+      projectHashes = new Map();
       kickerEl.textContent = "";
       titleEl.textContent = "";
       subtitleEl.textContent = "";
       summaryEl.textContent = "";
       chipRowEl.textContent = "";
       cardsEl.textContent = "";
+      completedCardsEl.textContent = "";
+      completedSectionEl.hidden = true;
       detailViewEl.textContent = "";
       detailViewEl.hidden = true;
       listViewEl.hidden = false;
@@ -917,6 +1075,7 @@
         projectsData = await decryptPayload(passInput.value);
         passInput.value = "";
         failedAttempts = 0;
+        await computeHashes(projectsData.projects || []);
         renderDashboard(projectsData);
         promptForm.hidden = true;
         dashboardEl.hidden = false;
