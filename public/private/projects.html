@@ -469,9 +469,9 @@
 
     <section id="dashboard" hidden>
       <div class="dash-header">
-        <span class="kicker">Project Status</span>
-        <h2 class="dash-title">Project Status</h2>
-        <p class="dash-subtitle">Needs action first, then most recent activity.</p>
+        <span class="kicker" id="dash-kicker"></span>
+        <h2 class="dash-title" id="dash-title"></h2>
+        <p class="dash-subtitle" id="dash-subtitle"></p>
         <div class="chip-row" id="chip-row"></div>
       </div>
       <div class="dash-head">
@@ -496,6 +496,9 @@
     const unlockBtn = document.getElementById("unlock");
     const errorEl = document.getElementById("error");
     const dashboardEl = document.getElementById("dashboard");
+    const kickerEl = document.getElementById("dash-kicker");
+    const titleEl = document.getElementById("dash-title");
+    const subtitleEl = document.getElementById("dash-subtitle");
     const summaryEl = document.getElementById("summary");
     const chipRowEl = document.getElementById("chip-row");
     const cardsEl = document.getElementById("cards");
@@ -586,6 +589,11 @@
 
     function renderDashboard(data) {
       const projects = data.projects || [];
+
+      kickerEl.textContent = data.kicker || "";
+      titleEl.textContent = data.title || "";
+      subtitleEl.textContent = data.subtitle || "";
+
       summaryEl.textContent = "";
       cardsEl.textContent = "";
 
@@ -731,6 +739,9 @@
         idleTimer = null;
       }
       projectsData = null;
+      kickerEl.textContent = "";
+      titleEl.textContent = "";
+      subtitleEl.textContent = "";
       summaryEl.textContent = "";
       chipRowEl.textContent = "";
       cardsEl.textContent = "";
