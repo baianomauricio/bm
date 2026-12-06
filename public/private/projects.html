@@ -298,6 +298,7 @@
     }
 
     .detail-toggle {
+      display: inline-block;
       margin-top: 14px;
       background: #ffffff;
       border: 1px solid var(--ink);
@@ -306,11 +307,69 @@
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--ink);
+      text-decoration: none;
     }
 
     .detail-toggle:hover {
       background: var(--ink);
       color: #ffffff;
+    }
+
+    .breadcrumbs {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .breadcrumbs a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .breadcrumbs a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    .breadcrumbs .current {
+      color: var(--ink);
+    }
+
+    .detail-header {
+      margin-top: 16px;
+    }
+
+    .detail-header .detail-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .detail-header h2 {
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .detail-header .detail-meta {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .detail-body {
+      margin-top: 20px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
     }
 
     .detail {
@@ -512,17 +571,20 @@
     </form>
 
     <section id="dashboard" hidden>
-      <div class="dash-header">
-        <span class="kicker" id="dash-kicker"></span>
-        <h2 class="dash-title" id="dash-title"></h2>
-        <p class="dash-subtitle" id="dash-subtitle"></p>
-        <div class="chip-row" id="chip-row"></div>
+      <div id="list-view">
+        <div class="dash-header">
+          <span class="kicker" id="dash-kicker"></span>
+          <h2 class="dash-title" id="dash-title"></h2>
+          <p class="dash-subtitle" id="dash-subtitle"></p>
+          <div class="chip-row" id="chip-row"></div>
+        </div>
+        <div class="dash-head">
+          <div class="summary" id="summary"></div>
+          <button type="button" id="lock">Lock</button>
+        </div>
+        <div class="cards" id="cards"></div>
       </div>
-      <div class="dash-head">
-        <div class="summary" id="summary"></div>
-        <button type="button" id="lock">Lock</button>
-      </div>
-      <div class="cards" id="cards"></div>
+      <div id="detail-view" hidden></div>
     </section>
   </main>
 
@@ -540,6 +602,8 @@
     const unlockBtn = document.getElementById("unlock");
     const errorEl = document.getElementById("error");
     const dashboardEl = document.getElementById("dashboard");
+    const listViewEl = document.getElementById("list-view");
+    const detailViewEl = document.getElementById("detail-view");
     const kickerEl = document.getElementById("dash-kicker");
     const titleEl = document.getElementById("dash-title");
     const subtitleEl = document.getElementById("dash-subtitle");
@@ -631,6 +695,135 @@
 
     const TIER = { action: 0, ontrack: 1, paused: 2 };
 
+    function slugify(title) {
+      return String(title || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    }
+
+    let listScrollY = 0;
+
+    function route() {
+      if (!projectsData) return;
+      const projects = Array.isArray(projectsData.projects) ? projectsData.projects : [];
+      const match = location.hash.match(/^#\/project\/(.+)$/);
+      const project = match
+        ? projects.find(function (p) { return slugify(p.title) === match[1]; })
+        : null;
+      if (project) {
+        renderDetail(project);
+        listViewEl.hidden = true;
+        detailViewEl.hidden = false;
+        window.scrollTo(0, 0);
+      } else {
+        detailViewEl.hidden = true;
+        detailViewEl.textContent = "";
+        listViewEl.hidden = false;
+        window.scrollTo(0, listScrollY);
+      }
+    }
+
+    function renderDetail(p) {
+      detailViewEl.textContent = "";
+
+      const crumbs = el("nav", "breadcrumbs");
+      const root = el("a", null, projectsData.title || "");
+      root.href = "#/";
+      crumbs.appendChild(root);
+      crumbs.appendChild(el("span", null, "›"));
+      crumbs.appendChild(el("span", "current", p.title));
+      detailViewEl.appendChild(crumbs);
+
+      const header = el("div", "detail-header");
+      const titleRow = el("div", "detail-title-row");
+      titleRow.appendChild(el("h2", null, p.title));
+      const pill = el("span", "status-pill " + p.attention);
+      pill.appendChild(el("span", "dot"));
+      pill.appendChild(document.createTextNode(BADGES[p.attention] || p.attention));
+      titleRow.appendChild(pill);
+      header.appendChild(titleRow);
+      const meta = el("p", "detail-meta", relativeDate(p.last_activity));
+      meta.title = p.last_activity;
+      header.appendChild(meta);
+      detailViewEl.appendChild(header);
+
+      const body = el("div", "detail-body");
+      let n = 0;
+      {
+        const section = detailSection(++n, "Blocker + ask");
+        if (p.blocker || p.ask) {
+          const box = el("div", "blocker-box");
+          if (p.blocker) {
+            box.appendChild(el("div", "mini-label", "Blocker"));
+            box.appendChild(el("p", "blocker-text", p.blocker));
+          }
+          if (p.ask) {
+            box.appendChild(el("div", "mini-label ask-label", "The ask"));
+            box.appendChild(el("p", "ask-text", p.ask));
+          }
+          section.appendChild(box);
+        } else {
+          section.appendChild(el("p", "empty-state", "No blocker recorded"));
+        }
+        body.appendChild(section);
+      }
+      {
+        const section = detailSection(++n, "Next step");
+        if (p.next_step) {
+          section.appendChild(el("p", null, p.next_step));
+        } else {
+          section.appendChild(el("p", "empty-state", "Not set yet"));
+        }
+        body.appendChild(section);
+      }
+      if (Array.isArray(p.progress) && p.progress.length) {
+        const section = detailSection(++n, "On track");
+        p.progress.forEach(function (bar) {
+          if (!bar) return;
+          const pct = Math.max(0, Math.min(100, Number(bar.pct) || 0));
+          const item = el("div", "progress-item");
+          const head = el("div", "progress-head");
+          head.appendChild(el("span", "progress-label", bar.label || ""));
+          head.appendChild(el("span", "progress-pct", pct + "%"));
+          item.appendChild(head);
+          const track = el("div", "progress-track");
+          const fill = el("div", "progress-fill");
+          fill.style.width = pct + "%";
+          track.appendChild(fill);
+          item.appendChild(track);
+          section.appendChild(item);
+        });
+        body.appendChild(section);
+      }
+      {
+        const section = detailSection(++n, "Recent activity");
+        if (Array.isArray(p.recent) && p.recent.length) {
+          const list = el("ul", "recent-list");
+          p.recent.forEach(function (r) { list.appendChild(el("li", null, r)); });
+          section.appendChild(list);
+        } else {
+          section.appendChild(el("p", "empty-state", "No activity logged yet"));
+        }
+        body.appendChild(section);
+      }
+      {
+        const section = detailSection(++n, "Who's on it");
+        if (p.owner) {
+          const people = el("div", "people");
+          const person = el("div", "person" + (p.owner === "Owner" ? " is-owner" : ""));
+          person.appendChild(el("div", "avatar", p.owner.charAt(0)));
+          person.appendChild(el("div", "person-name", p.owner));
+          if (ROLES[p.owner]) person.appendChild(el("div", "person-role", ROLES[p.owner]));
+          people.appendChild(person);
+          section.appendChild(people);
+        } else {
+          section.appendChild(el("p", "empty-state", "Not assigned"));
+        }
+        body.appendChild(section);
+      }
+      detailViewEl.appendChild(body);
+    }
+
+    window.addEventListener("hashchange", route);
+
     function renderDashboard(data) {
       const projects = data.projects || [];
 
@@ -688,92 +881,10 @@
         meta.appendChild(date);
         card.appendChild(meta);
 
-        const detail = el("div", "detail");
-        detail.hidden = true;
-        let n = 0;
-        {
-          const section = detailSection(++n, "Blocker + ask");
-          if (p.blocker || p.ask) {
-            const box = el("div", "blocker-box");
-            if (p.blocker) {
-              box.appendChild(el("div", "mini-label", "Blocker"));
-              box.appendChild(el("p", "blocker-text", p.blocker));
-            }
-            if (p.ask) {
-              box.appendChild(el("div", "mini-label ask-label", "The ask"));
-              box.appendChild(el("p", "ask-text", p.ask));
-            }
-            section.appendChild(box);
-          } else {
-            section.appendChild(el("p", "empty-state", "No blocker recorded"));
-          }
-          detail.appendChild(section);
-        }
-        {
-          const section = detailSection(++n, "Next step");
-          if (p.next_step) {
-            section.appendChild(el("p", null, p.next_step));
-          } else {
-            section.appendChild(el("p", "empty-state", "Not set yet"));
-          }
-          detail.appendChild(section);
-        }
-        if (Array.isArray(p.progress) && p.progress.length) {
-          const section = detailSection(++n, "On track");
-          p.progress.forEach(function (bar) {
-            if (!bar) return;
-            const pct = Math.max(0, Math.min(100, Number(bar.pct) || 0));
-            const item = el("div", "progress-item");
-            const head = el("div", "progress-head");
-            head.appendChild(el("span", "progress-label", bar.label || ""));
-            head.appendChild(el("span", "progress-pct", pct + "%"));
-            item.appendChild(head);
-            const track = el("div", "progress-track");
-            const fill = el("div", "progress-fill");
-            fill.style.width = pct + "%";
-            track.appendChild(fill);
-            item.appendChild(track);
-            section.appendChild(item);
-          });
-          detail.appendChild(section);
-        }
-        {
-          const section = detailSection(++n, "Recent activity");
-          if (Array.isArray(p.recent) && p.recent.length) {
-            const list = el("ul", "recent-list");
-            p.recent.forEach(function (r) { list.appendChild(el("li", null, r)); });
-            section.appendChild(list);
-          } else {
-            section.appendChild(el("p", "empty-state", "No activity logged yet"));
-          }
-          detail.appendChild(section);
-        }
-        {
-          const section = detailSection(++n, "Who's on it");
-          if (p.owner) {
-            const people = el("div", "people");
-            const person = el("div", "person" + (p.owner === "Owner" ? " is-owner" : ""));
-            person.appendChild(el("div", "avatar", p.owner.charAt(0)));
-            person.appendChild(el("div", "person-name", p.owner));
-            if (ROLES[p.owner]) person.appendChild(el("div", "person-role", ROLES[p.owner]));
-            people.appendChild(person);
-            section.appendChild(people);
-          } else {
-            section.appendChild(el("p", "empty-state", "Not assigned"));
-          }
-          detail.appendChild(section);
-        }
-        const toggle = el("button", "detail-toggle", "Details ▾");
-        toggle.type = "button";
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.addEventListener("click", function () {
-          const open = detail.hidden;
-          detail.hidden = !open;
-          toggle.textContent = open ? "Hide details ▴" : "Details ▾";
-          toggle.setAttribute("aria-expanded", open ? "true" : "false");
-        });
-        card.appendChild(toggle);
-        card.appendChild(detail);
+        const link = el("a", "detail-toggle", "Details");
+        link.href = "#/project/" + slugify(p.title);
+        link.addEventListener("click", function () { listScrollY = window.scrollY; });
+        card.appendChild(link);
         cardsEl.appendChild(card);
       });
     }
@@ -820,6 +931,9 @@
       summaryEl.textContent = "";
       chipRowEl.textContent = "";
       cardsEl.textContent = "";
+      detailViewEl.textContent = "";
+      detailViewEl.hidden = true;
+      listViewEl.hidden = false;
       dashboardEl.hidden = true;
       promptForm.hidden = false;
       passInput.value = "";
@@ -840,6 +954,7 @@
         renderDashboard(projectsData);
         promptForm.hidden = true;
         dashboardEl.hidden = false;
+        route();
         armIdleLock();
       } catch (err) {
         projectsData = null;
