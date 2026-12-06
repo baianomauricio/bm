@@ -313,34 +313,24 @@
       color: #ffffff;
     }
 
-    .breadcrumbs {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+    .breadcrumb-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 25px; z-index: 100;
+      display: flex; align-items: center; gap: 8px; padding: 0 12px;
+      overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+      background: #fff; border-bottom: 1px solid #ddd;
+      font-size: 12px; line-height: 25px;
     }
+    .breadcrumb-bar::-webkit-scrollbar { display: none; }
+    .breadcrumb-bar a { color: #234f86; text-underline-offset: .17em; }
+    .breadcrumb-bar a:hover { color: #102f58; }
+    .breadcrumb-bar a:focus-visible { outline: 2px solid #234f86; outline-offset: 2px; }
 
-    .breadcrumbs a {
-      color: var(--muted);
-      text-decoration: none;
-    }
+    body.detail-open { padding-top: 25px; }
 
-    .breadcrumbs a:hover {
+    .description {
+      font-size: 15px;
       color: var(--ink);
-      text-decoration: underline;
-    }
-
-    .breadcrumbs .sep {
-      margin: 0 6px;
-      color: #d1d5db;
-    }
-
-    .breadcrumbs .current {
-      color: var(--text);
+      margin: 10px 0 0;
     }
 
     .detail-header {
@@ -496,6 +486,13 @@
       margin-top: 12px;
     }
 
+    .link-line {
+      flex: 1;
+      height: 1.5px;
+      background: #d1d5db;
+      margin-top: 19px;
+    }
+
     .person {
       text-align: center;
       width: 74px;
@@ -607,6 +604,7 @@
     </form>
 
     <section id="dashboard" hidden>
+      <nav class="breadcrumb-bar" id="detail-crumbs" aria-label="Breadcrumb" hidden></nav>
       <div id="list-view">
         <div class="dash-header">
           <span class="kicker" id="dash-kicker"></span>
@@ -644,6 +642,7 @@
     const dashboardEl = document.getElementById("dashboard");
     const listViewEl = document.getElementById("list-view");
     const detailViewEl = document.getElementById("detail-view");
+    const crumbsBarEl = document.getElementById("detail-crumbs");
     const kickerEl = document.getElementById("dash-kicker");
     const titleEl = document.getElementById("dash-title");
     const subtitleEl = document.getElementById("dash-subtitle");
@@ -792,10 +791,15 @@
         renderDetail(project);
         listViewEl.hidden = true;
         detailViewEl.hidden = false;
+        crumbsBarEl.hidden = false;
+        document.body.classList.add("detail-open");
         window.scrollTo(0, 0);
       } else {
         detailViewEl.hidden = true;
         detailViewEl.textContent = "";
+        crumbsBarEl.hidden = true;
+        crumbsBarEl.textContent = "";
+        document.body.classList.remove("detail-open");
         listViewEl.hidden = false;
         window.scrollTo(0, listScrollY);
       }
@@ -804,13 +808,16 @@
     function renderDetail(p) {
       detailViewEl.textContent = "";
 
-      const crumbs = el("nav", "breadcrumbs");
+      crumbsBarEl.textContent = "";
       const root = el("a", null, projectsData.title || "");
       root.href = "#/";
-      crumbs.appendChild(root);
-      crumbs.appendChild(el("span", "sep", "›"));
-      crumbs.appendChild(el("span", "current", p.title));
-      detailViewEl.appendChild(crumbs);
+      crumbsBarEl.appendChild(root);
+      const sep = el("span", null, "/");
+      sep.setAttribute("aria-hidden", "true");
+      crumbsBarEl.appendChild(sep);
+      const current = el("span", null, p.title);
+      current.setAttribute("aria-current", "page");
+      crumbsBarEl.appendChild(current);
 
       const header = el("div", "detail-header");
       header.appendChild(el("h2", null, p.title));
@@ -823,6 +830,7 @@
       activity.title = p.last_activity;
       meta.appendChild(activity);
       header.appendChild(meta);
+      if (p.description) header.appendChild(el("p", "description", p.description));
       detailViewEl.appendChild(header);
 
       const body = el("div", "detail-body");
@@ -880,13 +888,21 @@
       }
       {
         const section = detailSection(++n, "Who's on it");
-        if (p.owner) {
+        const peopleList = (Array.isArray(p.people) && p.people.length)
+          ? p.people
+          : (p.owner ? [{ name: p.owner, role: ROLES[p.owner] || "" }] : []);
+        if (peopleList.length) {
           const people = el("div", "people");
-          const person = el("div", "person" + (p.owner === "Owner" ? " is-owner" : ""));
-          person.appendChild(el("div", "avatar", p.owner === "Owner" ? "ME" : p.owner.slice(0, 2).toUpperCase()));
-          person.appendChild(el("div", "person-name", p.owner === "Owner" ? "You" : p.owner));
-          if (ROLES[p.owner]) person.appendChild(el("div", "person-role", ROLES[p.owner]));
-          people.appendChild(person);
+          peopleList.forEach(function (personData, i) {
+            if (i > 0) people.appendChild(el("div", "link-line"));
+            const isOwner = personData.name === "Owner";
+            const person = el("div", "person" + (isOwner ? " is-owner" : ""));
+            person.appendChild(el("div", "avatar", isOwner ? "ME" : (personData.name || "").slice(0, 2).toUpperCase()));
+            person.appendChild(el("div", "person-name", isOwner ? "You" : personData.name));
+            const role = personData.role || ROLES[personData.name];
+            if (role) person.appendChild(el("div", "person-role", role));
+            people.appendChild(person);
+          });
           section.appendChild(people);
         } else {
           section.appendChild(el("p", "empty-state", "—"));
@@ -1056,6 +1072,9 @@
       completedSectionEl.hidden = true;
       detailViewEl.textContent = "";
       detailViewEl.hidden = true;
+      crumbsBarEl.hidden = true;
+      crumbsBarEl.textContent = "";
+      document.body.classList.remove("detail-open");
       listViewEl.hidden = false;
       history.replaceState(null, "", "#/");
       dashboardEl.hidden = true;
