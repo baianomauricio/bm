@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex,nofollow" />
+  <meta name="referrer" content="no-referrer" />
   <title>Private</title>
   <style>
     :root {
@@ -234,7 +235,7 @@
 
     <form class="prompt-card" id="prompt" autocomplete="off">
       <label for="passphrase">Passphrase</label>
-      <input type="password" id="passphrase" autocomplete="current-password" />
+      <input type="password" id="passphrase" autocomplete="current-password" autocapitalize="none" spellcheck="false" />
       <button type="submit" id="unlock">Unlock</button>
       <p class="error" id="error" role="alert"></p>
     </form>
@@ -371,7 +372,41 @@
       });
     }
 
+    // Failed-attempt backoff: slows guessing through this UI only. It does
+    // nothing against offline attack on the downloaded ciphertext — the
+    // passphrase's entropy is the real control there.
+    let failedAttempts = 0;
+    let backoffTimer = null;
+
+    // Auto-lock: 5 minutes idle (reset on pointer/key activity), plus lock
+    // when the tab is hidden or the page is left (pagehide also keeps the
+    // decrypted dashboard out of the back/forward cache).
+    const IDLE_LOCK_MS = 5 * 60 * 1000;
+    let idleTimer = null;
+
+    function armIdleLock() {
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(lock, IDLE_LOCK_MS);
+    }
+
+    function noteActivity() {
+      if (!dashboardEl.hidden) armIdleLock();
+    }
+
+    document.addEventListener("pointerdown", noteActivity);
+    document.addEventListener("keydown", noteActivity);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && !dashboardEl.hidden) lock();
+    });
+    window.addEventListener("pagehide", function () {
+      if (!dashboardEl.hidden) lock();
+    });
+
     function lock() {
+      if (idleTimer) {
+        clearTimeout(idleTimer);
+        idleTimer = null;
+      }
       projectsData = null;
       summaryEl.textContent = "";
       generatedEl.textContent = "";
@@ -385,22 +420,31 @@
 
     promptForm.addEventListener("submit", async function (event) {
       event.preventDefault();
+      if (unlockBtn.disabled) return;
       errorEl.textContent = "";
       unlockBtn.disabled = true;
       unlockBtn.textContent = "Unlocking…";
       try {
         projectsData = await decryptPayload(passInput.value);
         passInput.value = "";
+        failedAttempts = 0;
         renderDashboard(projectsData);
         promptForm.hidden = true;
         dashboardEl.hidden = false;
+        armIdleLock();
       } catch (err) {
         projectsData = null;
         errorEl.textContent = "Incorrect passphrase.";
-      } finally {
-        unlockBtn.disabled = false;
+        failedAttempts++;
         unlockBtn.textContent = "Unlock";
+        const delay = Math.min(1000 * Math.pow(2, failedAttempts - 1), 30000);
+        backoffTimer = setTimeout(function () {
+          unlockBtn.disabled = false;
+        }, delay);
+        return;
       }
+      unlockBtn.disabled = false;
+      unlockBtn.textContent = "Unlock";
     });
 
     lockBtn.addEventListener("click", lock);
