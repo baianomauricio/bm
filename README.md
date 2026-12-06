@@ -12,7 +12,7 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 
 | Route | Content |
 |---|---|
-| `/` | Holding page — minimal, with Hobby → Finance, Retirement → Planning and Technical expandable launchers side by side, linking the finance, retirement and technical pages |
+| `/` | Holding page — minimal, with Hobby → Finance, Retirement → Planning, Technical and Security expandable launchers side by side, linking the finance, retirement, technical and security pages |
 | `/finance/stocks/chart_pattern.html` | Bearish Candlestick Patterns reference - 16 pattern cards with example charts, plus a MACD Indicator section (signal line crossover, divergence, centerline crossover — bullish and bearish) |
 | `/finance/stocks/market_recovery.html` | Market Shocks & Recovery - S&P 500 returns 1 and 12 months after 28 major world events, 1940–2026, with sparklines and a near-a-recession column (source: LPL Financial; three rows computed from index closes) |
 | `/finance/stocks/tax_control_triangle.html` | The Tax Control Triangle - taxable, tax-deferred and tax-free buckets diagram with a worked $180k example (source: retirement-planning seminar slide, owner's photographs) |
@@ -20,13 +20,13 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 | `/technical/iphone_tips.html` | iPhone Tips - security, storage, hidden codes, Wi-Fi troubleshooting and a Pi-hole + Nextcloud home-server guide, collected from saved posts |
 | `/technical/mac_tips.html` | Mac Tips - privacy, trackpad and Finder settings for a new MacBook, collected from saved posts |
 | `/technical/whatsapp_tips.html` | WhatsApp Tips - two-step verification security PIN how-to and document-sharing caution |
-| `/finance/security/ssn_locks.html` | SSN Protection: 7 Free Locks - credit-bureau freezes, IRS IP PIN, E-Verify Self Lock, Social Security account block, ChexSystems, NCTUE, and Innovis & LexisNexis freezes (source: @smartfinancesociety Instagram carousel) |
+| `/security/ssn_locks.html` | SSN Protection: 7 Free Locks - credit-bureau freezes, IRS IP PIN, E-Verify Self Lock, Social Security account block, ChexSystems, NCTUE, and Innovis & LexisNexis freezes (source: @smartfinancesociety Instagram carousel) |
 | `/ai/` | AI hobby index |
 | `/ai/claude-secret-codes.html` | Five Claude prompt shortcuts from Outskill, with attribution and unverified-claims notes |
 
 ## Site-wide behavior
 
-- **Breadcrumb bar:** a fixed 25px bar at the top of every page, showing the trail from Home (e.g. Home / Finance / Stocks / Chart Patterns). Finance and Stocks are plain text until index pages exist for those segments. The bar scrolls horizontally on narrow screens.
+- **Breadcrumb bar:** a fixed 25px bar at the top of every page, showing the trail from Home (e.g. Home / Finance / Stocks / Chart Patterns). Finance, Stocks and Security are plain text until index pages exist for those segments. The bar scrolls horizontally on narrow screens.
 - **Curtains wipe transition:** plain left-clicks on same-origin links wipe three dark panels across the screen before navigating; the new page loads covered and lifts the curtain. The panels' leading edge is slanted 12°. Vanilla JS + CSS only — no framework, no CDN, no new requests. Reduced motion disables it; with JS off, navigation is plain.
 
 ## Sitemap
@@ -39,14 +39,14 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 - https://www.baianomauricio.com/technical/iphone_tips.html (iPhone Tips reference)
 - https://www.baianomauricio.com/technical/mac_tips.html (Mac Tips reference)
 - https://www.baianomauricio.com/technical/whatsapp_tips.html (WhatsApp Tips reference)
-- https://www.baianomauricio.com/finance/security/ssn_locks.html (SSN Protection: 7 Free Locks reference)
+- https://www.baianomauricio.com/security/ssn_locks.html (SSN Protection: 7 Free Locks reference)
 
 - https://www.baianomauricio.com/ai/ (AI hobby)
 - https://www.baianomauricio.com/ai/claude-secret-codes.html (Claude prompting reference)
 
 ## Repo layout
 
-- `public/` — site source and deploy directory: the `index.html` holding page plus standalone pages in `finance/stocks/`, `finance/security/`, `retirement/planning/` and `technical/`, and the AI hobby pages in `ai/`
+- `public/` — site source and deploy directory: the `index.html` holding page plus standalone pages in `finance/stocks/`, `security/`, `retirement/planning/` and `technical/`, and the AI hobby pages in `ai/`
 - `firebase.json` — Hosting config (`public/` web root)
 - `.github/workflows/` — CI: pushes to `master` auto-deploy to production
 
