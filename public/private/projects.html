@@ -325,45 +325,48 @@
     .breadcrumb-bar a:hover { color: #102f58; }
     .breadcrumb-bar a:focus-visible { outline: 2px solid #234f86; outline-offset: 2px; }
 
-    body.detail-open { padding-top: 25px; }
+    body.detail-open { padding: 25px 16px 40px; }
+
+    body.detail-open .page { max-width: 520px; }
 
     body.detail-open .page > h1 { display: none; }
 
     .description {
       font-size: 15px;
+      line-height: 1.5;
       color: var(--ink);
-      margin: 10px 0 0;
+      margin: 14px 0 0;
     }
 
     .ga4-line {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
-      margin: 6px 0 0;
+      margin: 8px 0 0;
     }
 
     .metrics-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 12px;
-      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
     }
 
     .metric {
       background: var(--card);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 10px 12px;
+      flex: 1;
     }
 
     .metric-value {
-      font-size: 1.05rem;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.01em;
       color: var(--ink);
     }
 
     .metric-label {
-      margin-top: 4px;
-      font-size: 10px;
+      margin-top: 2px;
+      font-size: 9.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -375,7 +378,7 @@
     }
 
     .detail-header h2 {
-      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      font-size: 32px;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.1;
@@ -383,11 +386,15 @@
 
     .detail-header .status-pill {
       background: #ffffff;
-      border: 1px solid #e4e4e7;
+      border: 1px solid #e5e7eb;
       color: var(--text);
-      padding: 5px 12px;
-      font-size: 12.5px;
+      padding: 4px 11px;
+      font-size: 12px;
     }
+
+    .detail-header .status-pill.action,
+    .detail-header .status-pill.ontrack,
+    .detail-header .status-pill.paused { color: var(--text); }
 
     .detail-header .detail-meta {
       color: var(--muted);
@@ -402,7 +409,7 @@
     .detail-body {
       background: var(--card);
       border-radius: 16px;
-      padding: 22px 20px;
+      padding: 18px 20px;
       margin-top: 20px;
     }
 
@@ -412,7 +419,7 @@
       padding-top: 14px;
     }
 
-    .detail-section { margin-top: 22px; }
+    .detail-section { margin-top: 18px; }
     .detail-section:first-child { margin-top: 0; }
 
     .detail-section h4 {
@@ -534,7 +541,7 @@
 
     .link-line {
       flex: none;
-      width: 88px;
+      width: 40px;
       height: 1.5px;
       background: #d1d5db;
       margin-top: 19px;
@@ -594,7 +601,7 @@
     }
 
     .complete-row {
-      margin-top: 24px;
+      margin-top: 20px;
       text-align: left;
     }
 
@@ -604,7 +611,7 @@
       border: 1px solid var(--ink);
       border-radius: 999px;
       padding: 10px 22px;
-      font-size: 0.95rem;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       margin-top: 0;
@@ -625,9 +632,23 @@
     }
 
     .complete-note {
-      margin-top: 10px;
-      font-size: 0.8rem;
-      color: var(--muted);
+      margin-top: 8px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .generated {
+      color: #9ca3af;
+      font-size: 12px;
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .pageno {
+      color: #9ca3af;
+      font-size: 11px;
+      text-align: center;
+      margin-top: 6px;
     }
 
     .completed-state {
@@ -1008,6 +1029,14 @@
         }
         detailViewEl.appendChild(row);
       }
+
+      if (projectsData.generated_at) {
+        detailViewEl.appendChild(el("p", "generated",
+          "Generated " + formatDate(projectsData.generated_at) + " · " + relativeDate(projectsData.generated_at)));
+      }
+      const detailIdx = sortedProjects.indexOf(p);
+      detailViewEl.appendChild(el("p", "pageno",
+        "Project " + (detailIdx + 1) + " of " + sortedProjects.length));
     }
 
     function toggleCompleted(p, done) {
