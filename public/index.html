@@ -187,6 +187,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="launcher" id="launcher"></div>
       <div class="launcher" id="retirement-launcher"></div>
       <div class="launcher" id="technical-launcher"></div>
+      <div class="launcher" id="food-launcher"></div>
     </div>
     <p style="margin-top:2rem;font-size:0.8rem;color:#aaa">&copy; 2026</p>
   </main>
@@ -211,6 +212,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       { label: "iPhone Tips", href: "/technical/iphone_tips.html" },
       { label: "Mac Tips", href: "/technical/mac_tips.html" },
       { label: "WhatsApp Tips", href: "/technical/whatsapp_tips.html" }
+    ];
+
+    const FOOD_LINKS = [
+      { label: "Lettuce Restaurants", href: "/maps/lettuce.html" }
     ];
 
     function buildLauncher(containerId, menuId, triggerText, links) {
@@ -298,6 +303,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     buildLauncher("launcher", "launcher-menu", "Hobby → Finance", FINANCE_LINKS);
     buildLauncher("retirement-launcher", "retirement-launcher-menu", "Retirement → Planning", RETIREMENT_LINKS);
     buildLauncher("technical-launcher", "technical-launcher-menu", "Technical", TECHNICAL_LINKS);
+    buildLauncher("food-launcher", "food-launcher-menu", "Hobby \u2192 Food", FOOD_LINKS);
   </script>
 
   <script>

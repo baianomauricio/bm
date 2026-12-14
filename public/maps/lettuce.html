@@ -1,10 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5LXCBNQ3');</script>
+<!-- End Google Tag Manager -->
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BRBDZ471ZV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-BRBDZ471ZV');
+  </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lettuce Restaurants — Chicago Area Map</title>
-<meta name="robots" content="noindex, nofollow">
+<title>Lettuce Restaurants | Mauricio Baiano</title>
+<meta name="description" content="Map and list of the 65 Lettuce Entertain You restaurants within 50 miles of Chicago, grouped by city.">
+<link rel="canonical" href="https://www.baianomauricio.com/maps/lettuce.html">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 :root{--ink:#1a1a1a;--muted:#5a5a5a;--line:#e2e2e2;--accent:#2e7d32;--hl:#e8f5e9}
@@ -24,10 +41,20 @@ li button:hover{background:#f7f7f7}li button:focus-visible{outline:2px solid var
 li.active button{background:var(--hl)}
 .name{font-weight:600}.addr{color:var(--muted);font-size:.92rem;text-align:right}
 .dir{font-size:.85rem;color:var(--accent);white-space:nowrap}
+.breadcrumb-bar{position:fixed;top:0;left:0;right:0;height:25px;z-index:1000;display:flex;align-items:center;gap:8px;padding:0 12px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:#fafafa;border-bottom:1px solid #ddd;font-size:12px;line-height:25px}
+.breadcrumb-bar::-webkit-scrollbar{display:none}
+.breadcrumb-bar a{color:#234f86;text-underline-offset:.17em}
+.breadcrumb-bar a:focus-visible{outline:2px solid #234f86;outline-offset:2px}
+body{padding-top:25px}
 footer{color:var(--muted);font-size:.85rem;margin-top:36px}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LXCBNQ3"
+height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<nav class="breadcrumb-bar" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Hobby</span><span aria-hidden="true">/</span><span>Food</span><span aria-hidden="true">/</span><span aria-current="page">Lettuce Restaurants</span></nav>
 <main>
 <h1>Lettuce Restaurants</h1>
 <p class="sub">65 Lettuce Entertain You restaurants in the Chicago area. Tap a pin or a name.</p>
