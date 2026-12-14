@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lettuce Restaurants — Chicago Area Map</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{--ink:#1a1a1a;--muted:#5a5a5a;--line:#e2e2e2;--accent:#2e7d32;--hl:#e8f5e9}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.45}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 16px}
+#map{height:60vh;min-height:340px;border:1px solid var(--line);border-radius:12px;z-index:0}
+@media(max-width:640px){#map{height:50vh}}
+.filter{margin:20px 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filter label{font-weight:600}.filter input{flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem}
+.count{color:var(--muted);font-size:.9rem}
+h2{font-size:1.1rem;margin:28px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h2 .n{color:var(--muted);font-weight:400;font-size:.9rem}
+ul{list-style:none;margin:0;padding:0}
+li button{width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:10px 8px;cursor:pointer;font:inherit;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+li button:hover{background:#f7f7f7}li button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+li.active button{background:var(--hl)}
+.name{font-weight:600}.addr{color:var(--muted);font-size:.92rem;text-align:right}
+.dir{font-size:.85rem;color:var(--accent);white-space:nowrap}
+footer{color:var(--muted);font-size:.85rem;margin-top:36px}
+</style>
+</head>
+<body>
+<main>
+<h1>Lettuce Restaurants</h1>
+<p class="sub">65 Lettuce Entertain You restaurants in the Chicago area. Tap a pin or a name.</p>
+<div id="map" role="application" aria-label="Map of Lettuce restaurants"></div>
+<div class="filter">
+<label for="filter">Filter</label>
+<input id="filter" type="search" placeholder="Name or city…" autocomplete="off">
+<span class="count" id="count" aria-live="polite"></span>
+</div>
+<div id="list"></div>
+<footer>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+"use strict";
+const DATA=[{"name":"Aba","address":"302 N Green St","city":"Chicago","cityFull":"Chicago, IL 60607","lat":41.88686,"lng":-87.64895},{"name":"Antico Posto","address":"118 Oakbrook Center","city":"Oak Brook","cityFull":"Oak Brook, IL 60523","lat":41.85007,"lng":-87.95681},{"name":"Beatrix (River North)","address":"519 N Clark St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.89147,"lng":-87.63081},{"name":"Beatrix (Streeterville)","address":"671 N St Clair St","city":"Chicago","cityFull":"Chicago, IL 60611","lat":41.89439,"lng":-87.62261},{"name":"Beatrix (Fulton Market)","address":"834 W Fulton Market","city":"Chicago","cityFull":"Chicago, IL 60607","lat":41.88701,"lng":-87.64912},{"name":"Beatrix (Loop)","address":"155 N Wacker Dr","city":"Chicago","cityFull":"Chicago, IL 60606","lat":41.88489,"lng":-87.63625},{"name":"Beatrix (Oak Brook)","address":"272 Oakbrook Center","city":"Oak Brook","cityFull":"Oak Brook, IL 60523","lat":41.85007,"lng":-87.95687},{"name":"Beatrix Market (Streeterville)","address":"671 N St Clair St","city":"Chicago","cityFull":"Chicago, IL 60611","lat":41.89439,"lng":-87.62261},{"name":"Beatrix Market (Loop)","address":"155 N Upper Wacker Dr","city":"Chicago","cityFull":"Chicago, IL 60606","lat":41.88489,"lng":-87.63625},{"name":"Beatrix Market (DePaul Center)","address":"23 E Jackson Blvd","city":"Chicago","cityFull":"Chicago, IL 60604","lat":41.87804,"lng":-87.62679},{"name":"Big Bowl (River North)","address":"159 W Erie St","city":"Chicago","cityFull":"Chicago, IL 60611","lat":41.89376,"lng":-87.63337},{"name":"Big Bowl (Lincolnshire)","address":"215 Parkway Dr","city":"Lincolnshire","cityFull":"Lincolnshire, IL 60069","lat":42.17861,"lng":-87.92576},{"name":"Big Bowl (Schaumburg)","address":"1950 E Higgins Rd","city":"Schaumburg","cityFull":"Schaumburg, IL 60173","lat":42.03874,"lng":-88.03302},{"name":"Bub City (Chicago)","address":"435 N Clark St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.8903,"lng":-87.63078},{"name":"Bub City (Rosemont)","address":"5441 Park Pl","city":"Rosemont","cityFull":"Rosemont, IL 60018","lat":41.9786,"lng":-87.86741},{"name":"Cafe Ba-Ba-Reeba!","address":"2024 N Halsted St","city":"Chicago","cityFull":"Chicago, IL 60614","lat":41.91898,"lng":-87.64887},{"name":"Crying Tiger","address":"51 W Hubbard St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.88979,"lng":-87.62992},{"name":"Di Pescara","address":"1515 Lake Cook Rd","city":"Northbrook","cityFull":"Northbrook, IL 60062","lat":42.15041,"lng":-87.81633},{"name":"Ema (Chicago)","address":"74 W Illinois St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.89105,"lng":-87.63081},{"name":"Ema (Glenview)","address":"1320 Patriot Blvd","city":"Glenview","cityFull":"Glenview, IL 60026","lat":42.07897,"lng":-87.81666},{"name":"Gus' Sip & Dip","address":"51 W Hubbard St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.88979,"lng":-87.62992},{"name":"il Porcellino","address":"59 W Hubbard St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.88979,"lng":-87.6303},{"name":"Joe's Live (Rosemont)","address":"5441 Park Pl","city":"Rosemont","cityFull":"Rosemont, IL 60018","lat":41.9786,"lng":-87.86741},{"name":"Joe's Seafood, Prime Steak & Stone Crab","address":"60 E Grand Ave","city":"Chicago","cityFull":"Chicago, IL 60611","lat":41.89194,"lng":-87.62569},{"name":"Kitty's Cosmopolitan Club","address":"51 W Hubbard St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.88979,"lng":-87.62992},{"name":"Big City Chicken (Navy Pier)","address":"600 E Grand Ave","city":"Chicago","cityFull":"Chicago, IL 60611","lat":41.89171,"lng":-87.60926},{"name":"Frankie's By the Slice (Navy Pier)","address":"600 E Grand Ave","city":"Chicago","cityFull":"Chicago, IL 60611","lat":41.89171,"lng":-87.60926},{"name":"L. Woods Tap & Pine Lodge","address":"7110 N Lincoln Ave","city":"Lincolnwood","cityFull":"Lincolnwood, IL 60712","lat":42.01008,"lng":-87.73786},{"name":"Lil' Ba-Ba-Reeba!","address":"441 N Clark St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.89038,"lng":-87.63083},{"name":"Miru","address":"401 E Wacker Dr","city":"Chicago","cityFull":"Chicago, IL 60601","lat":41.88738,"lng":-87.61745},{"name":"Mon Ami Gabi","address":"2300 N Lincoln Park West","city":"Chicago","cityFull":"Chicago, IL 60614","lat":41.92406,"lng":-87.63714},{"name":"Osteria Via Stato","address":"620 N State St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.89296,"lng":-87.62843},{"name":"Pizzeria Gabbo","address":"834 W Fulton Market","city":"Chicago","cityFull":"Chicago, IL 60607","lat":41.88701,"lng":-87.64912},{"name":"Pizzeria Portofino","address":"317 N Clark St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.88827,"lng":-87.63085},{"name":"Ramen-San (River North)","address":"59 W Hubbard St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.88979,"lng":-87.6303},{"name":"Ramen-San (Lincoln Park)","address":"1962 N Halsted St","city":"Chicago","cityFull":"Chicago, IL 60614","lat":41.91777,"lng":-87.64887},{"name":"Ramen-San Deluxe","address":"165 E Huron St","city":"Chicago","cityFull":"Chicago, IL 60611","lat":41.89474,"lng":-87.6231},{"name":"Ramen-San Whisky Bar","address":"219 N Green St","city":"Chicago","cityFull":"Chicago, IL 60607","lat":41.88632,"lng":-87.64832},{"name":"R.J. Grunts","address":"2056 N Lincoln Park West","city":"Chicago","cityFull":"Chicago, IL 60614","lat":41.92003,"lng":-87.63663},{"name":"Rotisserie \u0112ma","address":"74 W Illinois St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.89105,"lng":-87.63081},{"name":"RPM Italian","address":"52 W Illinois St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.89114,"lng":-87.62997},{"name":"RPM Seafood","address":"317 N Clark St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.88827,"lng":-87.63085},{"name":"RPM Steak","address":"66 W Kinzie St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.8894,"lng":-87.63063},{"name":"Saranello's","address":"601 N Milwaukee Ave","city":"Wheeling","cityFull":"Wheeling, IL 60090","lat":42.15058,"lng":-87.91151},{"name":"Shaw's Crab House (Chicago)","address":"21 E Hubbard St","city":"Chicago","cityFull":"Chicago, IL 60611","lat":41.88986,"lng":-87.62705},{"name":"Shaw's Crab House (Schaumburg)","address":"1900 E Higgins Rd","city":"Schaumburg","cityFull":"Schaumburg, IL 60173","lat":42.0382,"lng":-88.03313},{"name":"Summer House Santa Monica","address":"1954 N Halsted St","city":"Chicago","cityFull":"Chicago, IL 60614","lat":41.91758,"lng":-87.64876},{"name":"Sushi-san (River North)","address":"63 W Grand Ave","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.89142,"lng":-87.6305},{"name":"Sushi-san (Willis Tower)","address":"233 S Wacker Dr","city":"Chicago","cityFull":"Chicago, IL 60606","lat":41.8787,"lng":-87.63598},{"name":"Sushi-san (Lincoln Park)","address":"1950 N Halsted St","city":"Chicago","cityFull":"Chicago, IL 60614","lat":41.91754,"lng":-87.64886},{"name":"Tallboy Taco","address":"676 N St Clair St","city":"Chicago","cityFull":"Chicago, IL 60611","lat":41.89442,"lng":-87.62316},{"name":"The Bamboo Room","address":"435 N Clark St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.8903,"lng":-87.63078},{"name":"The Cookie Bar by Summer House","address":"161 E Huron St","city":"Chicago","cityFull":"Chicago, IL 60611","lat":41.89456,"lng":-87.62317},{"name":"The Oakville Grill & Cellar","address":"163 N Green St","city":"Chicago","cityFull":"Chicago, IL 60607","lat":41.88507,"lng":-87.64844},{"name":"The Omakase Room at Sushi-san","address":"63 W Grand Ave","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.89142,"lng":-87.6305},{"name":"Three Dots and a Dash","address":"435 N Clark St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.8903,"lng":-87.63078},{"name":"Tokio Pub","address":"1900 E Higgins Rd","city":"Schaumburg","cityFull":"Schaumburg, IL 60173","lat":42.0382,"lng":-88.03313},{"name":"Tre Dita","address":"401 E Wacker Dr","city":"Chicago","cityFull":"Chicago, IL 60601","lat":41.88738,"lng":-87.61745},{"name":"Wildfire (Chicago)","address":"159 W Erie St","city":"Chicago","cityFull":"Chicago, IL 60654","lat":41.89376,"lng":-87.63337},{"name":"Wildfire (Glenview)","address":"1300 Patriot Blvd","city":"Glenview","cityFull":"Glenview, IL 60026","lat":42.07894,"lng":-87.81701},{"name":"Wildfire (Lincolnshire)","address":"235 Parkway Dr","city":"Lincolnshire","cityFull":"Lincolnshire, IL 60069","lat":42.1783,"lng":-87.92625},{"name":"Wildfire (Oak Brook)","address":"232 Oakbrook Center","city":"Oak Brook","cityFull":"Oak Brook, IL 60523","lat":41.85007,"lng":-87.95685},{"name":"Wildfire (Schaumburg)","address":"1250 E Higgins Rd","city":"Schaumburg","cityFull":"Schaumburg, IL 60173","lat":42.04041,"lng":-88.04851},{"name":"Wow Bao (Water Tower Place)","address":"835 N Michigan Ave","city":"Chicago","cityFull":"Chicago, IL 60611","lat":41.89802,"lng":-87.62355},{"name":"Wow Bao (1 W Wacker)","address":"1 W Wacker Dr","city":"Chicago","cityFull":"Chicago, IL 60601","lat":41.88631,"lng":-87.62835}];
+const hasMap=typeof L!=="undefined";
+const map=hasMap?L.map("map",{scrollWheelZoom:true}):null;
+if(!hasMap)document.getElementById("map").textContent="Map unavailable — list below still works.";
+if(hasMap)L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const items=DATA.map((d,i)=>{
+  const marker=hasMap?L.marker([d.lat,d.lng]).addTo(map):null;
+  const q=encodeURIComponent(d.name+" "+d.address+" "+d.cityFull);
+  if(marker)marker.bindPopup("<strong>"+esc(d.name)+"</strong><br>"+esc(d.address)+"<br>"+esc(d.cityFull)+'<br><a href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">Directions</a>');
+  return {...d,i,marker,li:null};
+});
+if(hasMap)map.fitBounds(L.latLngBounds(items.map(d=>[d.lat,d.lng])).pad(0.05));
+const listEl=document.getElementById("list");
+const cities=[...new Set(items.map(d=>d.city))].sort();
+for(const city of cities){
+  const group=items.filter(d=>d.city===city).sort((a,b)=>a.name.localeCompare(b.name));
+  const h=document.createElement("h2");h.dataset.city=city;
+  h.innerHTML=esc(city)+' <span class="n">('+group.length+")</span>";listEl.appendChild(h);
+  const ul=document.createElement("ul");ul.dataset.city=city;listEl.appendChild(ul);
+  for(const d of group){
+    const li=document.createElement("li");d.li=li;
+    const btn=document.createElement("button");btn.type="button";
+    btn.innerHTML='<span class="name">'+esc(d.name)+'</span><span class="addr">'+esc(d.address)+", "+esc(d.cityFull)+"</span>";
+    btn.addEventListener("click",()=>{activate(d,false);if(hasMap){map.flyTo([d.lat,d.lng],15);d.marker.openPopup();}});
+    li.appendChild(btn);ul.appendChild(li);
+    if(d.marker)d.marker.on("click",()=>activate(d,true));
+  }
+}
+function activate(d,scroll){
+  items.forEach(x=>x.li.classList.toggle("active",x===d));
+  if(scroll)d.li.scrollIntoView({behavior:"smooth",block:"center"});
+}
+const filterEl=document.getElementById("filter"),countEl=document.getElementById("count");
+function applyFilter(){
+  const q=filterEl.value.trim().toLowerCase();let shown=0;
+  for(const d of items){
+    const match=!q||d.name.toLowerCase().includes(q)||d.city.toLowerCase().includes(q);
+    d.li.style.display=match?"":"none";
+    if(match){shown++;if(hasMap&&!map.hasLayer(d.marker))d.marker.addTo(map);}
+    else if(hasMap&&map.hasLayer(d.marker))map.removeLayer(d.marker);
+  }
+  document.querySelectorAll("#list h2, #list ul").forEach(el=>{
+    const any=items.some(d=>d.city===el.dataset.city&&d.li.style.display!=="none");
+    el.style.display=any?"":"none";
+  });
+  countEl.textContent=shown+" of "+items.length+" shown";
+}
+filterEl.addEventListener("input",applyFilter);applyFilter();
+</script>
+</body>
+</html>
