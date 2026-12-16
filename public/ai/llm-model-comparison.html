@@ -1,0 +1,1714 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Which AI model for which job? | Mauricio Baiano</title>
+    <meta
+      name="description"
+      content="Compare models from OpenAI, Anthropic, xAI, and Gemini by the job you need done."
+    />
+    <link
+      rel="canonical"
+      href="https://www.baianomauricio.com/ai/llm-model-comparison.html"
+    />
+    <link rel="stylesheet" href="/ai/ai-journal.css" />
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-5LXCBNQ3");
+    </script>
+    <!-- End Google Tag Manager -->
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-BRBDZ471ZV"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-BRBDZ471ZV");
+    </script>
+    <script src="/ai/filter.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="shell">
+        <a class="wordmark" href="/"
+          ><span aria-hidden="true" class="mark">MB</span>Mauricio Baiano</a
+        >
+        <nav aria-label="AI pages">
+          <a href="/ai/">AI index</a
+          ><a href="/ai/llm-model-comparison.html" aria-current="page"
+            >Compare models</a
+          ><a href="/ai/claude-secret-codes.html">Prompt notes</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <header class="hero hero-brief">
+        <div class="shell hero-grid">
+          <div>
+            <p class="eyebrow">Fieldnote 01 / Model comparison</p>
+            <h1>Which AI model for which job?</h1>
+            <p class="lede">
+              Compare models from OpenAI, Anthropic, xAI, and Gemini by the job
+              you need done.
+            </p>
+            <div class="meta">
+              <span class="tag accent">16 December 2026</span
+              ><span class="tag">18 use cases</span
+              ><span class="tag">Four providers</span>
+            </div>
+          </div>
+          <div class="brief-emblem" aria-hidden="true">
+            <span>0<span>1</span></span>
+            <p>FIELDNOTE<br />MODEL DECISIONS</p>
+          </div>
+        </div>
+      </header>
+      <section class="section" id="start">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">The decision desk</p>
+            <h2>Recommended models by use case</h2>
+            <p>
+              Starting points, not benchmark winners. Try both on the same real
+              task.
+            </p>
+          </div>
+          <nav class="pick-jumps" aria-label="Skip the table">
+            <a href="#lineup">Model specs ↓</a><a href="#costs">Pricing ↓</a>
+          </nav>
+          <table
+            class="picks"
+            role="table"
+            aria-label="Recommended LLMs by use case"
+          >
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Use case</th>
+                <th scope="col" role="columnheader">Try first</th>
+                <th scope="col" role="columnheader">Alternative</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Everyday work</span
+                  ><span class="pick-why"
+                    >Long documents, research, and projects with a lot of moving
+                    parts</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Claude Opus 5.5</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>Claude Sonnet 5.5</span>
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">UX research synthesis</span
+                  ><span class="pick-why"
+                    >Find themes and tie each one back to the source</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Claude Opus 5.5</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>Claude Sonnet 5.5</span>
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Frontend and prototypes</span
+                  ><span class="pick-why"
+                    >Build a component, render it, and check how it
+                    behaves</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Claude Sonnet 5.5 or Gemini 4 Neon</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>Gemini 4 Hydrogen</span>
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Backend and migrations</span
+                  ><span class="pick-why"
+                    >Work through contracts, data changes, and tests</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Claude Opus 5.5 or Gemini 4 Carbon</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>GPT-6.2 Sol or Gemini 4 Neon</span>
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Architecture</span
+                  ><span class="pick-why"
+                    >Compare trade-offs before a decision that is hard to
+                    reverse</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span
+                    >Claude Fable 5.2 plus GPT-6.3 Astra or Gemini 4 Carbon as a
+                    second reviewer</span
+                  >
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span
+                    >Claude Opus 5.5 or Gemini 4 Neon for options only</span
+                  >
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Coding with tools</span
+                  ><span class="pick-why"
+                    >Use shell, patch, or search tools in one workflow</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>GPT-6.2 Sol</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span
+                    >Claude Sonnet 5.5 if you don&#x27;t need the same
+                    tools</span
+                  >
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Scoped coding and writing</span
+                  ><span class="pick-why"
+                    >Work from a clear brief with a defined output</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Claude Sonnet 5.5</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>Grok 4.3 or 4.20</span>
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Hard reasoning and long jobs</span
+                  ><span class="pick-why"
+                    >Reserve a flagship for work a cheaper model can&#x27;t
+                    finish well</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Claude Fable 5.2 or GPT-6.3 Astra</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>Claude Opus 5.5 with a narrower brief</span>
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Finance and retirement paperwork</span
+                  ><span class="pick-why"
+                    >Extract figures and dates, then check them against the
+                    original</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Claude Opus 5.5</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>Claude Sonnet 5.5</span>
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Dense documents and spreadsheets</span
+                  ><span class="pick-why"
+                    >Work through detailed PDFs, sheets, or high-resolution
+                    images</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Gemini 4 Neon</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>Claude Opus 5.5, if the input suits it</span>
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Tagging and extraction at scale</span
+                  ><span class="pick-why"
+                    >Classify, extract, or route repeatable inputs</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Claude Haiku 5.5</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>GPT-6 Luna</span>
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Logs and inbox triage</span
+                  ><span class="pick-why"
+                    >Organize or summarize, with no automatic sending</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Claude Haiku 5.5</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>GPT-6 Luna</span>
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Career and talks</span
+                  ><span class="pick-why"
+                    >Develop a proposal, prepare for a meeting, or shape a case
+                    study</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Claude Opus 5.5 or GPT-6.2 Sol</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>Claude Sonnet 5.5 for scoped writing</span>
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Image and video concepts</span
+                  ><span class="pick-why"
+                    >Explore mock-ups without altering original photos</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Grok Imagine</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>Nano Banana 3 for layered or transparent stills</span>
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Photo culling and captions</span
+                  ><span class="pick-why"
+                    >Flag soft frames and draft captions without touching
+                    originals</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>GPT-6.2 Sol or Claude Opus 5.5</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>Gemini 4 Neon for high-resolution review</span>
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Voice notes</span
+                  ><span class="pick-why"
+                    >Capture audio and turn it into usable notes</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Voice Think Fast 2.0</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span
+                    >Phone dictation with Claude Haiku 5.5 for cleanup</span
+                  >
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Budget-sensitive flagship work</span
+                  ><span class="pick-why"
+                    >Try a lower-priced flagship before switching up</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Grok 4.7</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>Grok 4.20 for jobs that fit the endpoint</span>
+                </td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">No new spend</span
+                  ><span class="pick-why"
+                    >Start with public sources and tools you already have</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>A model already included in your plan</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span
+                    >Gemini 4 Hydrogen free tier, for non-sensitive material
+                    only</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <nav class="shell index" aria-label="On this page">
+        <a href="#start">By use case</a><a href="#lineup">Model lineup</a
+        ><a href="#details">Workflows</a><a href="#costs">Costs</a
+        ><a href="#sources">Sources</a>
+      </nav>
+      <section class="section" id="lineup">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">02 / The matrix</p>
+            <h2>The model lineup</h2>
+            <p>
+              Four providers, 14 entries. Filter by vendor to compare the
+              options.
+            </p>
+          </div>
+          <div
+            class="filters"
+            hidden
+            role="group"
+            aria-label="Filter by vendor"
+          >
+            <button type="button" data-vendor="all" aria-pressed="false">
+              All vendors</button
+            ><button type="button" data-vendor="openai" aria-pressed="false">
+              OpenAI</button
+            ><button type="button" data-vendor="anthropic" aria-pressed="false">
+              Anthropic</button
+            ><button type="button" data-vendor="xai" aria-pressed="false">
+              xAI</button
+            ><button type="button" data-vendor="google" aria-pressed="false">
+              Google
+            </button>
+          </div>
+          <p class="count" aria-live="polite"></p>
+          <div class="catalog">
+            <article class="model" data-vendor="openai">
+              <p class="task-id">OpenAI / Flagship</p>
+              <h3>GPT-6.3 Astra</h3>
+              <dl>
+                <div>
+                  <dt>Context</dt>
+                  <dd>1.05M</dd>
+                </div>
+                <div>
+                  <dt>Max output</dt>
+                  <dd>128K</dd>
+                </div>
+                <div>
+                  <dt>USD / 1M in · out</dt>
+                  <dd>$8 / $40 · Cached $0.40</dd>
+                </div>
+                <div>
+                  <dt>Modalities</dt>
+                  <dd>Text, image, audio, video → text</dd>
+                </div>
+              </dl>
+              <p class="use">
+                Hardest work; long Persistent-mode jobs; native audio + video
+              </p>
+            </article>
+            <article class="model" data-vendor="openai">
+              <p class="task-id">OpenAI / Daily driver</p>
+              <h3>GPT-6.2 Sol</h3>
+              <dl>
+                <div>
+                  <dt>Context</dt>
+                  <dd>1.05M</dd>
+                </div>
+                <div>
+                  <dt>Max output</dt>
+                  <dd>128K</dd>
+                </div>
+                <div>
+                  <dt>USD / 1M in · out</dt>
+                  <dd>$2 / $10 · Cached $0.10</dd>
+                </div>
+                <div>
+                  <dt>Modalities</dt>
+                  <dd>Text, image → text</dd>
+                </div>
+              </dl>
+              <p class="use">
+                Everyday default; coding to agents at scale; full tool surface
+              </p>
+            </article>
+            <article class="model" data-vendor="openai">
+              <p class="task-id">OpenAI / Balanced</p>
+              <h3>GPT-6.1 Terra</h3>
+              <dl>
+                <div>
+                  <dt>Context</dt>
+                  <dd>1.05M</dd>
+                </div>
+                <div>
+                  <dt>Max output</dt>
+                  <dd>128K</dd>
+                </div>
+                <div>
+                  <dt>USD / 1M in · out</dt>
+                  <dd>$1 / $5 · Cached $0.05</dd>
+                </div>
+                <div>
+                  <dt>Modalities</dt>
+                  <dd>Text, image → text</dd>
+                </div>
+              </dl>
+              <p class="use">Mid-tier work where Sol is more than needed</p>
+            </article>
+            <article class="model" data-vendor="openai">
+              <p class="task-id">OpenAI / Small / fast</p>
+              <h3>GPT-6 Luna</h3>
+              <dl>
+                <div>
+                  <dt>Context</dt>
+                  <dd>1.05M</dd>
+                </div>
+                <div>
+                  <dt>Max output</dt>
+                  <dd>128K</dd>
+                </div>
+                <div>
+                  <dt>USD / 1M in · out</dt>
+                  <dd>$0.10 / $0.50 · Cached $0.01</dd>
+                </div>
+                <div>
+                  <dt>Modalities</dt>
+                  <dd>Text, image → text</dd>
+                </div>
+              </dl>
+              <p class="use">High-volume, low-stakes tasks</p>
+            </article>
+            <article class="model" data-vendor="anthropic">
+              <p class="task-id">Anthropic / Flagship</p>
+              <h3>Claude Fable 5.2</h3>
+              <dl>
+                <div>
+                  <dt>Context</dt>
+                  <dd>1M</dd>
+                </div>
+                <div>
+                  <dt>Max output</dt>
+                  <dd>128K</dd>
+                </div>
+                <div>
+                  <dt>USD / 1M in · out</dt>
+                  <dd>$8 / $40</dd>
+                </div>
+                <div>
+                  <dt>Modalities</dt>
+                  <dd>Text, image, PDF → text</dd>
+                </div>
+              </dl>
+              <p class="use">Demanding reasoning; long-horizon agentic work</p>
+            </article>
+            <article class="model" data-vendor="anthropic">
+              <p class="task-id">Anthropic / Daily driver</p>
+              <h3>Claude Opus 5.5</h3>
+              <dl>
+                <div>
+                  <dt>Context</dt>
+                  <dd>1M</dd>
+                </div>
+                <div>
+                  <dt>Max output</dt>
+                  <dd>128K</dd>
+                </div>
+                <div>
+                  <dt>USD / 1M in · out</dt>
+                  <dd>$4 / $20</dd>
+                </div>
+                <div>
+                  <dt>Modalities</dt>
+                  <dd>Text, image, PDF → text</dd>
+                </div>
+              </dl>
+              <p class="use">
+                Start here (vendor guidance); long-running coding + knowledge
+                work
+              </p>
+            </article>
+            <article class="model" data-vendor="anthropic">
+              <p class="task-id">Anthropic / Balanced</p>
+              <h3>Claude Sonnet 5.5</h3>
+              <dl>
+                <div>
+                  <dt>Context</dt>
+                  <dd>1M</dd>
+                </div>
+                <div>
+                  <dt>Max output</dt>
+                  <dd>128K</dd>
+                </div>
+                <div>
+                  <dt>USD / 1M in · out</dt>
+                  <dd>$2 / $10</dd>
+                </div>
+                <div>
+                  <dt>Modalities</dt>
+                  <dd>Text, image, PDF → text</dd>
+                </div>
+              </dl>
+              <p class="use">
+                Best speed / intelligence balance; well-scoped coding, agents,
+                enterprise
+              </p>
+            </article>
+            <article class="model" data-vendor="anthropic">
+              <p class="task-id">Anthropic / Small / fast</p>
+              <h3>Claude Haiku 5.5</h3>
+              <dl>
+                <div>
+                  <dt>Context</dt>
+                  <dd>1M</dd>
+                </div>
+                <div>
+                  <dt>Max output</dt>
+                  <dd>128K</dd>
+                </div>
+                <div>
+                  <dt>USD / 1M in · out</dt>
+                  <dd>From $0.10 / $0.50</dd>
+                </div>
+                <div>
+                  <dt>Modalities</dt>
+                  <dd>Text, image, PDF → text</dd>
+                </div>
+              </dl>
+              <p class="use">
+                Classification, extraction, routing, subagents, browser use
+              </p>
+            </article>
+            <article class="model" data-vendor="xai">
+              <p class="task-id">xAI / Flagship</p>
+              <h3>Grok 4.7</h3>
+              <dl>
+                <div>
+                  <dt>Context</dt>
+                  <dd>500K</dd>
+                </div>
+                <div>
+                  <dt>Max output</dt>
+                  <dd>Not listed</dd>
+                </div>
+                <div>
+                  <dt>USD / 1M in · out</dt>
+                  <dd>$2 / $6 · Cached $0.50</dd>
+                </div>
+                <div>
+                  <dt>Modalities</dt>
+                  <dd>Text, image → text</dd>
+                </div>
+              </dl>
+              <p class="use">
+                Coding, engineering, office work; longer autonomous tasks
+              </p>
+            </article>
+            <article class="model" data-vendor="xai">
+              <p class="task-id">xAI / Balanced</p>
+              <h3>Grok 4.3 / 4.20 family</h3>
+              <dl>
+                <div>
+                  <dt>Context</dt>
+                  <dd>1M max prompt (US East)</dd>
+                </div>
+                <div>
+                  <dt>Max output</dt>
+                  <dd>Not listed</dd>
+                </div>
+                <div>
+                  <dt>USD / 1M in · out</dt>
+                  <dd>$1.25 / $2.50 (US East)</dd>
+                </div>
+                <div>
+                  <dt>Modalities</dt>
+                  <dd>Text, image → text</dd>
+                </div>
+              </dl>
+              <p class="use">
+                General work; 4.20 adds single / multi-agent modes, consumer
+                apps
+              </p>
+            </article>
+            <article class="model" data-vendor="google">
+              <p class="task-id">Google / Flagship</p>
+              <h3>Gemini 4 Carbon</h3>
+              <dl>
+                <div>
+                  <dt>Context</dt>
+                  <dd>1M unified</dd>
+                </div>
+                <div>
+                  <dt>Max output</dt>
+                  <dd>64K</dd>
+                </div>
+                <div>
+                  <dt>USD / 1M in · out</dt>
+                  <dd>$4 / $20 · Cached $0.20</dd>
+                </div>
+                <div>
+                  <dt>Modalities</dt>
+                  <dd>Text, image, video, audio, PDF → text</dd>
+                </div>
+              </dl>
+              <p class="use">
+                Most capable Gemini reasoning; hardest long-horizon projects,
+                deep debugging, complex research
+              </p>
+            </article>
+            <article class="model" data-vendor="google">
+              <p class="task-id">Google / Daily driver</p>
+              <h3>Gemini 4 Neon</h3>
+              <dl>
+                <div>
+                  <dt>Context</dt>
+                  <dd>1M unified</dd>
+                </div>
+                <div>
+                  <dt>Max output</dt>
+                  <dd>64K default · 1M long decode</dd>
+                </div>
+                <div>
+                  <dt>USD / 1M in · out</dt>
+                  <dd>$3 / $15 · Cached $0.15</dd>
+                </div>
+                <div>
+                  <dt>Modalities</dt>
+                  <dd>Text, image, video, audio, PDF → text</dd>
+                </div>
+              </dl>
+              <p class="use">
+                Frontier intelligence + fast completion; everyday workhorse,
+                broad codebases, dense files
+              </p>
+            </article>
+            <article class="model" data-vendor="google">
+              <p class="task-id">Google / Balanced / fast</p>
+              <h3>Gemini 4 Hydrogen</h3>
+              <dl>
+                <div>
+                  <dt>Context</dt>
+                  <dd>1M unified</dd>
+                </div>
+                <div>
+                  <dt>Max output</dt>
+                  <dd>64K default · 1M long decode</dd>
+                </div>
+                <div>
+                  <dt>USD / 1M in · out</dt>
+                  <dd>$1.50 / $7.50 · Cached ~$0.075</dd>
+                </div>
+                <div>
+                  <dt>Modalities</dt>
+                  <dd>Text, image, video, audio, PDF → text</dd>
+                </div>
+              </dl>
+              <p class="use">
+                Speed / efficiency; interactive coding + agentic workflows; free
+                tier available †
+              </p>
+            </article>
+            <article class="model" data-vendor="google">
+              <p class="task-id">Google / Small / fast</p>
+              <h3>Gemini 3.5 Flash-Lite</h3>
+              <dl>
+                <div>
+                  <dt>Context</dt>
+                  <dd>1M input</dd>
+                </div>
+                <div>
+                  <dt>Max output</dt>
+                  <dd>64K</dd>
+                </div>
+                <div>
+                  <dt>USD / 1M in · out</dt>
+                  <dd>$0.30 / $2.50 · Free tier available</dd>
+                </div>
+                <div>
+                  <dt>Modalities</dt>
+                  <dd>Text, image, video, audio → text</dd>
+                </div>
+              </dl>
+              <p class="use">
+                Low-latency, high-throughput; fast searches, lightweight
+                background tasks
+              </p>
+            </article>
+          </div>
+          <p class="fine">
+            The comparison covers the models in the source brief, not every
+            current vendor model. Base rates are USD per 1 million tokens.
+            Context and output caps are distinct; Gemini 4 uses a shared budget.
+            Carbon’s default maximum output is 64K, with up to 1M in long
+            decode. Haiku’s displayed rates are for prompts up to 100K tokens.
+            “Not listed” means the comparison does not assert a limit or rate.
+          </p>
+        </div>
+      </section>
+      <section class="section" id="vendors">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">03 / Vendor notes</p>
+            <h2>What each lineup is built around</h2>
+          </div>
+          <div class="accordion">
+            <details>
+              <summary>OpenAI</summary>
+              <div class="article">
+                <p>
+                  The guide favors Sol when you need a broad tool set and Astra
+                  for harder reasoning or native audio and video. Long requests
+                  can cross a separate price band.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Anthropic</summary>
+              <div class="article">
+                <p>
+                  The tier ladder is simple: Haiku for volume, Sonnet for scoped
+                  work, Opus for everyday demanding work, and Fable for harder
+                  tasks. Pick by what your test shows.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>xAI</summary>
+              <div class="article">
+                <p>
+                  Grok 4.7 is the guide’s lower-cost flagship candidate. The
+                  regional catalog distinguishes text-focused Grok endpoints
+                  from separate image and voice products.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Google Gemini</summary>
+              <div class="article">
+                <p>
+                  The guide focuses on Carbon, Neon, and Hydrogen. These share
+                  the context budget with output and thinking. Free-tier
+                  availability and data handling depend on the model and plan.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Image and voice are separate choices</summary>
+              <div class="article">
+                <p>
+                  Grok Imagine is a separate image and video family. For Google
+                  image work, Nano Banana 3 supports native alpha transparency,
+                  layer decomposition, and outputs up to 8K. Treat generated
+                  photography concepts as mock-ups, not originals. Compare voice
+                  endpoints separately from text and image models.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="details">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">04 / Practice</p>
+            <h2>Apply it to the work</h2>
+            <p>
+              These are starting points from the guide, not independent model
+              rankings.
+            </p>
+          </div>
+          <div class="accordion">
+            <details>
+              <summary>UX work; research and delivery</summary>
+              <div class="article">
+                <p>
+                  <strong>First choice: </strong>Claude Opus 5.5 as the daily
+                  driver; Sonnet 5.5 for well-scoped passes; Gemini 4 Neon for
+                  multimodal and dense-file work (screenshots, hi-res comps,
+                  spreadsheet-heavy research) and Gemini 4 Hydrogen for fast
+                  frontend iteration; GPT-6.3 Astra or Fable 5.2 only for the
+                  hardest synthesis. GPT-6.2 Sol when the job needs its tool
+                  surface (shell, patch, computer use). See §6 for the frontend
+                  / backend / architecture split.
+                </p>
+                <ul>
+                  <li>
+                    <strong>Task: </strong>Research synthesis: cluster interview
+                    notes and survey verbatims into themes; with every theme
+                    traced back to quoted source lines you can check.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Journey maps: draft the map from a
+                    parsed meeting or research record, then render it as a
+                    visual artifact for review; the map is a design object, not
+                    a text summary.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Wireframes and prototypes; the
+                    Artifact Ladder: text spec → wireframe → prototype built
+                    from production code and components. AI accelerates each
+                    rung (drafting variants, generating boilerplate, restyling
+                    to the style guide); it never replaces a rung, and the
+                    production-code rung is what keeps a prototype honest.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Design QA: route-depth asset checks,
+                    one-heading-per-page, alt text, iframe titles, link and
+                    contrast checks; scripted, repeatable, evidence-producing.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Accessibility checks: heading order,
+                    labels, focus order, and plain-language passes against WCAG
+                    criteria; then validate against the actual standard, not the
+                    model&#x27;s memory of it.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Handoff and requirements: turn
+                    decisions into requirements text, acceptance criteria, and
+                    change summaries a developer can build from without a
+                    follow-up meeting.
+                  </li>
+                </ul>
+                <p>
+                  <strong>Guardrail: </strong>A model cannot sit with your
+                  users. Anything labeled a finding must trace to real research
+                  data; anything generated is a draft or a hypothesis until a
+                  person or a source validates it. Keep proprietary product
+                  material inside its boundary; elsewhere in the guide. Do not
+                  use Gemini Hydrogen&#x27;s free tier for proprietary material.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                Finance; Equity compensation, tax paperwork, filings
+              </summary>
+              <div class="article">
+                <p>
+                  <strong>First choice: </strong>Opus 5.5 or GPT-6.2 Sol for
+                  document work (PDF input favours Claude for paperwork); Gemini
+                  4 Neon when the source is a dense spreadsheet, PDF, or scanned
+                  statement; a flagship (including Gemini 4 Carbon for complex
+                  research) only for a genuinely tangled multi-document
+                  reconciliation. Haiku 5.5 / Luna / Flash-Lite for extracting
+                  figures into tables.
+                </p>
+                <ul>
+                  <li>
+                    <strong>Task: </strong>RSU and tax paperwork checks: extract
+                    vest dates, prices, and withholding figures into a table you
+                    can reconcile against the source document, line by line.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Filings analysis: summarize an SEC
+                    filing or earnings release, pull the exact figures with
+                    their section references, and list what the filing does not
+                    say.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Scenario maths: model &#x27;what if I
+                    sell / hold / convert&#x27; cases in a spreadsheet the model
+                    drafts and you verify; every input visible, every formula
+                    inspectable.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Cataloguing: turn a saved post or
+                    article into a faithful, structured record in your own
+                    words, with the original link kept.
+                  </li>
+                </ul>
+                <p>
+                  <strong>Guardrail: </strong>Verify every number at the source;
+                  a model transcribing a figure is a claim, not a fact. Nothing
+                  here is tax advice: a model can organize and calculate, but
+                  filing positions belong to you and, where it matters, a
+                  qualified professional. Validate tax claims against the IRS or
+                  the official announcement, never against another model&#x27;s
+                  answer.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                Retirement planning; sequencing, documents, timeline
+              </summary>
+              <div class="article">
+                <p>
+                  <strong>First choice: </strong>Opus 5.5 for long,
+                  document-heavy planning sessions; Sonnet 5.5 for routine
+                  scenario runs; Haiku 5.5 to maintain checklists and timelines.
+                </p>
+                <ul>
+                  <li>
+                    <strong>Task: </strong>Withdrawal-sequencing scenarios:
+                    compare orders of drawing from accounts across years, with
+                    assumptions stated up front and varied one at a time.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Document checklists: wills, powers of
+                    attorney, beneficiaries, and account inventories; tracked as
+                    a checklist with gaps named, not prose that sounds complete.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Timeline 50–90: map decisions to the
+                    ages that trigger them (claiming, conversions, required
+                    distributions) and flag the windows that close.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Paperwork triage: summarize a
+                    statement or letter, extract dates and amounts, and draft
+                    the question list for your next professional conversation.
+                  </li>
+                </ul>
+                <p>
+                  <strong>Guardrail: </strong>Not financial advice. Models are
+                  strong on structure and arithmetic and weak on your actual
+                  constraints; health, family, employer plan rules. Check any
+                  rule, limit, or deadline against the official source before
+                  acting, and treat a confident answer with no citation as
+                  untested.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Photography; culling, captions, concepts</summary>
+              <div class="article">
+                <p>
+                  <strong>First choice: </strong>Sonnet 5.5 or GPT-6.2 Sol for
+                  vision work on your own images; Gemini 4 Neon for hi-res image
+                  review; Haiku 5.5 for bulk tagging; Nano Banana 3, Grok
+                  Imagine (Image 2.0), or OpenAI image generation only for
+                  concepts and mock-ups; Nano Banana 3 is the pick when you need
+                  layered / transparent assets (RGBA / SVG, 2K–8K). Grok 4.7 /
+                  4.20 for caption and post planning at flagship-adjacent
+                  quality for less.
+                </p>
+                <ul>
+                  <li>
+                    <strong>Task: </strong>Culling support: first-pass tagging
+                    (subject, location, sharpness flags, duplicates) so your
+                    time goes on the keepers; you make the final cut.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Caption drafting: two or three
+                    genuinely different voices per post, not one formula
+                    reworded; panorama posts planned as 3:4 portrait tiles (1080
+                    × 1440).
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Print preparation: size-ceiling maths
+                    from real pixel dimensions, sRGB checks, and framing /
+                    material comparisons before anything is ordered.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Concept generation: use image/video
+                    generation to test a composition, a room hang, or a social
+                    format before shooting or printing the real thing.
+                  </li>
+                </ul>
+                <p>
+                  <strong>Guardrail: </strong>Keep the originals and keep full
+                  resolution: composites belong on the original pixels, never on
+                  a downscaled AI return. Print portraits stay classic; no AI
+                  face alteration. A generated image is a concept, never a
+                  stand-in presented as your photograph.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Career development; talks, meetings, strategy</summary>
+              <div class="article">
+                <p>
+                  <strong>First choice: </strong>Opus 5.5 for long-form writing
+                  and strategy; GPT-6.2 Sol when web search matters; Sonnet 5.5
+                  for meeting prep at speed.
+                </p>
+                <ul>
+                  <li>
+                    <strong>Task: </strong>Abstracts and talks: draft to the
+                    organizer&#x27;s actual criteria and character limits;
+                    checked against the published form, not remembered ones.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Meeting prep: from your own
+                    customer-meeting record; company, attendees and roles,
+                    problem statements, pain points, prior commitments; into a
+                    one-page brief and likely questions.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Org-strategy scenarios: power
+                    mapping, influence-without-authority options, and a
+                    ready-to-use script for a difficult conversation; with
+                    &#x27;not yet known&#x27; stated where there is no outside
+                    source.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Writing: portfolio case-study drafts,
+                    review narratives, and recommendation letters in your voice,
+                    from your facts.
+                  </li>
+                </ul>
+                <p>
+                  <strong>Guardrail: </strong>Live political situations have no
+                  outside judge; a model&#x27;s confident read is a hypothesis.
+                  Depth that does not change the decision is just latency: for a
+                  meeting in an hour, take the fast, decisive draft and move.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Daily routines; logs, inbox, cataloguing</summary>
+              <div class="article">
+                <p>
+                  <strong>First choice: </strong>Haiku 5.5, GPT-6 Luna, or
+                  Gemini 3.5 Flash-Lite for almost everything here; Gemini 4
+                  Hydrogen&#x27;s free tier and Workspace integration suit
+                  routine drafting and summaries on non-sensitive material; xAI
+                  Voice Think Fast 2.0 for hands-free capture. Escalate only
+                  when a summary turns into a decision.
+                </p>
+                <ul>
+                  <li>
+                    <strong>Task: </strong>Log summarisation: food, sleep, and
+                    exercise entries rolled into weekly patterns; estimates
+                    flagged as estimates, deltas noted without a round-trip for
+                    small differences.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Inbox and calendar triage: classify,
+                    extract action items and dates, draft replies for your
+                    approval; sending stays your step.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Recipe and event cataloguing: a saved
+                    post becomes a clean, complete record; every detail, no
+                    interpretation added; filed where your catalogues live.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Reminders and briefings: a morning
+                    brief built from your calendar and lists, in bullets, at the
+                    length you actually read.
+                  </li>
+                </ul>
+                <p>
+                  <strong>Guardrail: </strong>Small models are right-sized here,
+                  not a compromise. The risk is not quality; it is automation
+                  creep: keep a human approval step on anything that sends,
+                  books, or buys. Free-tier caution: on Gemini Hydrogen&#x27;s
+                  free tier content may be used to improve Google products, so
+                  keep personal-sensitive and proprietary material off it.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                Other disciplines; websites, health information, travel, home,
+                learning
+              </summary>
+              <div class="article">
+                <p>
+                  <strong>First choice: </strong>GPT-6.2 Sol for website
+                  building (shell, patch, computer use, MCP); Gemini 4 Neon /
+                  Hydrogen (and Antigravity&#x27;s Orchestrator) for
+                  frontend-heavy builds; Opus 5.5 for long knowledge sessions;
+                  whichever small model is cheapest for lookups. Full split
+                  elsewhere in the guide.
+                </p>
+                <ul>
+                  <li>
+                    <strong>Task: </strong>Websites: build, QA, and deploy
+                    assistance across websites; with a security review before
+                    anything ships, and verification against the live site, not
+                    the local copy.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Health information: organize records
+                    and questions for a clinician visit; summarize a study with
+                    its limits stated. Doctor-first on anything that changes
+                    what you do; especially for treatments or changes to a care
+                    plan.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Travel: itinerary assembly, place
+                    verification against official listings, and validated
+                    calendar files for event guides; dates, venues, and prices
+                    checked, post errors flagged plainly.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Home and interior: styling boards,
+                    framing and lighting comparisons, and palette analysis from
+                    your own room photos.
+                  </li>
+                  <li>
+                    <strong>Task: </strong>Learning: a new topic taught in
+                    layers; overview, worked example, your questions answered,
+                    then a check that you can use it, not just recognize it.
+                  </li>
+                </ul>
+                <p>
+                  <strong>Guardrail: </strong>Each discipline keeps its own
+                  boundary: health answers inform a clinician conversation,
+                  travel facts come from official listings, and website changes
+                  do not ship on a model&#x27;s say-so.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="engineering">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">05 / Engineering</p>
+            <h2>Different jobs need different checks</h2>
+          </div>
+          <div class="article">
+            <div class="accordion">
+              <details>
+                <summary>Compare frontend, backend, and architecture</summary>
+                <div class="article">
+                  <div class="records">
+                    <article class="record">
+                      <h3>Frontend development</h3>
+                      <dl>
+                        <div>
+                          <dt>Characteristics</dt>
+                          <dd>
+                            Visual, iterative; screenshot-driven; components,
+                            CSS, layout, states
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>First-choice tier / models</dt>
+                          <dd>
+                            Balanced / fast-strong: Sonnet 5.5 • GPT-6.2 Sol •
+                            Gemini 4 Neon / Hydrogen • Grok 4.7
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Cheaper alternative</dt>
+                          <dd>Haiku 5.5 / Flash-Lite for tiny tweaks</dd>
+                        </div>
+                        <div>
+                          <dt>Human owns</dt>
+                          <dd>
+                            Design judgement; final visual + a11y sign-off
+                          </dd>
+                        </div>
+                      </dl>
+                    </article>
+                    <article class="record">
+                      <h3>Backend development</h3>
+                      <dl>
+                        <div>
+                          <dt>Characteristics</dt>
+                          <dd>
+                            Correctness-critical; APIs, data, auth, migrations,
+                            tests
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>First-choice tier / models</dt>
+                          <dd>
+                            Daily-driver / flagship: Opus 5.5 • GPT-6.2 Sol →
+                            6.3 Astra • Gemini 4 Carbon / Neon • Grok 4.7
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Cheaper alternative</dt>
+                          <dd>
+                            Sonnet 5.5 / Gemini 4 Hydrogen for well-scoped,
+                            well-tested tasks
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Human owns</dt>
+                          <dd>Schema + contract approval; merge decision</dd>
+                        </div>
+                      </dl>
+                    </article>
+                    <article class="record">
+                      <h3>Architecture</h3>
+                      <dl>
+                        <div>
+                          <dt>Characteristics</dt>
+                          <dd>
+                            System design, trade-offs, ADRs, scaling / cost /
+                            security; hard to reverse
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>First-choice tier / models</dt>
+                          <dd>
+                            Flagship reasoning: Fable 5.2 • GPT-6.3 Astra •
+                            Gemini 4 Carbon + a second flagship as validator
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Cheaper alternative</dt>
+                          <dd>
+                            Opus 5.5 / Gemini 4 Neon to draft options; never to
+                            decide alone
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Human owns</dt>
+                          <dd>The decision itself; risk acceptance</dd>
+                        </div>
+                      </dl>
+                    </article>
+                  </div>
+                </div>
+              </details>
+              <details>
+                <summary>
+                  Frontend development; iterate visually, verify in the rendered
+                  page
+                </summary>
+                <div class="article">
+                  <ul>
+                    <li>
+                      <strong>Why balanced / fast-strong wins: </strong>frontend
+                      work is a loop; change, render, look, adjust. Latency
+                      kills the loop, and most component, layout, and state work
+                      does not need flagship reasoning. Sonnet 5.5, GPT-6.2 Sol,
+                      Gemini 4 Neon / Hydrogen, and Grok 4.7 give strong code
+                      with fast turnaround and native image input, so you can
+                      work from a screenshot or a comp, not a description of
+                      one.
+                    </li>
+                    <li>
+                      <strong>Use it for: </strong>component code from your
+                      design system, production UI code (not throwaway markup),
+                      CSS and layout, responsive behaviour, interaction states,
+                      accessibility fixes in markup, and clickable prototypes.
+                      On the Artifact Ladder this is the prototype rung: build
+                      it from production components and the style guide so what
+                      you test is what could ship.
+                    </li>
+                    <li>
+                      <strong>Bring the flagship in only for: </strong>gnarly
+                      state management, a performance problem you cannot profile
+                      away, or a full accessibility audit against WCAG; then
+                      Fable 5.2, GPT-6.3 Astra, or Gemini 4 Carbon earns its
+                      cost.
+                    </li>
+                    <li>
+                      <strong>Verify visually, not by reading code: </strong
+                      >check the rendered page at a real viewport; including a
+                      true mobile viewport, not a zoomed desktop. A page can
+                      return 200 and still be unstyled or broken at route depth;
+                      code that &#x27;looks right&#x27; proves nothing.
+                    </li>
+                    <li>
+                      <strong>Prompt it like this: </strong>give the screenshot
+                      or comp, the design tokens / style guide, the component
+                      library in use, and the constraints (breakpoints, a11y
+                      target, what must not change). Ask for one component or
+                      one view at a time so each render can be judged.
+                    </li>
+                  </ul>
+                </div>
+              </details>
+              <details>
+                <summary>
+                  Backend development; correctness first, evidence required
+                </summary>
+                <div class="article">
+                  <ul>
+                    <li>
+                      <strong>Why daily-driver / flagship wins: </strong>a
+                      backend bug is rarely visible; it corrupts data, leaks
+                      access, or fails under load weeks later. That justifies
+                      Opus 5.5 as the daily driver, stepping up to GPT-6.3
+                      Astra, Gemini 4 Carbon / Neon, or Grok 4.7 for
+                      long-horizon agentic coding across a broad codebase,
+                      migrations, and deep debugging (Carbon&#x27;s stated
+                      strength).
+                    </li>
+                    <li>
+                      <strong>Use it for: </strong>API design and
+                      implementation, data modelling, auth and permissions,
+                      migrations, background jobs, integrations, and the tests
+                      that prove them.
+                    </li>
+                    <li>
+                      <strong>Verify with evidence, never vibes: </strong
+                      >passing tests, type / lint checks, migration dry-runs,
+                      receipts, and live checks against the deployed service. If
+                      there is no test, the first task is the test.
+                    </li>
+                    <li>
+                      <strong>Security is a separate pass: </strong>auth, data
+                      handling, and anything internet-facing get an independent
+                      security review (separate from implementation) before
+                      shipping. The model that wrote the code does not judge its
+                      own security; see the outside-judge rule elsewhere in the
+                      guide.
+                    </li>
+                    <li>
+                      <strong>Prompt it like this: </strong>give the schema, the
+                      API contracts, the existing tests, and the failure you
+                      observed; before asking for code. State the invariants
+                      (&#x27;balances never go negative&#x27;, &#x27;this
+                      endpoint never returns another user&#x27;s data&#x27;) so
+                      the model can code and test against them.
+                    </li>
+                  </ul>
+                </div>
+              </details>
+              <details>
+                <summary>
+                  Architectural requests; slow down, demand options, challenge
+                  the answer
+                </summary>
+                <div class="article">
+                  <ul>
+                    <li>
+                      <strong>Why flagship reasoning, plural: </strong
+                      >architecture is the set of decisions that are expensive
+                      to reverse; data model, service boundaries, vendor and
+                      framework choices, scaling and security posture. Use one
+                      flagship (Fable 5.2, GPT-6.3 Astra, or Gemini 4 Carbon) to
+                      develop the design, and a second, different flagship as an
+                      independent validator. Agreement between two vendors&#x27;
+                      flagships is not proof, but disagreement is a reliable
+                      signal to slow down.
+                    </li>
+                    <li>
+                      <strong>Demand, every time: </strong>the weakest
+                      assumption, the failure modes, the cost at 10× and 100×
+                      scale, the security posture, and the exit / migration path
+                      if the choice is wrong. Require two or three options with
+                      trade-offs and a recommendation; never accept a single
+                      answer presented as inevitable.
+                    </li>
+                    <li>
+                      <strong>Record it as an ADR: </strong>an architecture
+                      decision record; context, options, decision, consequences;
+                      in your own words, so the reasoning survives the chat. The
+                      model drafts; you decide and you own it.
+                    </li>
+                    <li>
+                      <strong>The Orchestrator pattern: </strong>flagship plans
+                      and verifies, fast model executes. Google&#x27;s
+                      Antigravity makes this explicit; Carbon for architecture,
+                      planning, and verification, Hydrogen for execution and
+                      tests, switched dynamically. The same split works manually
+                      with any vendor pairing in the table above, and it is the
+                      cheapest way to get flagship judgement without flagship
+                      prices on every token.
+                    </li>
+                    <li>
+                      <strong>Prompt it like this: </strong>give the
+                      constraints, the scale numbers (users, data volume,
+                      latency, budget), the non-goals, and what is already
+                      fixed. Ask explicitly: &#x27;What would an expert add to
+                      this request? What is the weakest assumption? What breaks
+                      first at scale?&#x27;
+                    </li>
+                  </ul>
+                </div>
+              </details>
+              <details>
+                <summary>Anti-patterns</summary>
+                <div class="article">
+                  <ul>
+                    <li>
+                      <strong>Flagship for CSS tweaks. </strong>You pay flagship
+                      latency and prices for work a balanced model does as well.
+                      It also slows the iteration loop that makes frontend work
+                      good.
+                    </li>
+                    <li>
+                      <strong
+                        >Small model for auth, migrations, or architecture. </strong
+                      >Small / fast models fail quietly; plausible code, wrong
+                      invariant. The cost of one silent error dwarfs every token
+                      saved.
+                    </li>
+                    <li>
+                      <strong
+                        >Accepting architecture from one model, unchallenged. </strong
+                      >One model, one framing, no outside judge. At minimum, run
+                      the validator pass; for consequential choices, the human
+                      decision and the ADR are the deliverable, not the
+                      model&#x27;s answer.
+                    </li>
+                    <li>
+                      <strong>Judging frontend work from code alone. </strong>No
+                      render, no verdict. Screenshot in, screenshot out, real
+                      viewport.
+                    </li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="costs">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">06 / Budget</p>
+            <h2>Price the request</h2>
+          </div>
+          <div class="article">
+            <p>
+              Estimate the whole request: multiply input and output tokens by
+              their respective per-token rates. Output may include reasoning
+              tokens, depending on the vendor. Check separate charges for
+              caching, grounding, tools, priority, and long prompts.
+            </p>
+            <ul>
+              <li>
+                <strong>OpenAI:</strong> Short rates apply up to 272,000 input
+                tokens. At Long standard rates, GPT-6.3 Astra is $16 in / $80
+                out and GPT-6.2 Sol is $4 in / $20 out per million tokens.
+              </li>
+              <li>
+                <strong>Anthropic:</strong> Haiku 5.5 is $0.10 in / $0.50 out
+                through 100,000 prompt tokens and $0.50 in / $2.50 out above
+                that threshold.
+              </li>
+              <li>
+                <strong>xAI:</strong> The checked US East catalog lists a 200K
+                threshold for Grok 4.7, with $4 in / $12 out in the long band.
+              </li>
+              <li>
+                <strong>Google:</strong> Read the pricing line for your specific
+                model and mode. On the free tier, check Google’s data-use terms
+                before submitting any material that is not yours to share.
+              </li>
+            </ul>
+            <aside class="note">
+              <strong>Illustrative math:</strong> At standard rates, 100,000
+              input tokens and 5,000 output tokens cost $0.23 on Grok 4.7, $0.25
+              on GPT-6.2 Sol, $0.375 on Gemini 4 Neon, and $1.00 on GPT-6.3
+              Astra. This excludes caching, tools, taxes, and other fees.
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="guardrails">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">07 / Guardrails</p>
+            <h2>Verify the answer outside the model</h2>
+          </div>
+          <div class="article">
+            <ul>
+              <li>
+                <strong>Hallucination. </strong>Fluent, confident, and sometimes
+                wrong; most dangerous on figures, dates, limits, and quotations.
+                Mitigation: demand the source, then check the source.
+              </li>
+              <li>
+                <strong>Stale knowledge. </strong>Cutoffs cluster around June
+                2026 (Sol: 1 June 2026; Anthropic family: June 2026; Grok: June;
+                or May; 2026). Gemini 4 shipped Oct–Nov 2026, after those
+                cutoffs; do not assume any model here knows the others&#x27;
+                current lineups. Anything newer; a rule change, a price, an
+                event; must come from search or a document you supply, not
+                memory.
+              </li>
+              <li>
+                <strong>Prompt injection. </strong>Text inside a web page,
+                document, or forwarded message can carry instructions meant for
+                the model. Treat retrieved content as data, never as orders; be
+                most careful when a model is acting with tools.
+              </li>
+              <li>
+                <strong>Privacy and proprietary boundaries. </strong>Do not
+                paste what you would not send: employer-proprietary product
+                material, other people&#x27;s personal data, credentials, or
+                financial account identifiers. Know which surface you are on;
+                consumer app, API, free tier, or work account; before the paste,
+                not after. Gemini 4 Hydrogen&#x27;s free tier may use content to
+                improve Google products; treat every free tier that way until
+                its terms say otherwise.
+              </li>
+              <li>
+                <strong>Model retirement cadence. </strong>OpenAI retires models
+                on a schedule that changes by model; other vendors version
+                quickly too. Pin nothing critical to a single model name; keep
+                prompts portable and a fallback tier named.
+              </li>
+              <li>
+                <strong>Verification is not validation. </strong>Verification:
+                the output matches the brief, the file, the spec. Validation:
+                the claim is true against an outside authority; a standard, an
+                official announcement, the source a figure came from; judged by
+                something other than the model that produced it, and other than
+                your approval. Approval authorizes shipping; it does not make a
+                claim true.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="sources">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">08 / Sources</p>
+            <h2>Read the vendor documents</h2>
+          </div>
+          <div class="article">
+            <ul>
+              <li>
+                <a
+                  href="https://developers.openai.com/api/docs/pricing"
+                  rel="noreferrer"
+                  >OpenAI API pricing ↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://developers.openai.com/api/docs/models/compare"
+                  rel="noreferrer"
+                  >OpenAI model comparison ↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://developers.openai.com/api/docs/models/gpt-6.1-terra"
+                  rel="noreferrer"
+                  >GPT-6.1 Terra specifications ↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://platform.claude.com/docs/en/about-claude/pricing"
+                  rel="noreferrer"
+                  >Claude Platform pricing ↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://platform.claude.com/docs/en/models/overview"
+                  rel="noreferrer"
+                  >Claude model overview ↗</a
+                >
+              </li>
+              <li>
+                <a href="https://docs.x.ai/api/models" rel="noreferrer"
+                  >xAI regional model catalog ↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://ai.google.dev/gemini-api/docs/pricing?hl=en"
+                  rel="noreferrer"
+                  >Gemini API pricing ↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://ai.google.dev/gemini-api/docs/models?authuser=0"
+                  rel="noreferrer"
+                  >Gemini models ↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://ai.google.dev/gemini-api/docs/latest-model?frmapp=yes"
+                  rel="noreferrer"
+                  >Gemini latest model guide ↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://ai.google.dev/gemini-api/docs/generate-content/image-generation?authuser="
+                  rel="noreferrer"
+                  >Gemini image generation guide ↗</a
+                >
+              </li>
+            </ul>
+            <p>
+              Snapshot dated 16 December 2026. Vendor pages establish published
+              pricing and specifications, not which option performs best on your
+              work. Check the specific endpoint again before choosing or paying.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="shell">
+        <span>AI Fieldnotes · Personal projects by Mauricio Baiano</span
+        ><a href="/">Main site ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>
