@@ -12,7 +12,7 @@
       rel="canonical"
       href="https://www.baianomauricio.com/ai/llm-model-comparison.html"
     />
-    <link rel="stylesheet" href="/ai/ai-journal.css" />
+    <link rel="stylesheet" href="/ai/ai-journal.css?v=2" />
     <!-- Google Tag Manager -->
     <script>
       (function (w, d, s, l, i) {
@@ -41,10 +41,17 @@
 
       gtag("config", "G-BRBDZ471ZV");
     </script>
-    <script src="/ai/filter.js" defer></script>
+    <script src="/ai/filter.js?v=2" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/ai/">AI Fieldnotes</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Model comparison</span>
+    </nav>
     <header class="top">
       <div class="shell">
         <a class="wordmark" href="/"
@@ -106,24 +113,8 @@
               </tr>
             </thead>
             <tbody role="rowgroup">
-              <tr role="row">
-                <th scope="row" role="rowheader">
-                  <span class="pick-task">Everyday work</span
-                  ><span class="pick-why"
-                    >Long documents, research, and projects with a lot of moving
-                    parts</span
-                  >
-                </th>
-                <td role="cell">
-                  <span class="pick-label" aria-hidden="true">Try first</span
-                  ><span>Claude Opus 5.5</span>
-                </td>
-                <td role="cell">
-                  <span class="pick-label" aria-hidden="true">Alternative</span
-                  ><span>Claude Sonnet 5.5</span>
-                </td>
-              </tr>
-              <tr role="row">
+              <tr class="pick-group" role="row"><th colspan="3" scope="rowgroup">UX &amp; design</th></tr>
+              <tr role="row" id="pick-ux-research-synthesis" tabindex="-1">
                 <th scope="row" role="rowheader">
                   <span class="pick-task">UX research synthesis</span
                   ><span class="pick-why"
@@ -139,7 +130,7 @@
                   ><span>Claude Sonnet 5.5</span>
                 </td>
               </tr>
-              <tr role="row">
+              <tr role="row" id="pick-frontend-and-prototypes" tabindex="-1">
                 <th scope="row" role="rowheader">
                   <span class="pick-task">Frontend and prototypes</span
                   ><span class="pick-why"
@@ -156,7 +147,10 @@
                   ><span>Gemini 4 Hydrogen</span>
                 </td>
               </tr>
-              <tr role="row">
+            </tbody>
+            <tbody role="rowgroup">
+              <tr class="pick-group" role="row"><th colspan="3" scope="rowgroup">Software engineering</th></tr>
+              <tr role="row" id="pick-backend-and-migrations" tabindex="-1">
                 <th scope="row" role="rowheader">
                   <span class="pick-task">Backend and migrations</span
                   ><span class="pick-why"
@@ -172,7 +166,7 @@
                   ><span>GPT-6.2 Sol or Gemini 4 Neon</span>
                 </td>
               </tr>
-              <tr role="row">
+              <tr role="row" id="pick-architecture" tabindex="-1">
                 <th scope="row" role="rowheader">
                   <span class="pick-task">Architecture</span
                   ><span class="pick-why"
@@ -194,7 +188,7 @@
                   >
                 </td>
               </tr>
-              <tr role="row">
+              <tr role="row" id="pick-coding-with-tools" tabindex="-1">
                 <th scope="row" role="rowheader">
                   <span class="pick-task">Coding with tools</span
                   ><span class="pick-why"
@@ -213,7 +207,7 @@
                   >
                 </td>
               </tr>
-              <tr role="row">
+              <tr role="row" id="pick-scoped-coding-and-writing" tabindex="-1">
                 <th scope="row" role="rowheader">
                   <span class="pick-task">Scoped coding and writing</span
                   ><span class="pick-why"
@@ -229,7 +223,27 @@
                   ><span>Grok 4.3 or 4.20</span>
                 </td>
               </tr>
-              <tr role="row">
+            </tbody>
+            <tbody role="rowgroup">
+              <tr class="pick-group" role="row"><th colspan="3" scope="rowgroup">Research, writing &amp; knowledge work</th></tr>
+              <tr role="row" id="pick-everyday-work" tabindex="-1">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Everyday work</span
+                  ><span class="pick-why"
+                    >Long documents, research, and projects with a lot of moving
+                    parts</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Claude Opus 5.5</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>Claude Sonnet 5.5</span>
+                </td>
+              </tr>
+              <tr role="row" id="pick-hard-reasoning-and-long-jobs" tabindex="-1">
                 <th scope="row" role="rowheader">
                   <span class="pick-task">Hard reasoning and long jobs</span
                   ><span class="pick-why"
@@ -246,24 +260,7 @@
                   ><span>Claude Opus 5.5 with a narrower brief</span>
                 </td>
               </tr>
-              <tr role="row">
-                <th scope="row" role="rowheader">
-                  <span class="pick-task">Finance and retirement paperwork</span
-                  ><span class="pick-why"
-                    >Extract figures and dates, then check them against the
-                    original</span
-                  >
-                </th>
-                <td role="cell">
-                  <span class="pick-label" aria-hidden="true">Try first</span
-                  ><span>Claude Opus 5.5</span>
-                </td>
-                <td role="cell">
-                  <span class="pick-label" aria-hidden="true">Alternative</span
-                  ><span>Claude Sonnet 5.5</span>
-                </td>
-              </tr>
-              <tr role="row">
+              <tr role="row" id="pick-dense-documents-and-spreadsheets" tabindex="-1">
                 <th scope="row" role="rowheader">
                   <span class="pick-task">Dense documents and spreadsheets</span
                   ><span class="pick-why"
@@ -280,39 +277,7 @@
                   ><span>Claude Opus 5.5, if the input suits it</span>
                 </td>
               </tr>
-              <tr role="row">
-                <th scope="row" role="rowheader">
-                  <span class="pick-task">Tagging and extraction at scale</span
-                  ><span class="pick-why"
-                    >Classify, extract, or route repeatable inputs</span
-                  >
-                </th>
-                <td role="cell">
-                  <span class="pick-label" aria-hidden="true">Try first</span
-                  ><span>Claude Haiku 5.5</span>
-                </td>
-                <td role="cell">
-                  <span class="pick-label" aria-hidden="true">Alternative</span
-                  ><span>GPT-6 Luna</span>
-                </td>
-              </tr>
-              <tr role="row">
-                <th scope="row" role="rowheader">
-                  <span class="pick-task">Logs and inbox triage</span
-                  ><span class="pick-why"
-                    >Organize or summarize, with no automatic sending</span
-                  >
-                </th>
-                <td role="cell">
-                  <span class="pick-label" aria-hidden="true">Try first</span
-                  ><span>Claude Haiku 5.5</span>
-                </td>
-                <td role="cell">
-                  <span class="pick-label" aria-hidden="true">Alternative</span
-                  ><span>GPT-6 Luna</span>
-                </td>
-              </tr>
-              <tr role="row">
+              <tr role="row" id="pick-career-and-talks" tabindex="-1">
                 <th scope="row" role="rowheader">
                   <span class="pick-task">Career and talks</span
                   ><span class="pick-why"
@@ -329,7 +294,65 @@
                   ><span>Claude Sonnet 5.5 for scoped writing</span>
                 </td>
               </tr>
-              <tr role="row">
+            </tbody>
+            <tbody role="rowgroup">
+              <tr class="pick-group" role="row"><th colspan="3" scope="rowgroup">Finance &amp; paperwork</th></tr>
+              <tr role="row" id="pick-finance-and-retirement-paperwork" tabindex="-1">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Finance and retirement paperwork</span
+                  ><span class="pick-why"
+                    >Extract figures and dates, then check them against the
+                    original</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Claude Opus 5.5</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>Claude Sonnet 5.5</span>
+                </td>
+              </tr>
+            </tbody>
+            <tbody role="rowgroup">
+              <tr class="pick-group" role="row"><th colspan="3" scope="rowgroup">High-volume workflows</th></tr>
+              <tr role="row" id="pick-tagging-and-extraction-at-scale" tabindex="-1">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Tagging and extraction at scale</span
+                  ><span class="pick-why"
+                    >Classify, extract, or route repeatable inputs</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Claude Haiku 5.5</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>GPT-6 Luna</span>
+                </td>
+              </tr>
+              <tr role="row" id="pick-logs-and-inbox-triage" tabindex="-1">
+                <th scope="row" role="rowheader">
+                  <span class="pick-task">Logs and inbox triage</span
+                  ><span class="pick-why"
+                    >Organize or summarize, with no automatic sending</span
+                  >
+                </th>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Try first</span
+                  ><span>Claude Haiku 5.5</span>
+                </td>
+                <td role="cell">
+                  <span class="pick-label" aria-hidden="true">Alternative</span
+                  ><span>GPT-6 Luna</span>
+                </td>
+              </tr>
+            </tbody>
+            <tbody role="rowgroup">
+              <tr class="pick-group" role="row"><th colspan="3" scope="rowgroup">Media &amp; voice</th></tr>
+              <tr role="row" id="pick-image-and-video-concepts" tabindex="-1">
                 <th scope="row" role="rowheader">
                   <span class="pick-task">Image and video concepts</span
                   ><span class="pick-why"
@@ -345,7 +368,7 @@
                   ><span>Nano Banana 3 for layered or transparent stills</span>
                 </td>
               </tr>
-              <tr role="row">
+              <tr role="row" id="pick-photo-culling-and-captions" tabindex="-1">
                 <th scope="row" role="rowheader">
                   <span class="pick-task">Photo culling and captions</span
                   ><span class="pick-why"
@@ -362,7 +385,7 @@
                   ><span>Gemini 4 Neon for high-resolution review</span>
                 </td>
               </tr>
-              <tr role="row">
+              <tr role="row" id="pick-voice-notes" tabindex="-1">
                 <th scope="row" role="rowheader">
                   <span class="pick-task">Voice notes</span
                   ><span class="pick-why"
@@ -380,7 +403,10 @@
                   >
                 </td>
               </tr>
-              <tr role="row">
+            </tbody>
+            <tbody role="rowgroup">
+              <tr class="pick-group" role="row"><th colspan="3" scope="rowgroup">Budget &amp; access</th></tr>
+              <tr role="row" id="pick-budget-sensitive-flagship-work" tabindex="-1">
                 <th scope="row" role="rowheader">
                   <span class="pick-task">Budget-sensitive flagship work</span
                   ><span class="pick-why"
@@ -396,7 +422,7 @@
                   ><span>Grok 4.20 for jobs that fit the endpoint</span>
                 </td>
               </tr>
-              <tr role="row">
+              <tr role="row" id="pick-no-new-spend" tabindex="-1">
                 <th scope="row" role="rowheader">
                   <span class="pick-task">No new spend</span
                   ><span class="pick-why"
@@ -478,6 +504,12 @@
               <p class="use">
                 Hardest work; long Persistent-mode jobs; native audio + video
               </p>
+            <div class="bestfor">
+                <p class="bestfor-title">Try first</p>
+                <ul class="bestfor-list"><li><a href="#pick-hard-reasoning-and-long-jobs">Hard reasoning and long jobs</a></li></ul>
+                <p class="bestfor-title">Second reviewer</p>
+                <ul class="bestfor-list"><li><a href="#pick-architecture">Architecture</a> <span class="qual">(as a second reviewer, with Claude Fable 5.2)</span></li></ul>
+              </div>
             </article>
             <article class="model" data-vendor="openai">
               <p class="task-id">OpenAI / Daily driver</p>
@@ -503,6 +535,12 @@
               <p class="use">
                 Everyday default; coding to agents at scale; full tool surface
               </p>
+            <div class="bestfor">
+                <p class="bestfor-title">Try first</p>
+                <ul class="bestfor-list"><li><a href="#pick-coding-with-tools">Coding with tools</a></li><li><a href="#pick-career-and-talks">Career and talks</a></li><li><a href="#pick-photo-culling-and-captions">Photo culling and captions</a></li></ul>
+                <p class="bestfor-title">Alternative</p>
+                <ul class="bestfor-list"><li><a href="#pick-backend-and-migrations">Backend and migrations</a></li></ul>
+              </div>
             </article>
             <article class="model" data-vendor="openai">
               <p class="task-id">OpenAI / Balanced</p>
@@ -525,7 +563,10 @@
                   <dd>Text, image → text</dd>
                 </div>
               </dl>
-              <p class="use">Mid-tier work where Sol is more than needed</p>
+            <div class="bestfor">
+                <p class="bestfor-title">Suggested uses</p>
+                <ul class="bestfor-list"><li>Mid-tier work where Sol is more than needed</li></ul>
+              </div>
             </article>
             <article class="model" data-vendor="openai">
               <p class="task-id">OpenAI / Small / fast</p>
@@ -549,6 +590,10 @@
                 </div>
               </dl>
               <p class="use">High-volume, low-stakes tasks</p>
+            <div class="bestfor">
+                <p class="bestfor-title">Alternative</p>
+                <ul class="bestfor-list"><li><a href="#pick-tagging-and-extraction-at-scale">Tagging and extraction at scale</a></li><li><a href="#pick-logs-and-inbox-triage">Logs and inbox triage</a></li></ul>
+              </div>
             </article>
             <article class="model" data-vendor="anthropic">
               <p class="task-id">Anthropic / Flagship</p>
@@ -572,6 +617,10 @@
                 </div>
               </dl>
               <p class="use">Demanding reasoning; long-horizon agentic work</p>
+            <div class="bestfor">
+                <p class="bestfor-title">Try first</p>
+                <ul class="bestfor-list"><li><a href="#pick-architecture">Architecture</a> <span class="qual">(with GPT-6.3 Astra or Gemini 4 Carbon as a second reviewer)</span></li><li><a href="#pick-hard-reasoning-and-long-jobs">Hard reasoning and long jobs</a></li></ul>
+              </div>
             </article>
             <article class="model" data-vendor="anthropic">
               <p class="task-id">Anthropic / Daily driver</p>
@@ -598,6 +647,15 @@
                 Start here (vendor guidance); long-running coding + knowledge
                 work
               </p>
+            <details class="uc">
+                <summary aria-label="View 9 use cases for Claude Opus 5.5">View 9 use cases</summary>
+                <div class="bestfor">
+                <p class="bestfor-title">Try first</p>
+                <ul class="bestfor-list"><li><a href="#pick-ux-research-synthesis">UX research synthesis</a></li><li><a href="#pick-backend-and-migrations">Backend and migrations</a></li><li><a href="#pick-everyday-work">Everyday work</a></li><li><a href="#pick-career-and-talks">Career and talks</a></li><li><a href="#pick-finance-and-retirement-paperwork">Finance and retirement paperwork</a></li><li><a href="#pick-photo-culling-and-captions">Photo culling and captions</a></li></ul>
+                <p class="bestfor-title">Alternative</p>
+                <ul class="bestfor-list"><li><a href="#pick-architecture">Architecture</a> <span class="qual">(for options only)</span></li><li><a href="#pick-hard-reasoning-and-long-jobs">Hard reasoning and long jobs</a> <span class="qual">(with a narrower brief)</span></li><li><a href="#pick-dense-documents-and-spreadsheets">Dense documents and spreadsheets</a> <span class="qual">(if the input suits it)</span></li></ul>
+                </div>
+              </details>
             </article>
             <article class="model" data-vendor="anthropic">
               <p class="task-id">Anthropic / Balanced</p>
@@ -624,6 +682,15 @@
                 Best speed / intelligence balance; well-scoped coding, agents,
                 enterprise
               </p>
+            <details class="uc">
+                <summary aria-label="View 7 use cases for Claude Sonnet 5.5">View 7 use cases</summary>
+                <div class="bestfor">
+                <p class="bestfor-title">Try first</p>
+                <ul class="bestfor-list"><li><a href="#pick-frontend-and-prototypes">Frontend and prototypes</a></li><li><a href="#pick-scoped-coding-and-writing">Scoped coding and writing</a></li></ul>
+                <p class="bestfor-title">Alternative</p>
+                <ul class="bestfor-list"><li><a href="#pick-ux-research-synthesis">UX research synthesis</a></li><li><a href="#pick-coding-with-tools">Coding with tools</a> <span class="qual">(if you don&#x27;t need the same tools)</span></li><li><a href="#pick-everyday-work">Everyday work</a></li><li><a href="#pick-career-and-talks">Career and talks</a> <span class="qual">(for scoped writing)</span></li><li><a href="#pick-finance-and-retirement-paperwork">Finance and retirement paperwork</a></li></ul>
+                </div>
+              </details>
             </article>
             <article class="model" data-vendor="anthropic">
               <p class="task-id">Anthropic / Small / fast</p>
@@ -649,6 +716,12 @@
               <p class="use">
                 Classification, extraction, routing, subagents, browser use
               </p>
+            <div class="bestfor">
+                <p class="bestfor-title">Try first</p>
+                <ul class="bestfor-list"><li><a href="#pick-tagging-and-extraction-at-scale">Tagging and extraction at scale</a></li><li><a href="#pick-logs-and-inbox-triage">Logs and inbox triage</a></li></ul>
+                <p class="bestfor-title">Alternative</p>
+                <ul class="bestfor-list"><li><a href="#pick-voice-notes">Voice notes</a> <span class="qual">(to clean up phone dictation)</span></li></ul>
+              </div>
             </article>
             <article class="model" data-vendor="xai">
               <p class="task-id">xAI / Flagship</p>
@@ -674,6 +747,10 @@
               <p class="use">
                 Coding, engineering, office work; longer autonomous tasks
               </p>
+            <div class="bestfor">
+                <p class="bestfor-title">Try first</p>
+                <ul class="bestfor-list"><li><a href="#pick-budget-sensitive-flagship-work">Budget-sensitive flagship work</a></li></ul>
+              </div>
             </article>
             <article class="model" data-vendor="xai">
               <p class="task-id">xAI / Balanced</p>
@@ -700,6 +777,10 @@
                 General work; 4.20 adds single / multi-agent modes, consumer
                 apps
               </p>
+            <div class="bestfor">
+                <p class="bestfor-title">Alternative</p>
+                <ul class="bestfor-list"><li><a href="#pick-scoped-coding-and-writing">Scoped coding and writing</a></li><li><a href="#pick-budget-sensitive-flagship-work">Budget-sensitive flagship work</a> <span class="qual">(4.20 only, for jobs that fit the endpoint)</span></li></ul>
+              </div>
             </article>
             <article class="model" data-vendor="google">
               <p class="task-id">Google / Flagship</p>
@@ -726,6 +807,12 @@
                 Most capable Gemini reasoning; hardest long-horizon projects,
                 deep debugging, complex research
               </p>
+            <div class="bestfor">
+                <p class="bestfor-title">Try first</p>
+                <ul class="bestfor-list"><li><a href="#pick-backend-and-migrations">Backend and migrations</a></li></ul>
+                <p class="bestfor-title">Second reviewer</p>
+                <ul class="bestfor-list"><li><a href="#pick-architecture">Architecture</a> <span class="qual">(as a second reviewer, with Claude Fable 5.2)</span></li></ul>
+              </div>
             </article>
             <article class="model" data-vendor="google">
               <p class="task-id">Google / Daily driver</p>
@@ -752,6 +839,15 @@
                 Frontier intelligence + fast completion; everyday workhorse,
                 broad codebases, dense files
               </p>
+            <details class="uc">
+                <summary aria-label="View 5 use cases for Gemini 4 Neon">View 5 use cases</summary>
+                <div class="bestfor">
+                <p class="bestfor-title">Try first</p>
+                <ul class="bestfor-list"><li><a href="#pick-frontend-and-prototypes">Frontend and prototypes</a></li><li><a href="#pick-dense-documents-and-spreadsheets">Dense documents and spreadsheets</a></li></ul>
+                <p class="bestfor-title">Alternative</p>
+                <ul class="bestfor-list"><li><a href="#pick-backend-and-migrations">Backend and migrations</a></li><li><a href="#pick-architecture">Architecture</a> <span class="qual">(for options only)</span></li><li><a href="#pick-photo-culling-and-captions">Photo culling and captions</a> <span class="qual">(for high-resolution review)</span></li></ul>
+                </div>
+              </details>
             </article>
             <article class="model" data-vendor="google">
               <p class="task-id">Google / Balanced / fast</p>
@@ -778,6 +874,10 @@
                 Speed / efficiency; interactive coding + agentic workflows; free
                 tier available †
               </p>
+            <div class="bestfor">
+                <p class="bestfor-title">Alternative</p>
+                <ul class="bestfor-list"><li><a href="#pick-frontend-and-prototypes">Frontend and prototypes</a></li><li><a href="#pick-no-new-spend">No new spend</a> <span class="qual">(free tier, for non-sensitive material only)</span></li></ul>
+              </div>
             </article>
             <article class="model" data-vendor="google">
               <p class="task-id">Google / Small / fast</p>
@@ -800,10 +900,10 @@
                   <dd>Text, image, video, audio → text</dd>
                 </div>
               </dl>
-              <p class="use">
-                Low-latency, high-throughput; fast searches, lightweight
-                background tasks
-              </p>
+            <div class="bestfor">
+                <p class="bestfor-title">Suggested uses</p>
+                <ul class="bestfor-list"><li>Fast searches</li><li>Lightweight background tasks</li></ul>
+              </div>
             </article>
           </div>
           <p class="fine">
