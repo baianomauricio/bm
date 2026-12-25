@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>S&amp;P 500 Number of Large Down Days (1950 - 2024) | Mauricio Baiano</title>
-  <meta name="description" content="A year-by-year heatmap of large S&amp;P 500 declines as shown in a historical chart covering 1950 through a 2024 snapshot.">
+  <title>S&amp;P 500 Number of Large Down Days (1950 - 2026) | Mauricio Baiano</title>
+  <meta name="description" content="A year-by-year heatmap of large S&amp;P 500 declines from 1950 through December 24, 2026, with a partial 2024 snapshot from the original chart.">
   <link rel="canonical" href="https://www.baianomauricio.com/finance/stocks/sp500_large_down_days.html">
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -30,8 +30,12 @@
     .title { margin: 0; padding: 9px 12px; border: 1px solid #202020; background: #041e58; color: #fff; text-align: center; }
     h1 { margin: 0; font-size: clamp(1.45rem, 2.8vw, 2.25rem); line-height: 1.12; font-weight: 750; letter-spacing: -.02em; }
     .dates { white-space: nowrap; }
+    .title-note { margin: 4px 0 0; font-size: .8125rem; color: #e5efff; }
+    .title-note a { color: inherit; text-underline-offset: .16em; }
+    .ytd { display: block; font-size: .6875rem; line-height: 1.05; color: #284e80; }
+    #year-2025 { scroll-margin-top: 74px; }
     .jump { display: none; }
-    .panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #202020; border-top: 0; }
+    .panels { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #202020; border-top: 0; }
     table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; text-align: center; font-size: .875rem; font-variant-numeric: tabular-nums; scroll-margin-top: 36px; }
     table + table { border-left: 1px solid #202020; }
     th, td { padding: 5px 2px; }
@@ -114,9 +118,9 @@
 
   <main>
     <figure class="heatmap" aria-labelledby="page-title">
-      <header class="title"><h1 id="page-title">S&amp;P 500 Number of Large Down Days <span class="dates">(1950 - 2024)</span></h1></header>
+      <header class="title"><h1 id="page-title">S&amp;P 500 Number of Large Down Days <span class="dates">(1950 - 2026)</span></h1><p class="title-note"><a href="#year-2025">Jump to 2025 and 2026</a> · 2026 data through Dec 24</p></header>
       <nav class="jump" aria-label="Jump to year range">
-        <a href="#years-1950">1950–1974</a><a href="#years-1975">1975–1999</a><a href="#years-2000">2000–2024</a>
+        <a href="#years-1950">1950–1974</a><a href="#years-1975">1975–1999</a><a href="#years-2000">2000–2026</a>
       </nav>
       <div class="panels">
         <table id="years-1950">
@@ -182,7 +186,7 @@
           </tbody>
         </table>
         <table id="years-2000">
-          <caption class="sr-only">S&amp;P 500 large down days, 2000 to 2024</caption>
+          <caption class="sr-only">S&amp;P 500 large down days, 2000 to 2026</caption>
           <thead><tr><th scope="col">Year</th><th scope="col">-1% Days</th><th scope="col">-2% Days</th><th scope="col">&lt;-3% Days</th><th scope="col">Total</th></tr></thead>
           <tbody>
             <tr><th scope="row">2000</th><td style="--shade:#f98486">35</td><td style="--shade:#fbc9cb">15</td><td style="--shade:#fceef0">4</td><td style="--shade:#f99496">54</td></tr>
@@ -210,12 +214,16 @@
             <tr><th scope="row">2022</th><td style="--shade:#f87375">40</td><td style="--shade:#fbc9cb">15</td><td style="--shade:#fbe1e3">8</td><td style="--shade:#f98284">63</td></tr>
             <tr><th scope="row">2023</th><td style="--shade:#f9a0a2">27</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbc9cb">28</td></tr>
             <tr><th scope="row">2024</th><td style="--shade:#fbe1e3">8</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcf0f2">9</td></tr>
+            <tr id="year-2025"><th scope="row">2025</th><td style="--shade:#fab1b3">22</td><td style="--shade:#fceef0">4</td><td style="--shade:#fcf2f4">3</td><td style="--shade:#fac3c5">29</td></tr>
+            <tr id="year-2026"><th scope="row">2026<small class="ytd" aria-describedby="scope-2026">YTD</small></th><td style="--shade:#faa3a5">26</td><td style="--shade:#fceef0">4</td><td style="--shade:#fcf5f7">2</td><td style="--shade:#fabdbf">32</td></tr>
           </tbody>
         </table>
       </div>
       <figcaption>
         <p><strong>How to read:</strong> Darker red means more down days. The three decline columns use a color scale within each panel; totals use the same scale across all years. Each row’s three decline counts add up to its total.</p>
-        <p><strong>Source:</strong> Transcribed from the reference image, not recalculated from market data. The 2024 row is a snapshot from that chart, not a full-year count. The image does not state a cutoff date.</p>
+        <p><strong>1950–2024:</strong> Transcribed from the original chart. The 2024 row is a partial-year snapshot; the image does not state a cutoff date.</p>
+        <p id="scope-2026"><strong>2025–2026:</strong> Calculated from consecutive S&amp;P 500 price-index closes from <a href="https://fred.stlouisfed.org/data/SP500">S&amp;P Dow Jones Indices via FRED</a>. 2025 is a full year; 2026 is year-to-date through <time datetime="2026-12-24">Dec 24, 2026</time>, using the <a href="https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html">reported early close</a> for that day.</p>
+        <p><strong>Decline bands:</strong> −1% Days counts losses of more than 1% through 2%; −2% Days counts losses of more than 2% through 3%; &lt;−3% Days counts losses of more than 3%. Each trading day is counted once, using the unrounded change.</p>
       </figcaption>
     </figure>
   </main>
