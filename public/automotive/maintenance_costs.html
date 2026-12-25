@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car maintenance costs and Tesla business lines | Mauricio Baiano</title>
+<meta name="description" content="Two automotive references: Consumer Reports' 2023 maintenance and repair cost chart, and an illustrated breakdown of Tesla's business lines.">
+<link rel="canonical" href="https://www.baianomauricio.com/automotive/maintenance_costs.html">
+<script>(function(w,d){w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});const j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-5LXCBNQ3';d.head.append(j);})(window,document);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BRBDZ471ZV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BRBDZ471ZV');</script>
+<style>
+  :root {--ink:#1b2321;--muted:#4b5955;--rule:#cdd8d3;--early:#007967;--late:#6bc0a9;--auto:#8ce565;--software:#9bbbf2;--energy:#ffeb71;--neutral:#e9eeeb;--link:#075c4d}
+  * {box-sizing:border-box}
+  html {scroll-padding-top:43px}
+  body {margin:0;color:var(--ink);background:white;font:1rem/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  a {color:var(--link);text-underline-offset:.18em}
+  :focus-visible {outline:2px solid var(--link);outline-offset:3px}
+  .crumb {position:fixed;z-index:3;inset:0 0 auto;height:25px;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:0 12px;background:white;border-bottom:1px solid var(--rule);font-size:.75rem}
+  main {max-width:990px;margin:auto;padding:49px clamp(14px,4vw,36px) 52px}
+  .kicker {color:var(--link);font-size:.875rem;font-weight:700;margin:0 0 5px}
+  h1,h2 {margin:0 0 10px;line-height:1.12;letter-spacing:-.025em}
+  h1 {font-size:clamp(1.85rem,4.7vw,2.65rem)}
+  h2 {font-size:clamp(1.6rem,3.8vw,2.15rem)}
+  p {margin:0 0 13px}
+  .intro {max-width:68ch}
+  .jump {display:flex;flex-wrap:wrap;gap:2px 18px;margin:0 0 8px}
+  .jump a {display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+  figure {margin:0}
+  table {border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
+  th,td {padding:9px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+  thead th {background:white;line-height:1.25;border-bottom:2px solid var(--ink);vertical-align:bottom}
+  .costs {font-variant-numeric:tabular-nums}
+  .costs tr {display:grid;grid-template-columns:minmax(8rem,1.16fr) minmax(4.5rem,.62fr) minmax(4.5rem,.62fr) minmax(8rem,1.65fr) minmax(4.5rem,.64fr)}
+  .costs thead {position:sticky;top:25px;z-index:2}
+  .costs .money {text-align:right;white-space:nowrap}
+  .costs .name {overflow-wrap:break-word;font-weight:600}
+  .costs .total {font-weight:750}
+  .period-early {border-top:4px solid var(--early)}
+  .period-late {border-top:4px solid var(--late)}
+  .costs td.bar-cell {display:flex;align-items:center;padding-inline:8px}
+  .bar {display:flex;width:100%;height:1rem}
+  .bar span:first-child {width:var(--first);background:var(--early)}
+  .bar span:last-child {width:var(--second);background:var(--late)}
+  .source {color:var(--muted);font-size:.9rem;margin:12px 0 0}
+  #tesla-start-up {margin-top:clamp(38px,8vw,70px);padding-top:23px;border-top:2px solid var(--rule)}
+  .tesla col:first-child {width:34%}
+  .tesla col:nth-child(2) {width:51%}
+  .tesla col:last-child {width:15%}
+  .tesla thead th {background:#f0f3f1}
+  .tesla th,.tesla td {overflow-wrap:break-word}
+  .tesla .group {background:var(--band);letter-spacing:.01em;border-top:1px solid #687774;border-bottom:1px solid #687774}
+  .tesla .line th {background:color-mix(in srgb,var(--band) 48%,white);font-weight:650}
+  .tesla .cap {text-align:center}
+  .tesla .auto {--band:var(--auto)}
+  .tesla .software {--band:var(--software)}
+  .tesla .energy {--band:var(--energy)}
+  .tesla .others {--band:var(--neutral)}
+  .sr-only {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+  .wipe {position:fixed;inset:0;z-index:5;display:flex;pointer-events:none;visibility:hidden;transition:visibility 0s linear 480ms}
+  .wipe span {flex:1;background:#111;transform:translateY(-120%) skewY(12deg);transition:transform 350ms ease;height:calc(100% + 14.2vw);margin-top:-7.1vw}
+  .wipe span:nth-child(2) {transition-delay:60ms}
+  .wipe span:nth-child(3) {transition-delay:120ms}
+  .wipe.cover,html.wipe-in .wipe {visibility:visible;transition:none}
+  .wipe.cover span,html.wipe-in .wipe span {transform:translateY(0) skewY(12deg)}
+  @media (max-width:630px) {
+    .costs tr {grid-template-columns:minmax(0,1.28fr) repeat(3,minmax(0,1fr))}
+    .costs thead .money {white-space:normal}
+    .costs th,.costs td {padding-inline:3px}
+    .costs tbody th,.costs tbody td {border:0;padding-bottom:4px}
+    .costs tbody tr {border-bottom:1px solid var(--rule)}
+    .costs th.bar-cell {display:none}
+    .costs .total {grid-column:4;grid-row:1}
+    .costs td.bar-cell {grid-column:1/-1;grid-row:2;padding:0 3px 9px}
+    .bar {height:.5rem}
+    .costs thead,.tesla thead {font-size:.875rem}
+    .tesla col:first-child {width:35%}
+    .tesla col:nth-child(2) {width:48%}
+    .tesla col:last-child {width:17%}
+    .tesla th,.tesla td {padding-inline:5px}
+  }
+  @media (max-width:365px) {
+    .crumb {gap:5px;padding-inline:8px}
+    .costs tr {grid-template-columns:minmax(0,1.48fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.06fr)}
+    .costs td.money {font-size:.875rem}
+    .tesla col:first-child {width:39%}
+    .tesla col:nth-child(2) {width:41%}
+    .tesla col:last-child {width:20%}
+    .tesla thead {font-size:.8125rem}
+    .tesla .cap {padding-inline:2px}
+    .tesla .line th {font-size:.9375rem;padding-inline:3px 2px}
+  }
+  @media (prefers-reduced-motion:reduce) {.wipe span {transition:none}}
+  @media print {
+    .crumb,.jump,.wipe {display:none}
+    main {padding:0}
+    .costs thead {position:static}
+    tr {break-inside:avoid}
+    .bar span,.tesla th {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  }
+</style>
+<script>try{if(sessionStorage.getItem('bm-wipe')==='1'){sessionStorage.removeItem('bm-wipe');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('wipe-in');}}catch{}</script>
+</head>
+<body>
+<noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-5LXCBNQ3" width="0" height="0" style="display:none;visibility:hidden"></iframe></noscript>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Hobby</span><span aria-hidden="true">/</span><span>Automotive</span><span aria-hidden="true">/</span><span aria-current="page">Maintenance costs</span></nav>
+<div class="wipe" aria-hidden="true"><span></span><span></span><span></span></div>
+<main>
+<section id="maintenance" aria-labelledby="maintenance-title">
+  <p class="kicker">Consumer Reports · 2023 Annual Auto Survey</p>
+  <h1 id="maintenance-title">Cheapest brands to maintain long term</h1>
+  <p class="intro">Consumer Reports asked members what they paid out of pocket for maintenance and repairs during the previous 12 months. The year ranges refer to the age of the vehicles. These are historical survey figures, not current estimates.</p>
+  <nav class="jump" aria-label="On this page"><a href="#cost-table">Maintenance costs</a><a href="#tesla-start-up">Tesla Start Up ↓</a></nav>
+  <figure id="cost-table">
+    <table class="costs" role="table">
+      <caption class="sr-only">Maintenance and repair costs in US dollars by brand and vehicle age</caption>
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Brand</th><th scope="col" role="columnheader" class="money period-early">1–5 years</th><th scope="col" role="columnheader" class="money period-late">6–10 years</th><th class="bar-cell" aria-hidden="true"></th><th scope="col" role="columnheader" class="money total">Total</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th scope="row" role="rowheader" class="name">Tesla</th><td role="cell" class="money">$580</td><td role="cell" class="money">$3,455</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:3.01299%;--second:17.94805%"><span></span><span></span></div></td><td role="cell" class="money total">$4,035</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Buick</th><td role="cell" class="money">$900</td><td role="cell" class="money">$4,000</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:4.67532%;--second:20.77922%"><span></span><span></span></div></td><td role="cell" class="money total">$4,900</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Toyota</th><td role="cell" class="money">$1,125</td><td role="cell" class="money">$3,775</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:5.84416%;--second:19.61039%"><span></span><span></span></div></td><td role="cell" class="money total">$4,900</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Lincoln</th><td role="cell" class="money">$940</td><td role="cell" class="money">$4,100</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:4.88312%;--second:21.29870%"><span></span><span></span></div></td><td role="cell" class="money total">$5,040</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Ford</th><td role="cell" class="money">$1,100</td><td role="cell" class="money">$4,300</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:5.71429%;--second:22.33766%"><span></span><span></span></div></td><td role="cell" class="money total">$5,400</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Chevrolet</th><td role="cell" class="money">$1,200</td><td role="cell" class="money">$4,350</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:6.23377%;--second:22.59740%"><span></span><span></span></div></td><td role="cell" class="money total">$5,550</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Hyundai</th><td role="cell" class="money">$1,140</td><td role="cell" class="money">$4,500</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:5.92208%;--second:23.37662%"><span></span><span></span></div></td><td role="cell" class="money total">$5,640</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Nissan</th><td role="cell" class="money">$1,300</td><td role="cell" class="money">$4,400</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:6.75325%;--second:22.85714%"><span></span><span></span></div></td><td role="cell" class="money total">$5,700</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Mazda</th><td role="cell" class="money">$1,400</td><td role="cell" class="money">$4,400</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:7.27273%;--second:22.85714%"><span></span><span></span></div></td><td role="cell" class="money total">$5,800</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Honda</th><td role="cell" class="money">$1,435</td><td role="cell" class="money">$4,400</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:7.45455%;--second:22.85714%"><span></span><span></span></div></td><td role="cell" class="money total">$5,835</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Kia</th><td role="cell" class="money">$1,450</td><td role="cell" class="money">$4,400</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:7.53247%;--second:22.85714%"><span></span><span></span></div></td><td role="cell" class="money total">$5,850</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Dodge</th><td role="cell" class="money">$1,200</td><td role="cell" class="money">$5,200</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:6.23377%;--second:27.01299%"><span></span><span></span></div></td><td role="cell" class="money total">$6,400</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Jeep</th><td role="cell" class="money">$1,100</td><td role="cell" class="money">$5,300</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:5.71429%;--second:27.53247%"><span></span><span></span></div></td><td role="cell" class="money total">$6,400</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Chrysler</th><td role="cell" class="money">$1,600</td><td role="cell" class="money">$4,900</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:8.31169%;--second:25.45455%"><span></span><span></span></div></td><td role="cell" class="money total">$6,500</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Volkswagen</th><td role="cell" class="money">$1,095</td><td role="cell" class="money">$5,435</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:5.68831%;--second:28.23377%"><span></span><span></span></div></td><td role="cell" class="money total">$6,530</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Cadillac</th><td role="cell" class="money">$1,125</td><td role="cell" class="money">$5,440</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:5.84416%;--second:28.25974%"><span></span><span></span></div></td><td role="cell" class="money total">$6,565</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Ram</th><td role="cell" class="money">$1,470</td><td role="cell" class="money">$5,200</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:7.63636%;--second:27.01299%"><span></span><span></span></div></td><td role="cell" class="money total">$6,670</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Lexus</th><td role="cell" class="money">$1,750</td><td role="cell" class="money">$5,000</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:9.09091%;--second:25.97403%"><span></span><span></span></div></td><td role="cell" class="money total">$6,750</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">GMC</th><td role="cell" class="money">$1,400</td><td role="cell" class="money">$5,800</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:7.27273%;--second:30.12987%"><span></span><span></span></div></td><td role="cell" class="money total">$7,200</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Subaru</th><td role="cell" class="money">$1,700</td><td role="cell" class="money">$5,500</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:8.83117%;--second:28.57143%"><span></span><span></span></div></td><td role="cell" class="money total">$7,200</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Mini</th><td role="cell" class="money">$1,525</td><td role="cell" class="money">$6,100</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:7.92208%;--second:31.68831%"><span></span><span></span></div></td><td role="cell" class="money total">$7,625</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Acura</th><td role="cell" class="money">$1,800</td><td role="cell" class="money">$6,000</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:9.35065%;--second:31.16883%"><span></span><span></span></div></td><td role="cell" class="money total">$7,800</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Infiniti</th><td role="cell" class="money">$2,150</td><td role="cell" class="money">$6,350</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:11.16883%;--second:32.98701%"><span></span><span></span></div></td><td role="cell" class="money total">$8,500</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Volvo</th><td role="cell" class="money">$1,785</td><td role="cell" class="money">$7,500</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:9.27273%;--second:38.96104%"><span></span><span></span></div></td><td role="cell" class="money total">$9,285</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">BMW</th><td role="cell" class="money">$1,700</td><td role="cell" class="money">$7,800</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:8.83117%;--second:40.51948%"><span></span><span></span></div></td><td role="cell" class="money total">$9,500</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Audi</th><td role="cell" class="money">$1,900</td><td role="cell" class="money">$7,990</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:9.87013%;--second:41.50649%"><span></span><span></span></div></td><td role="cell" class="money total">$9,890</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Mercedes-Benz</th><td role="cell" class="money">$2,850</td><td role="cell" class="money">$7,675</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:14.80519%;--second:39.87013%"><span></span><span></span></div></td><td role="cell" class="money total">$10,525</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Porsche</th><td role="cell" class="money">$4,000</td><td role="cell" class="money">$10,090</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:20.77922%;--second:52.41558%"><span></span><span></span></div></td><td role="cell" class="money total">$14,090</td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="name">Land Rover</th><td role="cell" class="money">$4,250</td><td role="cell" class="money">$15,000</td><td class="bar-cell" aria-hidden="true"><div class="bar" style="--first:22.07792%;--second:77.92208%"><span></span><span></span></div></td><td role="cell" class="money total">$19,250</td></tr>
+      </tbody>
+    </table>
+    <figcaption class="source">Source: Consumer Reports, 2023 Annual Auto Survey. See also the <a href="https://www.consumerreports.org/cars/car-maintenance/the-cost-of-car-ownership-a1854979198/">updated Consumer Reports rankings</a>, which use newer survey data.</figcaption>
+  </figure>
+</section>
+<section id="tesla-start-up" aria-labelledby="tesla-title">
+  <p class="kicker">Companion reference</p>
+  <h2 id="tesla-title">Tesla Start Up</h2>
+  <p class="intro">This chart reproduces the source image's business lines and competitors. The stage labels come from the image and do not describe current status. A standalone <strong>$</strong> is a placeholder in the original, not a market cap estimate.</p>
+  <figure>
+    <table class="tesla">
+      <caption class="sr-only">Tesla business lines, competition and market cap placeholders, grouped by category</caption>
+      <colgroup><col><col><col></colgroup>
+      <thead><tr><th scope="col">Tesla Start Up</th><th scope="col">Competition</th><th scope="col" class="cap">Market cap</th></tr></thead>
+      <tbody class="auto"><tr><th class="group" colspan="3" scope="rowgroup">Auto</th></tr>
+        <tr class="line"><th scope="row">Car, Trucks, Semi</th><td>BMW, Ford, GM etc</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+        <tr class="line"><th scope="row">Tesla Service</th><td>Multiple Dealer network</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+        <tr class="line"><th scope="row">Seats</th><td>Faurecia, Lear Corp, Johnson Controls</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+      </tbody>
+      <tbody class="software"><tr><th class="group" colspan="3" scope="rowgroup">Hardware and Software</th></tr>
+        <tr class="line"><th scope="row">Infotainment</th><td>Apple Carplay, Android Auto</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+        <tr class="line"><th scope="row">FSD Chip</th><td>Nvidia etc</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+        <tr class="line"><th scope="row">Dojo (beta)</th><td>Google ML Services, Intel’s Aurora’s exaFLOP</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+        <tr class="line"><th scope="row">Autopilot (beta)</th><td>Waymo, MobileEye, Cruise etc</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+        <tr class="line"><th scope="row">Vision Tech (beta)</th><td>Lidar, HD Maps</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+        <tr class="line"><th scope="row">Insurance (beta)</th><td>Geico, Progressive etc</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+        <tr class="line"><th scope="row">AppStore (early)</th><td>Apple Store, Google Play</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+        <tr class="line"><th scope="row">RoboTaxi (early)</th><td>Uber, Lyft</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+      </tbody>
+      <tbody class="energy"><tr><th class="group" colspan="3" scope="rowgroup">Energy</th></tr>
+        <tr class="line"><th scope="row">SuperChargers</th><td>Electrify America, Charge Point, Gas Stations etc</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+        <tr class="line"><th scope="row">Solar Panel and Tiles</th><td>Sunrun, Roofing Shingles etc</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+        <tr class="line"><th scope="row">Power Wall</th><td>Panasonic EverVolt, Gererac</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+        <tr class="line"><th scope="row">Grid Services - Power Pack</th><td>Utility companies</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+        <tr class="line"><th scope="row">Battery (early)</th><td>Panasonic, LG Chem etc</td><td class="cap"><span aria-hidden="true">$</span><span class="sr-only">Not stated</span></td></tr>
+      </tbody>
+      <tbody class="others"><tr><th class="group" colspan="3" scope="rowgroup">Others</th></tr>
+        <tr><td colspan="2">Autobidder, Manufacturing, Vertical Integration, Marketing - Elon Twitter + Fan Base, Automation - Grohmann, RNA microfactories. Internal Enterprise Software (SAP, SalesForce equivalent)</td><td></td></tr>
+      </tbody>
+    </table>
+    <figcaption class="source">Source: @vm_one1 (as credited in the supplied image).</figcaption>
+  </figure>
+  <nav class="jump" aria-label="Back to maintenance"><a href="#maintenance">↑ Back to maintenance costs</a></nav>
+</section>
+</main>
+<script>
+(() => {
+  const root=document.documentElement, wipe=document.querySelector('.wipe');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  if(root.classList.contains('wipe-in')) requestAnimationFrame(()=>requestAnimationFrame(()=>{wipe.classList.add('cover');root.classList.remove('wipe-in');requestAnimationFrame(()=>wipe.classList.remove('cover'));}));
+  addEventListener('pageshow',e=>{if(e.persisted){root.classList.remove('wipe-in');wipe.classList.remove('cover');}});
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download')||reduce.matches)return;
+    const url=new URL(a.href,location.href);
+    if(url.origin!==location.origin||url.pathname===location.pathname)return;
+    e.preventDefault();
+    try{sessionStorage.setItem('bm-wipe','1');}catch{}
+    wipe.classList.add('cover');setTimeout(()=>location.assign(url.href),480);
+  });
+})();
+</script>
+</body>
+</html>
