@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S&amp;P 500 Number of Large Down Days (1950 - 2024) | Mauricio Baiano</title>
+  <meta name="description" content="A year-by-year heatmap of large S&amp;P 500 declines as shown in a historical chart covering 1950 through a 2024 snapshot.">
+  <link rel="canonical" href="https://www.baianomauricio.com/finance/stocks/sp500_large_down_days.html">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5LXCBNQ3');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BRBDZ471ZV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-BRBDZ471ZV');
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #161616; background: #fff; font: 16px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { width: min(calc(100% - 20px), 1326px); margin: 35px auto 28px; }
+    .heatmap { margin: 0; }
+    .title { margin: 0; padding: 9px 12px; border: 1px solid #202020; background: #041e58; color: #fff; text-align: center; }
+    h1 { margin: 0; font-size: clamp(1.45rem, 2.8vw, 2.25rem); line-height: 1.12; font-weight: 750; letter-spacing: -.02em; }
+    .dates { white-space: nowrap; }
+    .jump { display: none; }
+    .panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #202020; border-top: 0; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; text-align: center; font-size: .875rem; font-variant-numeric: tabular-nums; scroll-margin-top: 36px; }
+    table + table { border-left: 1px solid #202020; }
+    th, td { padding: 5px 2px; }
+    thead th { padding-block: 9px; border-bottom: 1px solid #555; background: #d8d8d8; font-weight: 700; white-space: nowrap; }
+    tbody th { font-weight: 750; }
+    td { background: var(--shade); }
+    figcaption { color: #454545; max-width: 90ch; padding: 10px 0 0; font-size: .8125rem; }
+    figcaption p { margin: 0 0 5px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 1050px) {
+      .panels { grid-template-columns: minmax(0, 1fr); gap: 16px; border: 0; }
+      table, table + table { border: 1px solid #202020; }
+      table { font-size: .9375rem; }
+      thead th { position: sticky; top: 25px; z-index: 1; white-space: normal; }
+      th, td { padding-block: 8px; }
+      .jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 14px; padding: 4px 0; }
+      .jump a { display: inline-flex; align-items: center; min-height: 44px; color: #234f86; font-size: .875rem; text-underline-offset: .17em; }
+    }
+    @media (max-width: 350px) { thead th { font-size: .8125rem; } }
+    @media print {
+      .breadcrumb-bar, .jump, .wipe { display: none !important; }
+      main { width: 100%; margin: 0; }
+      .panels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+      table { font-size: 9pt; }
+      thead th { position: static; }
+      th, td { padding: 3px 1px; }
+      .title, th, td { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+    /* Fixed breadcrumb bar (site-wide): 25px, full width, above content.
+       The bar scrolls horizontally on narrow screens; the page itself
+       never gains horizontal overflow. */
+    .breadcrumb-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 25px; z-index: 100;
+      display: flex; align-items: center; gap: 8px; padding: 0 12px;
+      overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+      background: #fff; border-bottom: 1px solid #ddd;
+      font-size: 12px; line-height: 25px;
+    }
+    .breadcrumb-bar::-webkit-scrollbar { display: none; }
+    .breadcrumb-bar a { color: #234f86; text-underline-offset: .17em; }
+    .breadcrumb-bar a:hover { color: #102f58; }
+    .breadcrumb-bar a:focus-visible { outline: 2px solid #234f86; outline-offset: 2px; }
+
+    /* Curtains wipe transition (vanilla, JS-only). Without JS the overlay
+       stays hidden and navigation is plain. Transform-only panels
+       (composited); the curtain sits above the breadcrumb bar. */
+    .wipe { position: fixed; inset: 0; z-index: 200; display: flex; pointer-events: none; visibility: hidden; transition: visibility 0s linear 480ms; }
+    .wipe-panel { flex: 1; background: #111; transform: translateY(-120%) skewY(12deg); transition: transform 350ms ease; height: calc(100% + 14.2vw); margin-top: -7.1vw; }
+    .wipe-panel:nth-child(2) { transition-delay: 60ms; }
+    .wipe-panel:nth-child(3) { transition-delay: 120ms; }
+    .wipe.cover { visibility: visible; transition: none; }
+    .wipe.cover .wipe-panel { transform: translateY(0) skewY(12deg); }
+    html.wipe-in .wipe { visibility: visible; }
+    html.wipe-in .wipe-panel { transform: translateY(0) skewY(12deg); }
+    @media (prefers-reduced-motion: reduce) {
+      .wipe-panel { transition: none; }
+    }
+  </style>
+  <script>
+    // Wipe arrival: if the previous page set the flag, start covered; the
+    // main script at the end of <body> lifts the curtain once ready.
+    // The flag is consumed on every load; reduced motion skips the cover.
+    try {
+      if (sessionStorage.getItem("bm-wipe") === "1") {
+        sessionStorage.removeItem("bm-wipe");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("wipe-in");
+        }
+      }
+    } catch (e) { /* storage unavailable — plain load, no wipe */ }
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LXCBNQ3"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+<div class="wipe" aria-hidden="true"><div class="wipe-panel"></div><div class="wipe-panel"></div><div class="wipe-panel"></div></div>
+<nav class="breadcrumb-bar" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Finance</span><span aria-hidden="true">/</span><span>Stocks</span><span aria-hidden="true">/</span><span aria-current="page">Large Down Days</span></nav>
+
+  <main>
+    <figure class="heatmap" aria-labelledby="page-title">
+      <header class="title"><h1 id="page-title">S&amp;P 500 Number of Large Down Days <span class="dates">(1950 - 2024)</span></h1></header>
+      <nav class="jump" aria-label="Jump to year range">
+        <a href="#years-1950">1950–1974</a><a href="#years-1975">1975–1999</a><a href="#years-2000">2000–2024</a>
+      </nav>
+      <div class="panels">
+        <table id="years-1950">
+          <caption class="sr-only">S&amp;P 500 large down days, 1950 to 1974</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">-1% Days</th><th scope="col">-2% Days</th><th scope="col">&lt;-3% Days</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1950</th><td style="--shade:#fbd2d4">15</td><td style="--shade:#fcf4f6">3</td><td style="--shade:#fcf1f3">4</td><td style="--shade:#fbd5d7">22</td></tr>
+            <tr><th scope="row">1951</th><td style="--shade:#fbcfd1">16</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbdfe1">17</td></tr>
+            <tr><th scope="row">1952</th><td style="--shade:#fbe5e7">8</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcf2f4">8</td></tr>
+            <tr><th scope="row">1953</th><td style="--shade:#fbd7d9">13</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fbe4e6">15</td></tr>
+            <tr><th scope="row">1954</th><td style="--shade:#fceef0">5</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcf6f8">6</td></tr>
+            <tr><th scope="row">1955</th><td style="--shade:#fbd2d4">15</td><td style="--shade:#fcf1f3">4</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fbd9db">20</td></tr>
+            <tr><th scope="row">1956</th><td style="--shade:#fabec0">22</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbd3d5">23</td></tr>
+            <tr><th scope="row">1957</th><td style="--shade:#fbc6c8">19</td><td style="--shade:#fceef0">5</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbd1d3">24</td></tr>
+            <tr><th scope="row">1958</th><td style="--shade:#fcebed">6</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcf6f8">6</td></tr>
+            <tr><th scope="row">1959</th><td style="--shade:#fbd7d9">13</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbe6e8">14</td></tr>
+            <tr><th scope="row">1960</th><td style="--shade:#fbd2d4">15</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbe1e3">16</td></tr>
+            <tr><th scope="row">1961</th><td style="--shade:#fceef0">5</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fcf4f6">7</td></tr>
+            <tr><th scope="row">1962</th><td style="--shade:#faadaf">28</td><td style="--shade:#fcf1f3">4</td><td style="--shade:#fcf6f8">2</td><td style="--shade:#fabdbf">34</td></tr>
+            <tr><th scope="row">1963</th><td style="--shade:#fcf6f8">2</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">3</td></tr>
+            <tr><th scope="row">1964</th><td style="--shade:#fcf4f6">3</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">3</td></tr>
+            <tr><th scope="row">1965</th><td style="--shade:#fbe8ea">7</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcf4f6">7</td></tr>
+            <tr><th scope="row">1966</th><td style="--shade:#fabec0">22</td><td style="--shade:#fcf4f6">3</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbcfd1">25</td></tr>
+            <tr><th scope="row">1967</th><td style="--shade:#fbe3e5">9</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcf0f2">9</td></tr>
+            <tr><th scope="row">1968</th><td style="--shade:#fbe3e5">9</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcf0f2">9</td></tr>
+            <tr><th scope="row">1969</th><td style="--shade:#fbccce">17</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbdddf">18</td></tr>
+            <tr><th scope="row">1970</th><td style="--shade:#faaaac">29</td><td style="--shade:#fcf1f3">4</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fabfc1">33</td></tr>
+            <tr><th scope="row">1971</th><td style="--shade:#fbd4d6">14</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbe6e8">14</td></tr>
+            <tr><th scope="row">1972</th><td style="--shade:#fcebed">6</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcf6f8">6</td></tr>
+            <tr><th scope="row">1973</th><td style="--shade:#f99395">37</td><td style="--shade:#fceef0">5</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#faaaac">43</td></tr>
+            <tr><th scope="row">1974</th><td style="--shade:#f8696b">52</td><td style="--shade:#fbd4d6">14</td><td style="--shade:#fcf6f8">2</td><td style="--shade:#f87779">68</td></tr>
+          </tbody>
+        </table>
+        <table id="years-1975">
+          <caption class="sr-only">S&amp;P 500 large down days, 1975 to 1999</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">-1% Days</th><th scope="col">-2% Days</th><th scope="col">&lt;-3% Days</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1975</th><td style="--shade:#f87274">32</td><td style="--shade:#fceff1">3</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fabbbd">35</td></tr>
+            <tr><th scope="row">1976</th><td style="--shade:#fabfc1">14</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbe6e8">14</td></tr>
+            <tr><th scope="row">1977</th><td style="--shade:#fbc8ca">12</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fceaec">12</td></tr>
+            <tr><th scope="row">1978</th><td style="--shade:#f9999b">23</td><td style="--shade:#fcf8fa">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbd1d3">24</td></tr>
+            <tr><th scope="row">1979</th><td style="--shade:#fbc8ca">12</td><td style="--shade:#fcf8fa">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbe8ea">13</td></tr>
+            <tr><th scope="row">1980</th><td style="--shade:#f87a7c">30</td><td style="--shade:#fbe2e4">6</td><td style="--shade:#fcf8fa">1</td><td style="--shade:#fab7b9">37</td></tr>
+            <tr><th scope="row">1981</th><td style="--shade:#f98c8e">26</td><td style="--shade:#fcebed">4</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fac5c7">30</td></tr>
+            <tr><th scope="row">1982</th><td style="--shade:#f87274">32</td><td style="--shade:#fbe6e8">5</td><td style="--shade:#fcf8fa">1</td><td style="--shade:#fab5b7">38</td></tr>
+            <tr><th scope="row">1983</th><td style="--shade:#f99092">25</td><td style="--shade:#fcf8fa">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbcdcf">26</td></tr>
+            <tr><th scope="row">1984</th><td style="--shade:#fab7b9">16</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbe1e3">16</td></tr>
+            <tr><th scope="row">1985</th><td style="--shade:#fbdee0">7</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcf4f6">7</td></tr>
+            <tr><th scope="row">1986</th><td style="--shade:#faaaac">19</td><td style="--shade:#fcebed">4</td><td style="--shade:#fcf3f5">2</td><td style="--shade:#fbcfd1">25</td></tr>
+            <tr><th scope="row">1987</th><td style="--shade:#f99d9f">22</td><td style="--shade:#fabfc1">14</td><td style="--shade:#fbe2e4">6</td><td style="--shade:#faacae">42</td></tr>
+            <tr><th scope="row">1988</th><td style="--shade:#f98c8e">26</td><td style="--shade:#fceff1">3</td><td style="--shade:#fcf3f5">2</td><td style="--shade:#fac3c5">31</td></tr>
+            <tr><th scope="row">1989</th><td style="--shade:#fbc8ca">12</td><td style="--shade:#fcf8fa">1</td><td style="--shade:#fcf8fa">1</td><td style="--shade:#fbe6e8">14</td></tr>
+            <tr><th scope="row">1990</th><td style="--shade:#f8696b">34</td><td style="--shade:#fbdee0">7</td><td style="--shade:#fcf8fa">1</td><td style="--shade:#faacae">42</td></tr>
+            <tr><th scope="row">1991</th><td style="--shade:#f9999b">23</td><td style="--shade:#fcf8fa">1</td><td style="--shade:#fcf8fa">1</td><td style="--shade:#fbcfd1">25</td></tr>
+            <tr><th scope="row">1992</th><td style="--shade:#fbccce">11</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcecee">11</td></tr>
+            <tr><th scope="row">1993</th><td style="--shade:#fbe2e4">6</td><td style="--shade:#fcf8fa">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcf4f6">7</td></tr>
+            <tr><th scope="row">1994</th><td style="--shade:#fabfc1">14</td><td style="--shade:#fcf8fa">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbe4e6">15</td></tr>
+            <tr><th scope="row">1995</th><td style="--shade:#fcebed">4</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfafc">4</td></tr>
+            <tr><th scope="row">1996</th><td style="--shade:#fabfc1">14</td><td style="--shade:#fcf3f5">2</td><td style="--shade:#fcf8fa">1</td><td style="--shade:#fbdfe1">17</td></tr>
+            <tr><th scope="row">1997</th><td style="--shade:#f99092">25</td><td style="--shade:#fbe6e8">5</td><td style="--shade:#fcf8fa">1</td><td style="--shade:#fac3c5">31</td></tr>
+            <tr><th scope="row">1998</th><td style="--shade:#faa6a8">20</td><td style="--shade:#fbdee0">7</td><td style="--shade:#fbe6e8">5</td><td style="--shade:#fac1c3">32</td></tr>
+            <tr><th scope="row">1999</th><td style="--shade:#f87678">31</td><td style="--shade:#fbd5d7">9</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fab0b2">40</td></tr>
+          </tbody>
+        </table>
+        <table id="years-2000">
+          <caption class="sr-only">S&amp;P 500 large down days, 2000 to 2024</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">-1% Days</th><th scope="col">-2% Days</th><th scope="col">&lt;-3% Days</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2000</th><td style="--shade:#f98486">35</td><td style="--shade:#fbc9cb">15</td><td style="--shade:#fceef0">4</td><td style="--shade:#f99496">54</td></tr>
+            <tr><th scope="row">2001</th><td style="--shade:#f87072">41</td><td style="--shade:#fbdddf">9</td><td style="--shade:#fceef0">4</td><td style="--shade:#f99496">54</td></tr>
+            <tr><th scope="row">2002</th><td style="--shade:#f8696b">43</td><td style="--shade:#fab1b3">22</td><td style="--shade:#fbe4e6">7</td><td style="--shade:#f86f71">72</td></tr>
+            <tr><th scope="row">2003</th><td style="--shade:#f98f91">32</td><td style="--shade:#fceef0">4</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fab7b9">37</td></tr>
+            <tr><th scope="row">2004</th><td style="--shade:#fab8ba">20</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbd9db">20</td></tr>
+            <tr><th scope="row">2005</th><td style="--shade:#fac2c4">17</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbdfe1">17</td></tr>
+            <tr><th scope="row">2006</th><td style="--shade:#fbd0d2">13</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbe8ea">13</td></tr>
+            <tr><th scope="row">2007</th><td style="--shade:#faadaf">23</td><td style="--shade:#fbdadc">10</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fabdbf">34</td></tr>
+            <tr><th scope="row">2008</th><td style="--shade:#f9888a">34</td><td style="--shade:#fabec0">18</td><td style="--shade:#faadaf">23</td><td style="--shade:#f8696b">75</td></tr>
+            <tr><th scope="row">2009</th><td style="--shade:#f99c9e">28</td><td style="--shade:#fbc5c7">16</td><td style="--shade:#fbd3d5">12</td><td style="--shade:#f99092">56</td></tr>
+            <tr><th scope="row">2010</th><td style="--shade:#f9a0a2">27</td><td style="--shade:#fcebed">5</td><td style="--shade:#fcebed">5</td><td style="--shade:#fab7b9">37</td></tr>
+            <tr><th scope="row">2011</th><td style="--shade:#f9a0a2">27</td><td style="--shade:#fbc9cb">15</td><td style="--shade:#fbe7e9">6</td><td style="--shade:#faa0a2">48</td></tr>
+            <tr><th scope="row">2012</th><td style="--shade:#fabec0">18</td><td style="--shade:#fcf2f4">3</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbd7d9">21</td></tr>
+            <tr><th scope="row">2013</th><td style="--shade:#fbc9cb">15</td><td style="--shade:#fcf5f7">2</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbdfe1">17</td></tr>
+            <tr><th scope="row">2014</th><td style="--shade:#fbc9cb">15</td><td style="--shade:#fcebed">5</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbd9db">20</td></tr>
+            <tr><th scope="row">2015</th><td style="--shade:#faa7a9">25</td><td style="--shade:#fceef0">4</td><td style="--shade:#fcf5f7">2</td><td style="--shade:#fac3c5">31</td></tr>
+            <tr><th scope="row">2016</th><td style="--shade:#fac2c4">17</td><td style="--shade:#fceef0">4</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fbd5d7">22</td></tr>
+            <tr><th scope="row">2017</th><td style="--shade:#fceef0">4</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcfafc">4</td></tr>
+            <tr><th scope="row">2018</th><td style="--shade:#fac2c4">17</td><td style="--shade:#fbdadc">10</td><td style="--shade:#fcebed">5</td><td style="--shade:#fac1c3">32</td></tr>
+            <tr><th scope="row">2019</th><td style="--shade:#fbdadc">10</td><td style="--shade:#fcebed">5</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbe4e6">15</td></tr>
+            <tr><th scope="row">2020</th><td style="--shade:#fab8ba">20</td><td style="--shade:#fbdddf">9</td><td style="--shade:#fbc5c7">16</td><td style="--shade:#faa6a8">45</td></tr>
+            <tr><th scope="row">2021</th><td style="--shade:#fbc5c7">16</td><td style="--shade:#fcebed">5</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbd7d9">21</td></tr>
+            <tr><th scope="row">2022</th><td style="--shade:#f87375">40</td><td style="--shade:#fbc9cb">15</td><td style="--shade:#fbe1e3">8</td><td style="--shade:#f98284">63</td></tr>
+            <tr><th scope="row">2023</th><td style="--shade:#f9a0a2">27</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fbc9cb">28</td></tr>
+            <tr><th scope="row">2024</th><td style="--shade:#fbe1e3">8</td><td style="--shade:#fcf9fb">1</td><td style="--shade:#fcfcfe">0</td><td style="--shade:#fcf0f2">9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>
+        <p><strong>How to read:</strong> Darker red means more down days. The three decline columns use a color scale within each panel; totals use the same scale across all years. Each row’s three decline counts add up to its total.</p>
+        <p><strong>Source:</strong> Transcribed from the reference image, not recalculated from market data. The 2024 row is a snapshot from that chart, not a full-year count. The image does not state a cutoff date.</p>
+      </figcaption>
+    </figure>
+  </main>
+  <script>
+    // Curtains wipe transition (vanilla). Intercepts only plain left-clicks
+    // on same-origin links: no modifiers, no middle-click, no target=_blank,
+    // no anchor-only or download links. Reduced motion: instant navigation.
+    (function () {
+      var wipe = document.querySelector(".wipe");
+      if (!wipe) return;
+
+      function reveal() {
+        document.documentElement.classList.remove("wipe-in");
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { requestAnimationFrame(reveal); });
+      } else {
+        requestAnimationFrame(reveal);
+      }
+      // bfcache restore: a page left covered must come back uncovered.
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) {
+          wipe.classList.remove("cover");
+          document.documentElement.classList.remove("wipe-in");
+        }
+      });
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      document.addEventListener("click", function (event) {
+        if (event.defaultPrevented || event.button !== 0
+            || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (wipe.classList.contains("cover")) return;
+        var a = event.target && event.target.closest ? event.target.closest("a") : null;
+        if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+        var href = a.getAttribute("href");
+        if (!href || href.charAt(0) === "#") return;
+        var url;
+        try { url = new URL(href, location.href); } catch (err) { return; }
+        if (url.origin !== location.origin) return;
+        if (url.pathname === location.pathname && url.search === location.search) return;
+        event.preventDefault();
+        try { sessionStorage.setItem("bm-wipe", "1"); } catch (err) {}
+        var done = false;
+        function go() { if (!done) { done = true; location.href = url.href; } }
+        var fallback = setTimeout(go, 600);
+        var last = wipe.children[wipe.children.length - 1];
+        if (last) {
+          last.addEventListener("transitionend", function () { clearTimeout(fallback); go(); }, { once: true });
+        }
+        wipe.classList.add("cover");
+      });
+    })();
+  </script>
+</body>
+</html>
