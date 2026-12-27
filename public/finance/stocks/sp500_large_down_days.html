@@ -93,7 +93,28 @@
     @media (prefers-reduced-motion: reduce) {
       .wipe-panel { transition: none; }
     }
-  </style>
+  
+/* Home-page light theme (shared across the newer pages) */
+body{background:#fafafa;color:#222;font-family:system-ui, -apple-system, "Segoe UI", sans-serif}
+.breadcrumb-bar{background:#fafafa}
+.title{padding:0 4px 8px;border:0;background:none;color:#222}
+h1{font-size: clamp(2rem, 6vw, 2.6rem); font-weight: 300; line-height: 1.15; letter-spacing: .05em; text-align: center;}
+.title-note{margin-top:10px;font-size:.875rem;color:#666}
+.title-note a{color:#234f86}
+.jump{gap:8px;padding:4px 0 12px}
+.jump a{padding:0 12px;background:#fff;border:1px solid #ddd;border-radius:999px;color:#222;text-decoration:none;font-size:1rem}
+.panels{gap:16px;border:0}
+table,table+table{border:1px solid #ddd;border-radius:16px;background:#fff}
+thead th{background:#f2f2f2;border-bottom:1px solid #ddd}
+thead th:first-child{border-top-left-radius:15px} thead th:last-child{border-top-right-radius:15px}
+tbody tr:last-child>:first-child{border-bottom-left-radius:15px} tbody tr:last-child>:last-child{border-bottom-right-radius:15px}
+.ytd{color:#666}
+figcaption{color:#555;font-size:.875rem;margin:16px auto 0;padding:16px 18px;background:#fff;border:1px solid #ddd;border-radius:16px}
+figcaption a{color:#234f86}
+@media (max-width:1050px){table{font-size:1rem}}
+@media (max-width:350px){table{font-size:.875rem}}
+.site-foot{text-align:center;margin:48px 0 0;font-size:.875rem;color:#666}.site-foot a{color:#234f86}
+</style>
   <script>
     // Wipe arrival: if the previous page set the flag, start covered; the
     // main script at the end of <body> lifts the curtain once ready.
@@ -226,6 +247,7 @@
         <p><strong>Decline bands:</strong> −1% Days counts losses of more than 1% through 2%; −2% Days counts losses of more than 2% through 3%; &lt;−3% Days counts losses of more than 3%. Each trading day is counted once, using the unrounded change.</p>
       </figcaption>
     </figure>
+    <p class="site-foot">&copy; 2026 &middot; <a href="/">Home</a></p>
   </main>
   <script>
     // Curtains wipe transition (vanilla). Intercepts only plain left-clicks

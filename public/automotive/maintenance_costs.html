@@ -10,7 +10,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BRBDZ471ZV"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BRBDZ471ZV');</script>
 <style>
-  :root {--ink:#1b2321;--muted:#4b5955;--rule:#cdd8d3;--early:#007967;--late:#6bc0a9;--auto:#8ce565;--software:#9bbbf2;--energy:#ffeb71;--neutral:#e9eeeb;--link:#075c4d}
+  :root {--ink:#222;--muted:#666;--rule:#ddd;--early:#007967;--late:#6bc0a9;--auto:#8ce565;--software:#9bbbf2;--energy:#ffeb71;--neutral:#e9eeeb;--link:#234f86}
   * {box-sizing:border-box}
   html {scroll-padding-top:43px}
   body {margin:0;color:var(--ink);background:white;font:1rem/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -98,12 +98,34 @@
     tr {break-inside:avoid}
     .bar span,.tesla th {print-color-adjust:exact;-webkit-print-color-adjust:exact}
   }
+
+/* Home-page light theme (shared across the newer pages) */
+body{background:#fafafa;font-family:system-ui, -apple-system, "Segoe UI", sans-serif}
+.crumb{background:#fafafa;font-size:12px;line-height:25px}
+h1{font-size: clamp(2rem, 6vw, 2.6rem); font-weight: 300; line-height: 1.15; letter-spacing: .05em; text-align: center;margin-bottom:16px}
+h2{font-weight:400;letter-spacing:.02em;text-align:center}
+.kicker{color:#666;font-weight:600;text-align:center}
+.intro{margin-inline:auto}
+.jump{justify-content:center;gap:8px;margin-bottom:14px}
+.jump a{padding:0 18px;background:#fff;border:1px solid #ddd;border-radius:999px;color:#222;text-decoration:none;font-weight:400}
+figure table{background:#fff;border:1px solid #ddd;border-radius:16px}
+.costs{display:block;padding:0 8px}
+.costs thead,.costs tbody{display:block}
+.costs thead th{background:#fff}
+.tesla{overflow:hidden}
+.tesla thead th{background:#f2f2f2}
+.source{font-size:.875rem;text-align:center}
+#tesla-start-up{border-top:1px solid #ddd}
+.tesla .group{border-color:#ddd}
+@media (max-width:630px){.costs{padding:0 4px}.costs .name{font-size:.9375rem}.costs tr{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr))}.costs tbody th{padding-inline:2px}}
+@media print{body{background:#fff}}
+.site-foot{text-align:center;margin:48px 0 0;font-size:.875rem;color:#666}.site-foot a{color:#234f86}
 </style>
 <script>try{if(sessionStorage.getItem('bm-wipe')==='1'){sessionStorage.removeItem('bm-wipe');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('wipe-in');}}catch{}</script>
 </head>
 <body>
 <noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-5LXCBNQ3" width="0" height="0" style="display:none;visibility:hidden"></iframe></noscript>
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Hobby</span><span aria-hidden="true">/</span><span>Automotive</span><span aria-hidden="true">/</span><span aria-current="page">Maintenance costs</span></nav>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Automotive</span><span aria-hidden="true">/</span><span aria-current="page">Maintenance costs</span></nav>
 <div class="wipe" aria-hidden="true"><span></span><span></span><span></span></div>
 <main>
 <section id="maintenance" aria-labelledby="maintenance-title">
@@ -189,6 +211,7 @@
   </figure>
   <nav class="jump" aria-label="Back to maintenance"><a href="#maintenance">↑ Back to maintenance costs</a></nav>
 </section>
+<p class="site-foot">&copy; 2026 &middot; <a href="/">Home</a></p>
 </main>
 <script>
 (() => {
