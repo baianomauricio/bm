@@ -22,6 +22,7 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 | `/technical/mac_tips.html` | Mac Tips - privacy, trackpad and Finder settings for a new MacBook, collected from saved posts |
 | `/technical/whatsapp_tips.html` | WhatsApp Tips - two-step verification security PIN how-to and document-sharing caution |
 | `/security/ssn_locks.html` | SSN Protection: 7 Free Locks - credit-bureau freezes, IRS IP PIN, E-Verify Self Lock, Social Security account block, ChexSystems, NCTUE, and Innovis & LexisNexis freezes (source: @smartfinancesociety Instagram carousel) |
+| `/food/tea_and_juices.html` | Tea & Juice Recipes - 4 tea lattes and 6 ginger drinks with ingredients, steps, sources and AI-generated illustrative photos (in `public/food/img/`) |
 | `/ai/` | AI Fieldnotes index |
 | `/ai/llm-model-comparison.html` | Dated comparison guide for OpenAI, Anthropic, xAI and Gemini, with an accessible vendor filter, task guide and official sources |
 | `/ai/claude-secret-codes.html` | Five Claude prompt shortcuts from Outskill, with attribution and unverified-claims notes |
@@ -44,12 +45,13 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 - https://www.baianomauricio.com/technical/whatsapp_tips.html (WhatsApp Tips reference)
 - https://www.baianomauricio.com/security/ssn_locks.html (SSN Protection: 7 Free Locks reference)
 
+- https://www.baianomauricio.com/food/tea_and_juices.html (Tea & Juice Recipes)
 - https://www.baianomauricio.com/ai/ (AI hobby)
 - https://www.baianomauricio.com/ai/claude-secret-codes.html (Claude prompting reference)
 
 ## Repo layout
 
-- `public/` — site source and deploy directory: the `index.html` holding page plus standalone pages in `finance/stocks/`, `security/`, `retirement/planning/` and `technical/`, and the AI hobby pages in `ai/`
+- `public/` — site source and deploy directory: the `index.html` holding page plus standalone pages in `finance/stocks/`, `security/`, `retirement/planning/`, `technical/` and `food/`, and the AI hobby pages in `ai/`
 - `firebase.json` — Hosting config (`public/` web root)
 - `.github/workflows/` — CI: pushes to `master` auto-deploy to production
 

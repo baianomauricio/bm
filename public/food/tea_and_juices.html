@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5LXCBNQ3');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tea &amp; Juice Recipes</title>
+  <meta name="description" content="Ten drink recipes: matcha, London Fog and chai lattes, plus six homemade ginger juices and coolers." />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BRBDZ471ZV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-BRBDZ471ZV');
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 100%; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { background: #fbf8f3; color: #222; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.55; padding: 49px 18px 48px; overflow-wrap: break-word; }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    a { color: #234f86; text-underline-offset: .17em; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(38px, 9vw, 64px); line-height: 1.08; margin-top: 10px; }
+    .lead { margin-top: 12px; max-width: 640px; color: #4a453e; }
+    h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 30px; margin: 48px 0 6px; scroll-margin-top: 37px; }
+    #top { scroll-margin-top: 37px; }
+    .menu { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+    .menu a { display: block; height: 100%; background: #fff; border-radius: 14px; overflow: hidden; border-bottom: 4px solid var(--c); color: #222; text-decoration: none; font-weight: 600; line-height: 1.3; }
+    .menu img { display: block; width: 100%; height: auto; }
+    .menu span { display: block; padding: 9px 10px 10px; }
+    .recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-top: 16px; align-items: start; }
+    .recipe { background: #fff; border-radius: 18px; overflow: hidden; border-top: 6px solid var(--c); box-shadow: 0 6px 22px rgba(60,40,20,.09); scroll-margin-top: 37px; min-width: 0; }
+    .recipe > img { display: block; width: 100%; height: auto; }
+    .pad { padding: 18px 18px 14px; }
+    h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 25px; line-height: 1.2; color: var(--c); }
+    .meta { color: #6b655c; margin-top: 4px; }
+    h4 { font-size: 16px; text-transform: uppercase; letter-spacing: .08em; margin: 18px 0 6px; }
+    .recipe ul, .recipe ol { padding-left: 22px; }
+    .recipe li { margin-bottom: 6px; }
+    .recipe li::marker { color: var(--c); font-weight: 700; }
+    .note { display: block; color: #6b655c; }
+    .aside { margin-top: 14px; padding: 10px 12px; background: #f6f1e8; border-radius: 10px; }
+    .variant { margin-top: 20px; font-weight: 700; color: var(--c); border-bottom: 1px solid #e6ded0; }
+    .back { margin-top: 12px; }
+    footer { margin-top: 56px; border-top: 1px solid #ddd; padding-top: 18px; color: #4a453e; }
+    footer p { margin-bottom: 10px; max-width: 720px; }
+
+    /* Fixed breadcrumb bar (site-wide): 25px, full width, above content.
+       The bar scrolls horizontally on narrow screens; the page itself
+       never gains horizontal overflow. */
+    .breadcrumb-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 25px; z-index: 100;
+      display: flex; align-items: center; gap: 8px; padding: 0 12px;
+      overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+      background: #fff; border-bottom: 1px solid #ddd;
+      font-size: 12px; line-height: 25px;
+    }
+    .breadcrumb-bar::-webkit-scrollbar { display: none; }
+    .breadcrumb-bar a { color: #234f86; text-underline-offset: .17em; }
+    .breadcrumb-bar a:hover { color: #102f58; }
+    .breadcrumb-bar a:focus-visible { outline: 2px solid #234f86; outline-offset: 2px; }
+
+    /* Curtains wipe transition (vanilla, JS-only). Without JS the overlay
+       stays hidden and navigation is plain. Transform-only panels
+       (composited); the curtain sits above the breadcrumb bar. */
+    .wipe { position: fixed; inset: 0; z-index: 200; display: flex; pointer-events: none; visibility: hidden; transition: visibility 0s linear 480ms; }
+    .wipe-panel { flex: 1; background: #111; transform: translateY(-120%) skewY(12deg); transition: transform 350ms ease; height: calc(100% + 14.2vw); margin-top: -7.1vw; }
+    .wipe-panel:nth-child(2) { transition-delay: 60ms; }
+    .wipe-panel:nth-child(3) { transition-delay: 120ms; }
+    .wipe.cover { visibility: visible; transition: none; }
+    .wipe.cover .wipe-panel { transform: translateY(0) skewY(12deg); }
+    html.wipe-in .wipe { visibility: visible; }
+    html.wipe-in .wipe-panel { transform: translateY(0) skewY(12deg); }
+    @media (prefers-reduced-motion: reduce) {
+      .wipe-panel { transition: none; }
+    }
+  </style>
+
+  <script>
+    // Wipe arrival: if the previous page set the flag, start covered; the
+    // main script at the end of <body> lifts the curtain once ready.
+    // The flag is consumed on every load; reduced motion skips the cover.
+    try {
+      if (sessionStorage.getItem("bm-wipe") === "1") {
+        sessionStorage.removeItem("bm-wipe");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("wipe-in");
+        }
+      }
+    } catch (e) { /* storage unavailable — plain load, no wipe */ }
+  </script>
+</head>
+<body>
+    // The flag is consumed on every load; reduced motion skips the cover.
+    try {
+      if (sessionStorage.getItem("bm-wipe") === "1") {
+        sessionStorage.removeItem("bm-wipe");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("wipe-in");
+        }
+      }
+    } catch (e) { /* storage unavailable — plain load, no wipe */ }
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LXCBNQ3"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+<div class="wipe" aria-hidden="true"><div class="wipe-panel"></div><div class="wipe-panel"></div><div class="wipe-panel"></div></div>
+<nav class="breadcrumb-bar" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Food</span> <span aria-hidden="true">/</span> <span aria-current="page">Tea &amp; Juices</span></nav>
+<main class="wrap">
+<header id="top"><h1>Tea &amp; Juice Recipes</h1>
+<p class="lead">Four tea lattes and six ginger drinks to make at home. Tap a drink to jump to its recipe.</p></header>
+<h2>Tea lattes</h2>
+<ul class="menu"><li><a href="#matcha" style="--c:#5f7f2e"><img src="img/matcha.jpg" alt="" width="960" height="720"><span>Neila's Protein Almond Matcha Latte</span></a></li><li><a href="#london-fog" style="--c:#5b6478"><img src="img/london-fog.jpg" alt="" width="960" height="720"><span>London Fog (Starbucks-style)</span></a></li><li><a href="#stans-chai" style="--c:#9a5b22"><img src="img/stans-chai.jpg" alt="" width="960" height="720"><span>Stan's-Style Chai Tea Latte</span></a></li><li><a href="#homemade-chai" style="--c:#8a3f1f"><img src="img/homemade-chai.jpg" alt="" width="960" height="720"><span>Homemade Chai Latte</span></a></li></ul>
+<h2>Ginger juices &amp; coolers</h2>
+<ul class="menu"><li><a href="#pineapple" style="--c:#8a6400"><img src="img/pineapple.jpg" alt="" width="960" height="720"><span>Pineapple Ginger Juice</span></a></li><li><a href="#lemon" style="--c:#7d6a12"><img src="img/lemon.jpg" alt="" width="960" height="720"><span>Ginger Lemon Drink</span></a></li><li><a href="#cucumber" style="--c:#3d7252"><img src="img/cucumber.jpg" alt="" width="960" height="720"><span>Cucumber Ginger Cooler</span></a></li><li><a href="#zobo" style="--c:#8e1c33"><img src="img/zobo.jpg" alt="" width="960" height="720"><span>Hibiscus Ginger Drink (zobo)</span></a></li><li><a href="#orange" style="--c:#a8540a"><img src="img/orange.jpg" alt="" width="960" height="720"><span>Orange Ginger Juice</span></a></li><li><a href="#watermelon" style="--c:#b23a45"><img src="img/watermelon.jpg" alt="" width="960" height="720"><span>Watermelon Ginger Cooler</span></a></li></ul>
+<h2 id="tea">Tea latte recipes</h2>
+<div class="recipes">
+<article class="recipe" id="matcha" style="--c:#5f7f2e">
+<img src="img/matcha.jpg" alt="Illustrative photo: iced almond matcha latte" width="960" height="720" loading="lazy">
+<div class="pad"><h3>Neila's Protein Almond Matcha Latte</h3><p class="meta">Matcha latte</p>
+<h4>Ingredients</h4><ul><li>120 ml (1/2 cup) almond milk</li><li>30 g almond protein powder</li><li>1/2 tbsp matcha powder</li><li>1/4 ginseng (unit not listed on the card)</li><li>1/4 tsp cardamom</li><li>240 ml (1 cup) hot water</li><li>1 tbsp maple syrup</li></ul><p class="aside">The recipe card does not give preparation steps.</p>
+<p class="back"><a href="#top">All drinks &#8593;</a></p></div></article><article class="recipe" id="london-fog" style="--c:#5b6478">
+<img src="img/london-fog.jpg" alt="Illustrative photo: Earl Grey latte with lavender" width="960" height="720" loading="lazy">
+<div class="pad"><h3>London Fog (Starbucks-style)</h3><p class="meta">Makes one grande (16 oz)</p>
+<h4>Ingredients</h4><ul><li>2 Earl Grey tea bags</li><li>1 cup just-boiled water (16 tbsp / 48 tsp)</li><li>2 tbsp (6 tsp) vanilla syrup</li><li>3/4 cup (12 tbsp / 36 tsp) 2% milk</li><li>Pinch (1/8 tsp) food-grade dried lavender (optional)</li></ul><h4>Steps</h4><ol><li>Steep 2 Earl Grey tea bags in 1 cup just-boiled water (16 tbsp / 48 tsp) for 5 minutes, no longer. Steep strong so the tea holds up against the milk.</li><li>Remove the bags and stir in 2 tbsp (6 tsp) vanilla syrup (Starbucks uses 4 pumps of vanilla in a grande).</li><li>Steam or froth 3/4 cup (12 tbsp / 36 tsp) 2% milk to about 160 F and pour it in last.</li></ol><p class="aside">Optional: add a pinch (1/8 tsp) of food-grade dried lavender while steeping. Starbucks' Earl Grey blend includes lavender along with the bergamot, so this gets the taste closer to the original.</p>
+<p class="back"><a href="#top">All drinks &#8593;</a></p></div></article><article class="recipe" id="stans-chai" style="--c:#9a5b22">
+<img src="img/stans-chai.jpg" alt="Illustrative photo: frothy chai latte beside a glazed donut" width="960" height="720" loading="lazy">
+<div class="pad"><h3>Stan's-Style Chai Tea Latte</h3><p class="meta">Shortcut or from scratch</p>
+<p class="aside">Stan's uses Rishi tea, so its chai latte is built on a strong, sweet masala chai.</p><p class="variant">Shortcut (closest match)</p><h4>Ingredients</h4><ul><li>Rishi Masala Chai concentrate</li><li>Whole milk (equal amount, 1:1)</li></ul><h4>Steps</h4><ol><li>Combine Rishi Masala Chai concentrate and whole milk in a 1:1 ratio. Heat and froth the milk well. Stan's is noticeably frothy.</li></ol><p class="variant">From scratch</p><h4>Ingredients</h4><ul><li>1 cup (16 tbsp / 48 tsp) water</li><li>6 crushed cardamom pods</li><li>1 cinnamon stick</li><li>4 cloves</li><li>4 black peppercorns</li><li>A few slices of fresh ginger</li><li>2 tbsp (6 tsp) Assam black tea (or 4 tea bags)</li><li>2-3 tbsp (6-9 tsp) sugar or honey</li><li>Steamed whole milk (1:1 with chai)</li><li>Cinnamon, for dusting</li></ul><h4>Steps</h4><ol><li>Simmer 1 cup (16 tbsp / 48 tsp) water with 6 crushed cardamom pods, 1 cinnamon stick, 4 cloves, 4 black peppercorns, and a few slices of fresh ginger for 5 minutes.</li><li>Add 2 tbsp (6 tsp) Assam black tea (or 4 tea bags), steep for 4 minutes, then strain.</li><li>While hot, stir in 2-3 tbsp (6-9 tsp) sugar or honey. Go sweeter than you think for the donut-shop profile.</li><li>Combine 1:1 with steamed whole milk, froth hard, and dust with cinnamon.</li></ol>
+<p class="back"><a href="#top">All drinks &#8593;</a></p></div></article><article class="recipe" id="homemade-chai" style="--c:#8a3f1f">
+<img src="img/homemade-chai.jpg" alt="Illustrative photo: masala chai strained into glasses" width="960" height="720" loading="lazy">
+<div class="pad"><h3>Homemade Chai Latte</h3><p class="meta">Makes 6 cups &middot; about 30 minutes, mostly simmering &middot; @forkettifood</p>
+<h4>Ingredients</h4><ul><li>1 liter (4 cups / 64 tbsp) milk <span class="note">Also noted: 2 cups</span></li><li>500 ml (2 cups / 32 tbsp) water <span class="note">Also noted: 1 cup</span></li><li>2 tbsp loose black tea</li><li>2.5 cm (1 inch) fresh ginger, sliced</li><li>5 cinnamon sticks <span class="note">Also noted: ¾ teaspoon</span></li><li>5 star anise <span class="note">Also noted: 2 stars</span></li><li>5 cardamom pods, crushed <span class="note">Also noted: ½ teaspoon</span></li><li>15 cloves <span class="note">Also noted: 8 cloves</span></li><li>3 tbsp honey or sugar, to taste</li></ul><h4>Steps</h4><ol><li>Add the milk, water, ginger, cinnamon, star anise, cloves, cardamom, and black tea to a pot.</li><li>Simmer on low heat for 30 minutes, then stir.</li><li>Strain through a fine-mesh sieve to remove the solids, return the chai to the pot, and stir in the honey or sugar.</li><li>Pour hot. The creator likes frothing the warm milk for foam and finishes the drink with a sprinkle of ground spice; the reel does not name that topping spice.</li></ol>
+<p class="back"><a href="#top">All drinks &#8593;</a></p></div></article>
+</div>
+<h2 id="ginger">Ginger drink recipes</h2>
+<p class="lead">No servings, storage time or nutrition were given with these, and they haven't been tested here. Honey is optional in five of them; fruit juice plus sweetener adds up to a fair amount of sugar.</p>
+<div class="recipes">
+<article class="recipe" id="pineapple" style="--c:#8a6400">
+<img src="img/pineapple.jpg" alt="Illustrative photo: pineapple ginger juice" width="960" height="720" loading="lazy">
+<div class="pad"><h3>Pineapple Ginger Juice</h3><p class="meta">Ginger drink &middot; @riazcookbook</p>
+<h4>Ingredients</h4><ul><li>2 cups chopped pineapple</li><li>1 inch fresh ginger</li><li>2 cups cold water</li><li>Honey, optional (amount not stated)</li></ul><h4>Method</h4><ol><li>Put pineapple, ginger, and water in a blender.</li><li>Blend until smooth.</li><li>Sieve; sweeten with honey if desired.</li></ol>
+<p class="back"><a href="#top">All drinks &#8593;</a></p></div></article><article class="recipe" id="lemon" style="--c:#7d6a12">
+<img src="img/lemon.jpg" alt="Illustrative photo: ginger lemon drink" width="960" height="720" loading="lazy">
+<div class="pad"><h3>Ginger Lemon Drink</h3><p class="meta">Ginger drink &middot; @riazcookbook</p>
+<h4>Ingredients</h4><ul><li>2 inches fresh ginger</li><li>Juice of 2 lemons</li><li>3 cups water</li><li>Honey, optional (amount not stated)</li></ul><h4>Method</h4><ol><li>Blend ginger with the water until smooth.</li><li>Strain, then add the lemon juice.</li><li>Sweeten with honey if desired.</li></ol>
+<p class="back"><a href="#top">All drinks &#8593;</a></p></div></article><article class="recipe" id="cucumber" style="--c:#3d7252">
+<img src="img/cucumber.jpg" alt="Illustrative photo: cucumber ginger cooler" width="960" height="720" loading="lazy">
+<div class="pad"><h3>Cucumber Ginger Cooler</h3><p class="meta">Ginger drink &middot; @riazcookbook</p>
+<h4>Ingredients</h4><ul><li>1 cucumber</li><li>1–2 inches fresh ginger</li><li>Juice of 1 lemon</li><li>3 cups water</li><li>Honey, optional (amount not stated)</li></ul><h4>Method</h4><ol><li>Blend cucumber, ginger, and water until smooth.</li><li>Strain, then add the lemon juice.</li><li>Sweeten with honey if desired.</li></ol>
+<p class="back"><a href="#top">All drinks &#8593;</a></p></div></article><article class="recipe" id="zobo" style="--c:#8e1c33">
+<img src="img/zobo.jpg" alt="Illustrative photo: hibiscus ginger drink (zobo)" width="960" height="720" loading="lazy">
+<div class="pad"><h3>Hibiscus Ginger Drink (zobo)</h3><p class="meta">Ginger drink &middot; @riazcookbook</p>
+<h4>Ingredients</h4><ul><li>1 cup dried hibiscus (zobo)</li><li>1–2 inches fresh ginger</li><li>4 cups water</li><li>Honey or date syrup, to taste</li></ul><h4>Method</h4><ol><li>Boil hibiscus and ginger in the water 10–15 minutes.</li><li>Strain and let cool.</li><li>Sweeten to taste; serve chilled.</li></ol>
+<p class="back"><a href="#top">All drinks &#8593;</a></p></div></article><article class="recipe" id="orange" style="--c:#a8540a">
+<img src="img/orange.jpg" alt="Illustrative photo: orange ginger juice" width="960" height="720" loading="lazy">
+<div class="pad"><h3>Orange Ginger Juice</h3><p class="meta">Ginger drink &middot; @riazcookbook</p>
+<h4>Ingredients</h4><ul><li>4 oranges, juiced</li><li>1–2 inches fresh ginger</li><li>2 cups cold water</li><li>Honey, optional (amount not stated)</li></ul><h4>Method</h4><ol><li>Blend ginger with the water until smooth.</li><li>Strain and mix with the orange juice.</li><li>Sweeten with honey if desired.</li></ol>
+<p class="back"><a href="#top">All drinks &#8593;</a></p></div></article><article class="recipe" id="watermelon" style="--c:#b23a45">
+<img src="img/watermelon.jpg" alt="Illustrative photo: watermelon ginger cooler" width="960" height="720" loading="lazy">
+<div class="pad"><h3>Watermelon Ginger Cooler</h3><p class="meta">Ginger drink &middot; @riazcookbook</p>
+<h4>Ingredients</h4><ul><li>4 cups chopped seedless watermelon</li><li>1–2 inches fresh ginger</li><li>Juice of 1 lime</li><li>Honey, optional (amount not stated)</li></ul><h4>Method</h4><ol><li>Blend watermelon and ginger until smooth.</li><li>Strain, then add the lime juice.</li><li>Sweeten with honey if desired; serve chilled.</li></ol>
+<p class="back"><a href="#top">All drinks &#8593;</a></p></div></article>
+</div>
+<footer>
+<p><strong>Photos</strong> are AI-generated illustrations, not pictures of the actual drinks.</p>
+<p><strong>Sources:</strong> ginger drinks from <a href="https://www.instagram.com/p/Dg65xMDoE8K/" target="_blank" rel="noopener">@riazcookbook</a>; homemade chai latte from <a href="https://www.instagram.com/reel/DP5nwZKjP78/" target="_blank" rel="noopener">@forkettifood</a>; London Fog adapted from <a href="https://www.sweetsteep.com/starbucks-london-fog-tea-latte-copycat/" target="_blank" rel="noopener">Sweet Steep</a>, with tea notes from the <a href="https://www.starbucks.com/menu/product/477/hot" target="_blank" rel="noopener">Starbucks menu</a>; Rishi tea detail for the Stan's-style chai from <a href="https://windycitytimes.com/2019/01/15/dining-stans-tea-partnership-winnetka-spot-cocoa-crawl" target="_blank" rel="noopener">Windy City Times</a>. Not affiliated with any of the brands named.</p>
+</footer>
+</main>
+<script>
+    // Curtains wipe transition (vanilla). Intercepts only plain left-clicks
+    // on same-origin links: no modifiers, no middle-click, no target=_blank,
+    // no anchor-only or download links. Reduced motion: instant navigation.
+    (function () {
+      var wipe = document.querySelector(".wipe");
+      if (!wipe) return;
+
+      function reveal() {
+        document.documentElement.classList.remove("wipe-in");
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { requestAnimationFrame(reveal); });
+      } else {
+        requestAnimationFrame(reveal);
+      }
+      // bfcache restore: a page left covered must come back uncovered.
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) {
+          wipe.classList.remove("cover");
+          document.documentElement.classList.remove("wipe-in");
+        }
+      });
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      document.addEventListener("click", function (event) {
+        if (event.defaultPrevented || event.button !== 0
+            || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (wipe.classList.contains("cover")) return;
+        var a = event.target && event.target.closest ? event.target.closest("a") : null;
+        if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+        var href = a.getAttribute("href");
+        if (!href || href.charAt(0) === "#") return;
+        var url;
+        try { url = new URL(href, location.href); } catch (err) { return; }
+        if (url.origin !== location.origin) return;
+        if (url.pathname === location.pathname && url.search === location.search) return;
+        event.preventDefault();
+        try { sessionStorage.setItem("bm-wipe", "1"); } catch (err) {}
+        var done = false;
+        function go() { if (!done) { done = true; location.href = url.href; } }
+        var fallback = setTimeout(go, 600);
+        var last = wipe.children[wipe.children.length - 1];
+        if (last) {
+          last.addEventListener("transitionend", function () { clearTimeout(fallback); go(); }, { once: true });
+        }
+        wipe.classList.add("cover");
+      });
+    })();
+  </script>
+</body>
+</html>
