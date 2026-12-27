@@ -26,7 +26,7 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 | `/technical/whatsapp_tips.html` | WhatsApp Tips - two-step verification security PIN how-to and document-sharing caution |
 | `/technical/root_cause_analysis.html` | Root Cause Analysis Tools - 14 methods in four groups, each with a sketch and when to use it (inspired by a latifsetiawan.crm Instagram carousel) |
 | `/security/ssn_locks.html` | SSN Protection: 7 Free Locks - credit-bureau freezes, IRS IP PIN, E-Verify Self Lock, Social Security account block, ChexSystems, NCTUE, and Innovis & LexisNexis freezes (source: @smartfinancesociety Instagram carousel) |
-| `/food/tea_and_juices.html` | Tea & Juice Recipes - 4 tea lattes and 6 ginger drinks with ingredients, steps, sources and AI-generated illustrative photos (in `public/food/img/`) |
+| `/food/tea_and_juices.html` | Tea & Juice Recipes - 4 tea lattes and 6 ginger drinks with ingredients, steps, sources and AI-generated illustrative photos (in `public/food/img/`); English / Português (BR) toggle (`?lang=pt` opens in Portuguese) |
 | `/ai/` | AI Fieldnotes index |
 | `/ai/llm-model-comparison.html` | Dated comparison guide for OpenAI, Anthropic, xAI and Gemini, with an accessible vendor filter, task guide and official sources |
 | `/ai/claude-secret-codes.html` | Five Claude prompt shortcuts from Outskill, with attribution and unverified-claims notes |
