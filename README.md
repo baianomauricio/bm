@@ -24,6 +24,7 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 | `/technical/iphone_tips.html` | iPhone Tips - security, storage, hidden codes, Wi-Fi troubleshooting and a Pi-hole + Nextcloud home-server guide, collected from saved posts |
 | `/technical/mac_tips.html` | Mac Tips - privacy, trackpad and Finder settings for a new MacBook, collected from saved posts |
 | `/technical/whatsapp_tips.html` | WhatsApp Tips - two-step verification security PIN how-to and document-sharing caution |
+| `/technical/root_cause_analysis.html` | Root Cause Analysis Tools - 14 methods in four groups, each with a sketch and when to use it (inspired by a latifsetiawan.crm Instagram carousel) |
 | `/security/ssn_locks.html` | SSN Protection: 7 Free Locks - credit-bureau freezes, IRS IP PIN, E-Verify Self Lock, Social Security account block, ChexSystems, NCTUE, and Innovis & LexisNexis freezes (source: @smartfinancesociety Instagram carousel) |
 | `/food/tea_and_juices.html` | Tea & Juice Recipes - 4 tea lattes and 6 ginger drinks with ingredients, steps, sources and AI-generated illustrative photos (in `public/food/img/`) |
 | `/ai/` | AI Fieldnotes index |
@@ -49,6 +50,7 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 - https://www.baianomauricio.com/technical/iphone_tips.html (iPhone Tips reference)
 - https://www.baianomauricio.com/technical/mac_tips.html (Mac Tips reference)
 - https://www.baianomauricio.com/technical/whatsapp_tips.html (WhatsApp Tips reference)
+- https://www.baianomauricio.com/technical/root_cause_analysis.html (Root Cause Analysis Tools)
 - https://www.baianomauricio.com/security/ssn_locks.html (SSN Protection: 7 Free Locks reference)
 
 - https://www.baianomauricio.com/food/tea_and_juices.html (Tea & Juice Recipes)
