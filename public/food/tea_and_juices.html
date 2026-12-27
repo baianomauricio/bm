@@ -99,18 +99,6 @@
   </script>
 </head>
 <body>
-    // The flag is consumed on every load; reduced motion skips the cover.
-    try {
-      if (sessionStorage.getItem("bm-wipe") === "1") {
-        sessionStorage.removeItem("bm-wipe");
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          document.documentElement.classList.add("wipe-in");
-        }
-      }
-    } catch (e) { /* storage unavailable — plain load, no wipe */ }
-  </script>
-</head>
-<body>
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LXCBNQ3"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
