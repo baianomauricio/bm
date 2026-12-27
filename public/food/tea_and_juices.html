@@ -100,6 +100,13 @@ h3{color:#222;font-weight:400;letter-spacing:.02em}
 .back a{display:inline-block;padding:8px 18px;background:#fff;border:1px solid #ddd;border-radius:999px;color:#222;text-decoration:none}
 footer{color:#666}
 .site-foot{text-align:center;margin:48px 0 0;font-size:.875rem;color:#666}.site-foot a{color:#234f86}
+/* EN / PT language toggle */
+.lang{display:flex;justify-content:center;margin:18px 0 4px}
+.lang[hidden]{display:none}
+.lang div{display:inline-flex;gap:4px;padding:4px;background:#fff;border:1px solid #ddd;border-radius:999px}
+.lang button{font:inherit;font-size:.95rem;color:#222;background:none;border:0;border-radius:999px;padding:7px 18px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#222;color:#fff}
+.lang button:focus-visible{outline:2px solid #234f86;outline-offset:2px}
 </style>
 
   <script>
@@ -124,7 +131,8 @@ footer{color:#666}
 <div class="wipe" aria-hidden="true"><div class="wipe-panel"></div><div class="wipe-panel"></div><div class="wipe-panel"></div></div>
 <nav class="breadcrumb-bar" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Food</span> <span aria-hidden="true">/</span> <span aria-current="page">Tea &amp; Juices</span></nav>
 <main class="wrap">
-<header id="top"><h1>Tea &amp; Juice Recipes</h1>
+<header id="top"><div class="lang" hidden><div role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="pt" lang="pt-BR" aria-pressed="false">Português</button></div></div>
+<h1>Tea &amp; Juice Recipes</h1>
 <p class="lead">Four tea lattes and six ginger drinks to make at home. Tap a drink to jump to its recipe.</p></header>
 <h2>Tea lattes</h2>
 <ul class="menu"><li><a href="#matcha" style="--c:#5f7f2e"><img src="img/matcha.jpg" alt="" width="960" height="720"><span>Protein Almond Matcha Latte</span></a></li><li><a href="#london-fog" style="--c:#5b6478"><img src="img/london-fog.jpg" alt="" width="960" height="720"><span>London Fog (Starbucks-style)</span></a></li><li><a href="#stans-chai" style="--c:#9a5b22"><img src="img/stans-chai.jpg" alt="" width="960" height="720"><span>Stan's-Style Chai Tea Latte</span></a></li><li><a href="#homemade-chai" style="--c:#8a3f1f"><img src="img/homemade-chai.jpg" alt="" width="960" height="720"><span>Homemade Chai Latte</span></a></li></ul>
@@ -185,6 +193,195 @@ footer{color:#666}
 <p class="site-foot">&copy; 2026 &middot; <a href="/">Home</a></p>
 </footer>
 </main>
+<script>
+    // EN / PT toggle. The HTML is English (the default); Portuguese text is
+    // looked up by the exact English string, so update PT when editing copy.
+    // The choice is remembered, and ?lang=pt links straight to Portuguese.
+    (function () {
+      var PT = {
+ "Home": "Início",
+ "Food": "Comida",
+ "Tea & Juices": "Chás e sucos",
+ "Tea & Juice Recipes": "Receitas de chás e sucos",
+ "Ten drink recipes: matcha, London Fog and chai lattes, plus six homemade ginger juices and coolers.": "Dez receitas de bebidas: lattes de matcha, London Fog e chai, além de seis sucos e refrescos caseiros com gengibre.",
+ "Four tea lattes and six ginger drinks to make at home. Tap a drink to jump to its recipe.": "Quatro chás lattes e seis bebidas com gengibre para fazer em casa. Toque em uma bebida para ir direto à receita.",
+ "Tea lattes": "Chás lattes",
+ "Ginger juices & coolers": "Sucos e refrescos com gengibre",
+ "Protein Almond Matcha Latte": "Matcha latte proteico com leite de amêndoas",
+ "London Fog (Starbucks-style)": "London Fog (estilo Starbucks)",
+ "Stan's-Style Chai Tea Latte": "Chai latte estilo Stan's",
+ "Homemade Chai Latte": "Chai latte caseiro",
+ "Pineapple Ginger Juice": "Suco de abacaxi com gengibre",
+ "Ginger Lemon Drink": "Bebida de limão-siciliano com gengibre",
+ "Cucumber Ginger Cooler": "Refresco de pepino com gengibre",
+ "Hibiscus Ginger Drink (zobo)": "Bebida de hibisco com gengibre (zobo)",
+ "Orange Ginger Juice": "Suco de laranja com gengibre",
+ "Watermelon Ginger Cooler": "Refresco de melancia com gengibre",
+ "Tea latte recipes": "Receitas de chá latte",
+ "Ginger drink recipes": "Receitas com gengibre",
+ "Matcha latte": "Latte de matcha",
+ "Ingredients": "Ingredientes",
+ "Steps": "Modo de preparo",
+ "Method": "Modo de preparo",
+ "120 ml (1/2 cup) almond milk": "120 ml (1/2 xícara) de leite de amêndoas",
+ "30 g almond protein powder": "30 g de proteína de amêndoas em pó",
+ "1/2 tbsp matcha powder": "1/2 colher (sopa) de matcha em pó",
+ "1/4 ginseng (unit not listed on the card)": "1/4 de ginseng (o cartão não informa a unidade)",
+ "1/4 tsp cardamom": "1/4 colher (chá) de cardamomo",
+ "240 ml (1 cup) hot water": "240 ml (1 xícara) de água quente",
+ "1 tbsp maple syrup": "1 colher (sopa) de xarope de bordo (maple)",
+ "The recipe card does not give preparation steps.": "O cartão da receita não traz o modo de preparo.",
+ "All drinks ↑": "Todas as bebidas ↑",
+ "Makes one grande (16 oz)": "Rende um copo \"grande\" (16 oz, cerca de 470 ml)",
+ "2 Earl Grey tea bags": "2 sachês de chá Earl Grey",
+ "1 cup just-boiled water (16 tbsp / 48 tsp)": "1 xícara de água recém-fervida (16 colheres de sopa / 48 de chá)",
+ "2 tbsp (6 tsp) vanilla syrup": "2 colheres (sopa) (6 de chá) de xarope de baunilha",
+ "3/4 cup (12 tbsp / 36 tsp) 2% milk": "3/4 de xícara (12 colheres de sopa / 36 de chá) de leite semidesnatado (2%)",
+ "Pinch (1/8 tsp) food-grade dried lavender (optional)": "1 pitada (1/8 colher de chá) de lavanda seca culinária (opcional)",
+ "Steep 2 Earl Grey tea bags in 1 cup just-boiled water (16 tbsp / 48 tsp) for 5 minutes, no longer. Steep strong so the tea holds up against the milk.": "Deixe 2 sachês de chá Earl Grey em infusão em 1 xícara de água recém-fervida (16 colheres de sopa / 48 de chá) por 5 minutos, não mais. Faça um chá forte para o sabor não sumir no leite.",
+ "Remove the bags and stir in 2 tbsp (6 tsp) vanilla syrup (Starbucks uses 4 pumps of vanilla in a grande).": "Retire os sachês e misture 2 colheres (sopa) (6 de chá) de xarope de baunilha (a Starbucks usa 4 bombadas de baunilha no tamanho grande).",
+ "Steam or froth 3/4 cup (12 tbsp / 36 tsp) 2% milk to about 160 F and pour it in last.": "Vaporize ou espume 3/4 de xícara (12 colheres de sopa / 36 de chá) de leite semidesnatado (2%) até cerca de 70 °C e despeje por último.",
+ "Optional: add a pinch (1/8 tsp) of food-grade dried lavender while steeping. Starbucks' Earl Grey blend includes lavender along with the bergamot, so this gets the taste closer to the original.": "Opcional: junte uma pitada (1/8 colher de chá) de lavanda seca culinária durante a infusão. O Earl Grey da Starbucks leva lavanda além da bergamota, então o sabor fica mais próximo do original.",
+ "Shortcut or from scratch": "Versão rápida ou do zero",
+ "Stan's uses Rishi tea, so its chai latte is built on a strong, sweet masala chai.": "A Stan's usa chá da Rishi, então o chai latte de lá parte de um masala chai forte e doce.",
+ "Shortcut (closest match)": "Versão rápida (a mais parecida)",
+ "Rishi Masala Chai concentrate": "Concentrado Rishi Masala Chai",
+ "Whole milk (equal amount, 1:1)": "Leite integral (na mesma quantidade, 1:1)",
+ "Combine Rishi Masala Chai concentrate and whole milk in a 1:1 ratio. Heat and froth the milk well. Stan's is noticeably frothy.": "Misture o concentrado Rishi Masala Chai e o leite integral na proporção 1:1. Aqueça e espume bem o leite. O da Stan's é bem espumoso.",
+ "From scratch": "Do zero",
+ "1 cup (16 tbsp / 48 tsp) water": "1 xícara (16 colheres de sopa / 48 de chá) de água",
+ "6 crushed cardamom pods": "6 bagas de cardamomo amassadas",
+ "1 cinnamon stick": "1 pau de canela",
+ "4 cloves": "4 cravos-da-índia",
+ "4 black peppercorns": "4 grãos de pimenta-do-reino",
+ "A few slices of fresh ginger": "Algumas fatias de gengibre fresco",
+ "2 tbsp (6 tsp) Assam black tea (or 4 tea bags)": "2 colheres (sopa) (6 de chá) de chá preto Assam (ou 4 sachês)",
+ "2-3 tbsp (6-9 tsp) sugar or honey": "2 a 3 colheres (sopa) (6 a 9 de chá) de açúcar ou mel",
+ "Steamed whole milk (1:1 with chai)": "Leite integral vaporizado (1:1 com o chai)",
+ "Cinnamon, for dusting": "Canela em pó para polvilhar",
+ "Simmer 1 cup (16 tbsp / 48 tsp) water with 6 crushed cardamom pods, 1 cinnamon stick, 4 cloves, 4 black peppercorns, and a few slices of fresh ginger for 5 minutes.": "Ferva em fogo baixo, por 5 minutos, 1 xícara (16 colheres de sopa / 48 de chá) de água com 6 bagas de cardamomo amassadas, 1 pau de canela, 4 cravos, 4 grãos de pimenta-do-reino e algumas fatias de gengibre fresco.",
+ "Add 2 tbsp (6 tsp) Assam black tea (or 4 tea bags), steep for 4 minutes, then strain.": "Junte 2 colheres (sopa) (6 de chá) de chá preto Assam (ou 4 sachês), deixe em infusão por 4 minutos e coe.",
+ "While hot, stir in 2-3 tbsp (6-9 tsp) sugar or honey. Go sweeter than you think for the donut-shop profile.": "Ainda quente, misture 2 a 3 colheres (sopa) (6 a 9 de chá) de açúcar ou mel. Adoce mais do que você imagina para chegar ao sabor de loja de donuts.",
+ "Combine 1:1 with steamed whole milk, froth hard, and dust with cinnamon.": "Misture 1:1 com leite integral vaporizado, espume bastante e polvilhe canela.",
+ "Makes 6 cups · about 30 minutes, mostly simmering · @forkettifood": "Rende 6 xícaras · cerca de 30 minutos, quase todo o tempo em fogo baixo · @forkettifood",
+ "1 liter (4 cups / 64 tbsp) milk": "1 litro (4 xícaras / 64 colheres de sopa) de leite",
+ "500 ml (2 cups / 32 tbsp) water": "500 ml (2 xícaras / 32 colheres de sopa) de água",
+ "2 tbsp loose black tea": "2 colheres (sopa) de chá preto a granel",
+ "2.5 cm (1 inch) fresh ginger, sliced": "2,5 cm de gengibre fresco fatiado",
+ "5 cinnamon sticks": "5 paus de canela",
+ "5 star anise": "5 anises-estrelados",
+ "5 cardamom pods, crushed": "5 bagas de cardamomo amassadas",
+ "15 cloves": "15 cravos-da-índia",
+ "3 tbsp honey or sugar, to taste": "3 colheres (sopa) de mel ou açúcar, a gosto",
+ "My swap: 2 cups": "Minha troca: 2 xícaras",
+ "My swap: 1 cup": "Minha troca: 1 xícara",
+ "My swap: ¾ teaspoon": "Minha troca: ¾ de colher (chá)",
+ "My swap: 2 stars": "Minha troca: 2 estrelas",
+ "My swap: ½ teaspoon": "Minha troca: ½ colher (chá)",
+ "My swap: 8 cloves": "Minha troca: 8 cravos",
+ "Add the milk, water, ginger, cinnamon, star anise, cloves, cardamom, and black tea to a pot.": "Coloque em uma panela o leite, a água, o gengibre, a canela, o anis-estrelado, os cravos, o cardamomo e o chá preto.",
+ "Simmer on low heat for 30 minutes, then stir.": "Cozinhe em fogo baixo por 30 minutos e depois mexa.",
+ "Strain through a fine-mesh sieve to remove the solids, return the chai to the pot, and stir in the honey or sugar.": "Coe em peneira fina para retirar os sólidos, volte o chai para a panela e misture o mel ou o açúcar.",
+ "Pour hot. The creator likes frothing the warm milk for foam and finishes the drink with a sprinkle of ground spice; the reel does not name that topping spice.": "Sirva quente. Quem criou a receita gosta de espumar o leite morno e finaliza com uma especiaria em pó por cima; o vídeo não diz qual é.",
+ "No servings, storage time or nutrition were given with these, and they haven't been tested here. Honey is optional in five of them; fruit juice plus sweetener adds up to a fair amount of sugar.": "Estas receitas vieram sem rendimento, tempo de conservação ou informação nutricional, e não foram testadas aqui. O mel é opcional em cinco delas; suco de fruta com adoçante soma bastante açúcar.",
+ "Ginger drink · @riazcookbook": "Bebida com gengibre · @riazcookbook",
+ "2 cups chopped pineapple": "2 xícaras de abacaxi picado",
+ "1 inch fresh ginger": "2,5 cm de gengibre fresco",
+ "2 cups cold water": "2 xícaras de água gelada",
+ "Honey, optional (amount not stated)": "Mel, opcional (quantidade não informada)",
+ "Put pineapple, ginger, and water in a blender.": "Coloque o abacaxi, o gengibre e a água no liquidificador.",
+ "Blend until smooth.": "Bata até ficar homogêneo.",
+ "Sieve; sweeten with honey if desired.": "Coe e adoce com mel, se quiser.",
+ "2 inches fresh ginger": "5 cm de gengibre fresco",
+ "Juice of 2 lemons": "Suco de 2 limões-sicilianos",
+ "3 cups water": "3 xícaras de água",
+ "Blend ginger with the water until smooth.": "Bata o gengibre com a água até ficar homogêneo.",
+ "Strain, then add the lemon juice.": "Coe e acrescente o suco de limão-siciliano.",
+ "Sweeten with honey if desired.": "Adoce com mel, se quiser.",
+ "1 cucumber": "1 pepino",
+ "1–2 inches fresh ginger": "2,5 a 5 cm de gengibre fresco",
+ "Juice of 1 lemon": "Suco de 1 limão-siciliano",
+ "Blend cucumber, ginger, and water until smooth.": "Bata o pepino, o gengibre e a água até ficar homogêneo.",
+ "1 cup dried hibiscus (zobo)": "1 xícara de hibisco seco (zobo)",
+ "4 cups water": "4 xícaras de água",
+ "Honey or date syrup, to taste": "Mel ou xarope de tâmaras, a gosto",
+ "Boil hibiscus and ginger in the water 10–15 minutes.": "Ferva o hibisco e o gengibre na água por 10 a 15 minutos.",
+ "Strain and let cool.": "Coe e deixe esfriar.",
+ "Sweeten to taste; serve chilled.": "Adoce a gosto e sirva gelado.",
+ "4 oranges, juiced": "Suco de 4 laranjas",
+ "Strain and mix with the orange juice.": "Coe e misture com o suco de laranja.",
+ "4 cups chopped seedless watermelon": "4 xícaras de melancia sem sementes picada",
+ "Juice of 1 lime": "Suco de 1 limão (tahiti)",
+ "Blend watermelon and ginger until smooth.": "Bata a melancia e o gengibre até ficar homogêneo.",
+ "Strain, then add the lime juice.": "Coe e acrescente o suco de limão.",
+ "Sweeten with honey if desired; serve chilled.": "Adoce com mel, se quiser, e sirva gelado.",
+ "Photos": "As fotos",
+ "are AI-generated illustrations, not pictures of the actual drinks.": "são ilustrações geradas por IA, não fotos das bebidas de verdade.",
+ "Sources:": "Fontes:",
+ "ginger drinks from": "bebidas com gengibre de",
+ "; homemade chai latte from": "; chai latte caseiro de",
+ "; London Fog adapted from": "; London Fog adaptado de",
+ ", with tea notes from the": ", com informações sobre o chá tiradas do",
+ "Starbucks menu": "cardápio da Starbucks",
+ "; Rishi tea detail for the Stan's-style chai from": "; informação sobre o chá Rishi (chai estilo Stan's) do",
+ ". Not affiliated with any of the brands named.": ". Sem vínculo com nenhuma das marcas citadas.",
+ "Illustrative photo: iced almond matcha latte": "Foto ilustrativa: matcha latte gelado com leite de amêndoas",
+ "Illustrative photo: Earl Grey latte with lavender": "Foto ilustrativa: latte de Earl Grey com lavanda",
+ "Illustrative photo: frothy chai latte beside a glazed donut": "Foto ilustrativa: chai latte espumoso ao lado de um donut glaceado",
+ "Illustrative photo: masala chai strained into glasses": "Foto ilustrativa: masala chai sendo coado em copos",
+ "Illustrative photo: pineapple ginger juice": "Foto ilustrativa: suco de abacaxi com gengibre",
+ "Illustrative photo: ginger lemon drink": "Foto ilustrativa: bebida de limão-siciliano com gengibre",
+ "Illustrative photo: cucumber ginger cooler": "Foto ilustrativa: refresco de pepino com gengibre",
+ "Illustrative photo: hibiscus ginger drink (zobo)": "Foto ilustrativa: bebida de hibisco com gengibre (zobo)",
+ "Illustrative photo: orange ginger juice": "Foto ilustrativa: suco de laranja com gengibre",
+ "Illustrative photo: watermelon ginger cooler": "Foto ilustrativa: refresco de melancia com gengibre",
+ "Breadcrumb": "Trilha de navegação"
+};
+      var box = document.querySelector(".lang");
+      var nodes = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+      function add(get, set) {
+        var en = get(), key = en.replace(/\s+/g, " ").trim();
+        if (!Object.prototype.hasOwnProperty.call(PT, key)) return;
+        var pt = en.match(/^\s*/)[0] + PT[key] + en.match(/\s*$/)[0];
+        nodes.push(function (lang) { set(lang === "pt" ? pt : en); });
+      }
+      function text(node) { add(function () { return node.nodeValue; }, function (v) { node.nodeValue = v; }); }
+      function attr(el, name) { add(function () { return el.getAttribute(name); }, function (v) { el.setAttribute(name, v); }); }
+      while ((n = walker.nextNode())) {
+        if (!n.parentElement.closest("script, style, noscript, .lang")) text(n);
+      }
+      text(document.querySelector("title").firstChild);
+      attr(document.querySelector('meta[name="description"]'), "content");
+      document.querySelectorAll("img[alt]:not([alt='']), nav[aria-label]").forEach(function (el) {
+        attr(el, el.tagName === "IMG" ? "alt" : "aria-label");
+      });
+
+      function show(lang) {
+        nodes.forEach(function (apply) { apply(lang); });
+        document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+        box.querySelectorAll("button").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+        });
+      }
+      var lang = new URLSearchParams(location.search).get("lang");
+      if (lang !== "pt" && lang !== "en") {
+        try { lang = localStorage.getItem("bm-lang"); } catch (e) {}
+      }
+      if (lang === "pt") show("pt");
+      box.hidden = false;
+      box.addEventListener("click", function (event) {
+        var b = event.target.closest("button");
+        if (!b) return;
+        show(b.dataset.lang);
+        try { localStorage.setItem("bm-lang", b.dataset.lang); } catch (e) {}
+        var url = new URL(location.href);
+        if (url.searchParams.has("lang")) {
+          url.searchParams.set("lang", b.dataset.lang);
+          history.replaceState(null, "", url);
+        }
+      });
+    })();
+  </script>
 <script>
     // Curtains wipe transition (vanilla). Intercepts only plain left-clicks
     // on same-origin links: no modifiers, no middle-click, no target=_blank,
