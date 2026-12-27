@@ -75,7 +75,24 @@
     @media (prefers-reduced-motion: reduce) {
       .wipe-panel { transition: none; }
     }
-  </style>
+  
+/* Home-page light theme (shared across the newer pages) */
+body{background:#fafafa;color:#222;font-family:system-ui, -apple-system, "Segoe UI", sans-serif}
+.breadcrumb-bar{background:#fafafa}
+header{border-top:0;margin:0 auto}
+h1{font-size: clamp(2rem, 6vw, 2.6rem); font-weight: 300; line-height: 1.15; letter-spacing: .05em; text-align: center;}
+.standfirst{font-style:normal;text-align:center;color:#666}
+.cats a{background:#fff;border:1px solid #ddd;border-top:6px solid var(--bar);border-radius:12px;padding:8px 10px;font-weight:400;color:#222}
+.cats a:hover{border-color:#bbb;border-top-color:var(--bar)}
+.category{border-top-width:4px}
+h2{font-weight:300;letter-spacing:.05em}
+.charts{gap:16px}
+.row p{overflow-wrap:anywhere}
+.chart{background:#fff;border:1px solid #ddd;border-radius:16px;padding:16px}
+.top a{display:inline-block;padding:8px 18px;background:#fff;border:1px solid #ddd;border-radius:999px;color:#222;text-decoration:none}
+footer{color:#666}
+.site-foot{text-align:center;margin:48px 0 0;font-size:.875rem;color:#666}.site-foot a{color:#234f86}
+</style>
 
   <script>
     // Wipe arrival: if the previous page set the flag, start covered; the
@@ -259,6 +276,7 @@
   <p>Source: Financial Times Visual vocabulary, <a href="https://ft.com/vocabulary">ft.com/vocabulary</a></p>
   <p>&copy; Financial Times 2016-2019. This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
   <p>Adapted from the FT poster: re-laid out as a web page, with chart icons cropped from the original. This adaptation is shared under the same license. Not affiliated with or endorsed by the Financial Times.</p>
+<p class="site-foot">&copy; 2026 &middot; <a href="/">Home</a></p>
 </footer>
 </div>
 
