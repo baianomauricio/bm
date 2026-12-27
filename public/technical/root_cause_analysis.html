@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Root Cause Analysis Tools | Mauricio Baiano</title>
+  <meta name="description" content="14 root cause analysis tools in plain words, from 5 Whys and fishbone diagrams to FMEA and 8D, with a sketch and when to use each.">
+  <link rel="canonical" href="https://www.baianomauricio.com/technical/root_cause_analysis.html">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5LXCBNQ3');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BRBDZ471ZV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-BRBDZ471ZV');
+  </script>
+  <style>
+* { box-sizing: border-box; }
+body{margin:0;background:#fafafa;color:#222;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(calc(100% - 24px),1040px);margin:55px auto 28px}
+h1{font-size:clamp(2rem,6vw,2.6rem);font-weight:300;line-height:1.15;letter-spacing:.05em;text-align:center;margin:0}
+.lead{text-align:center;color:#666;margin:12px auto 0;max-width:40rem}
+a{color:#234f86;text-underline-offset:.17em}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 0}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#fff;border:1px solid #ddd;border-radius:999px;color:#222;text-decoration:none}
+section{margin-top:40px;scroll-margin-top:36px}
+h2{font-size:1.5rem;font-weight:300;letter-spacing:.04em;margin:0;text-align:center}
+.intro{text-align:center;color:#666;margin:6px auto 18px;max-width:40rem}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.card{flex:0 1 calc((100% - 32px)/3);min-width:0;background:#fff;border:1px solid #ddd;border-radius:16px;padding:18px}
+@media (max-width:900px){.card{flex-basis:calc((100% - 16px)/2)}}
+@media (max-width:600px){.card{flex-basis:100%}}
+.card svg{display:block;width:100%;max-width:220px;height:auto;margin:0 auto 14px;fill:#fff;stroke:#555;stroke-width:1.3;stroke-linejoin:round}
+.card svg path{fill:none}
+.card svg .k{fill:#cfdcec;stroke:#234f86}
+.card svg text{fill:#222;stroke:none;font-size:9px;text-anchor:middle}
+h3{font-size:1.125rem;font-weight:600;margin:0 0 6px;line-height:1.3}
+.card p{margin:0}
+.card .use{margin-top:10px;padding-top:10px;border-top:1px solid #eee;color:#555}
+.note{margin:32px 0 0;padding:16px 18px;background:#fff;border:1px solid #ddd;border-radius:16px;color:#555;font-size:.875rem}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}
+.site-foot{text-align:center;margin:48px 0 0;font-size:.875rem;color:#666}
+
+    /* Fixed breadcrumb bar (site-wide): 25px, full width, above content.
+       The bar scrolls horizontally on narrow screens; the page itself
+       never gains horizontal overflow. */
+    .breadcrumb-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 25px; z-index: 100;
+      display: flex; align-items: center; gap: 8px; padding: 0 12px;
+      overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+      background: #fff; border-bottom: 1px solid #ddd;
+      font-size: 12px; line-height: 25px;
+    }
+    .breadcrumb-bar::-webkit-scrollbar { display: none; }
+    .breadcrumb-bar a { color: #234f86; text-underline-offset: .17em; }
+    .breadcrumb-bar a:hover { color: #102f58; }
+    .breadcrumb-bar a:focus-visible { outline: 2px solid #234f86; outline-offset: 2px; }
+
+    /* Curtains wipe transition (vanilla, JS-only). Without JS the overlay
+       stays hidden and navigation is plain. Transform-only panels
+       (composited); the curtain sits above the breadcrumb bar. */
+    .wipe { position: fixed; inset: 0; z-index: 200; display: flex; pointer-events: none; visibility: hidden; transition: visibility 0s linear 480ms; }
+    .wipe-panel { flex: 1; background: #111; transform: translateY(-120%) skewY(12deg); transition: transform 350ms ease; height: calc(100% + 14.2vw); margin-top: -7.1vw; }
+    .wipe-panel:nth-child(2) { transition-delay: 60ms; }
+    .wipe-panel:nth-child(3) { transition-delay: 120ms; }
+    .wipe.cover { visibility: visible; transition: none; }
+    .wipe.cover .wipe-panel { transform: translateY(0) skewY(12deg); }
+    html.wipe-in .wipe { visibility: visible; }
+    html.wipe-in .wipe-panel { transform: translateY(0) skewY(12deg); }
+    @media (prefers-reduced-motion: reduce) {
+      .wipe-panel { transition: none; }
+    }
+.breadcrumb-bar{background:#fafafa}
+  </style>
+  <script>
+    // Wipe arrival: if the previous page set the flag, start covered; the
+    // main script at the end of <body> lifts the curtain once ready.
+    // The flag is consumed on every load; reduced motion skips the cover.
+    try {
+      if (sessionStorage.getItem("bm-wipe") === "1") {
+        sessionStorage.removeItem("bm-wipe");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("wipe-in");
+        }
+      }
+    } catch (e) { /* storage unavailable — plain load, no wipe */ }
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LXCBNQ3"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+<div class="wipe" aria-hidden="true"><div class="wipe-panel"></div><div class="wipe-panel"></div><div class="wipe-panel"></div></div>
+<nav class="breadcrumb-bar" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Technical</span><span aria-hidden="true">/</span><span aria-current="page">Root Cause Analysis</span></nav>
+<main>
+<h1>Root Cause Analysis Tools</h1>
+<p class="lead">14 ways to work out why something went wrong, and what to do about it.</p>
+<nav class="jump" aria-label="Jump to group"><a href="#dig">Trace a problem to its causes</a><a href="#incident">Investigate an incident</a><a href="#rank">Compare and prioritize</a><a href="#process">Run the whole fix</a></nav>
+<section id="dig"><h2>Trace a problem to its causes</h2><p class="intro">Start here when something keeps happening and you want to know why.</p><div class="grid"><article class="card"><svg viewBox="0 0 120 64" role="img" aria-label="Sketch of 5 Whys"><rect x="4" y="3" width="28" height="10" rx="3" class=""/><rect x="23" y="15" width="28" height="10" rx="3" class=""/><rect x="42" y="27" width="28" height="10" rx="3" class=""/><rect x="61" y="39" width="28" height="10" rx="3" class=""/><rect x="80" y="51" width="28" height="10" rx="3" class="k"/></svg><h3>5 Whys</h3><p>Ask why something happened, then ask why about each answer until you reach a cause you can change. Five is a guide, not a rule.</p><p class="use"><strong>Use when:</strong> A fairly simple problem with one main chain of causes.</p></article>
+<article class="card"><svg viewBox="0 0 120 64" role="img" aria-label="Sketch of Fishbone diagram"><path d="M6 32 L92 32"/><rect x="92" y="22" width="24" height="20" rx="3" class="k"/><path d="M14 8 L30 32"/><path d="M14 56 L30 32"/><path d="M40 8 L56 32"/><path d="M40 56 L56 32"/><path d="M66 8 L82 32"/><path d="M66 56 L82 32"/></svg><h3>Fishbone diagram</h3><p>Also called an Ishikawa diagram. The problem sits at the head, and possible causes branch off by category, such as people, method, machine, material, measurement and environment.</p><p class="use"><strong>Use when:</strong> A team needs to get every possible cause on the table before testing any.</p></article>
+<article class="card"><svg viewBox="0 0 120 64" role="img" aria-label="Sketch of Issue tree"><rect x="4" y="26" width="22" height="12" rx="3" class=""/><rect x="49" y="6" width="22" height="12" rx="3" class=""/><path d="M26 32 L37 32 L37 12 L49 12"/><rect x="49" y="26" width="22" height="12" rx="3" class=""/><path d="M26 32 L37 32 L37 32 L49 32"/><rect x="49" y="46" width="22" height="12" rx="3" class=""/><path d="M26 32 L37 32 L37 52 L49 52"/><rect x="94" y="16" width="22" height="12" rx="3" class=""/><path d="M71 32 L82 32 L82 22 L94 22"/><rect x="94" y="36" width="22" height="12" rx="3" class=""/><path d="M71 32 L82 32 L82 42 L94 42"/><path d="M82 22 L82 42"/></svg><h3>Issue tree</h3><p>Split a big question into smaller branches that do not overlap and together cover the whole thing, then keep splitting until each branch can be checked.</p><p class="use"><strong>Use when:</strong> The problem is too broad to tackle in one piece.</p></article>
+<article class="card"><svg viewBox="0 0 120 64" role="img" aria-label="Sketch of Current Reality Tree"><rect x="12" y="3" width="22" height="12" rx="3" class=""/><rect x="49" y="3" width="22" height="12" rx="3" class=""/><rect x="86" y="3" width="22" height="12" rx="3" class=""/><rect x="30" y="26" width="22" height="12" rx="3" class=""/><rect x="68" y="26" width="22" height="12" rx="3" class=""/><rect x="49" y="49" width="22" height="12" rx="3" class="k"/><path d="M60 49 L41 38"/><path d="M60 49 L79 38"/><path d="M41 26 L23 15"/><path d="M41 26 L60 15"/><path d="M79 26 L60 15"/><path d="M79 26 L97 15"/></svg><h3>Current Reality Tree</h3><p>From the Theory of Constraints. List the symptoms you dislike and link them with "if this, then that" logic until a few shared causes show up underneath.</p><p class="use"><strong>Use when:</strong> Several recurring problems look connected.</p></article>
+<article class="card"><svg viewBox="0 0 120 64" role="img" aria-label="Sketch of Apollo root cause analysis"><rect x="4" y="26" width="22" height="12" rx="3" class=""/><rect x="49" y="10" width="22" height="12" rx="3" class="k"/><rect x="49" y="42" width="22" height="12" rx="3" class=""/><path d="M26 32 L49 16"/><path d="M26 32 L49 48"/><rect x="94" y="2" width="22" height="12" rx="3" class="k"/><rect x="94" y="22" width="22" height="12" rx="3" class=""/><path d="M71 16 L94 8"/><path d="M71 16 L94 28"/><rect x="94" y="42" width="22" height="12" rx="3" class="k"/><path d="M71 48 L94 48"/></svg><h3>Apollo root cause analysis</h3><p>Developed by Dean Gano. Each effect has at least one action and one condition that caused it. Map both, back them with evidence, and pick fixes that break the chain.</p><p class="use"><strong>Use when:</strong> There is more than one cause and you do not want to stop at a single "root".</p></article>
+</div></section>
+<section id="incident"><h2>Investigate an incident</h2><p class="intro">For a specific event: an outage, an accident, a defect that got through.</p><div class="grid"><article class="card"><svg viewBox="0 0 120 64" role="img" aria-label="Sketch of Change analysis"><rect x="6" y="14" width="44" height="36" rx="3" class=""/><rect x="70" y="14" width="44" height="36" rx="3" class=""/><path d="M14 23 L42 23"/><path d="M78 23 L106 23"/><path d="M14 32 L42 32"/><path d="M78 32 L106 32"/><path d="M14 41 L42 41"/><path d="M78 41 L106 41"/><rect x="76" y="28" width="36" height="8" rx="3" class="k"/><path d="M54 32 L66 32 L61 27"/><path d="M66 32 L61 37"/></svg><h3>Change analysis</h3><p>Compare the time it went wrong with a time it worked. List what was different and test which differences mattered.</p><p class="use"><strong>Use when:</strong> Something that used to work suddenly stopped.</p></article>
+<article class="card"><svg viewBox="0 0 120 64" role="img" aria-label="Sketch of Barrier analysis"><circle cx="10" cy="32" r="8" class="k"/><path d="M18 32 L102 32"/><rect x="32" y="10" width="9" height="44" rx="3" class=""/><rect x="56" y="10" width="9" height="44" rx="3" class=""/><rect x="80" y="10" width="9" height="44" rx="3" class=""/><circle cx="110" cy="32" r="8" class=""/></svg><h3>Barrier analysis</h3><p>Name the hazard, what it reached, and every safeguard in between. For each one, ask whether it was missing, failed or was bypassed.</p><p class="use"><strong>Use when:</strong> A safeguard should have stopped it and did not.</p></article>
+<article class="card"><svg viewBox="0 0 120 64" role="img" aria-label="Sketch of Event and causal factor analysis (ECFA)"><rect x="4" y="12" width="22" height="14" rx="3" class=""/><rect x="34" y="12" width="22" height="14" rx="3" class=""/><rect x="64" y="12" width="22" height="14" rx="3" class=""/><rect x="94" y="12" width="22" height="14" rx="3" class="k"/><path d="M26 19 L34 19"/><path d="M56 19 L64 19"/><path d="M86 19 L94 19"/><ellipse cx="45" cy="50" rx="13" ry="8"/><path d="M45 42 L45 26"/><ellipse cx="75" cy="50" rx="13" ry="8"/><path d="M75 42 L75 26"/></svg><h3>Event and causal factor analysis (ECFA)</h3><p>Lay the events out on a timeline, then attach the conditions that shaped each step. Mark anything you have not confirmed.</p><p class="use"><strong>Use when:</strong> The story has many steps and the order matters.</p></article>
+<article class="card"><svg viewBox="0 0 120 64" role="img" aria-label="Sketch of Fault tree analysis"><rect x="46" y="2" width="28" height="13" rx="3" class="k"/><path d="M60 15 L60 22"/><path d="M50 36 V30 Q50 22 60 22 Q70 22 70 30 V36 Z"/><path d="M54 36 L54 42 L30 42 L30 49"/><path d="M66 36 L66 42 L90 42 L90 49"/><circle cx="30" cy="56" r="7" class=""/><circle cx="90" cy="56" r="7" class=""/></svg><h3>Fault tree analysis</h3><p>Put the unwanted event at the top and work downward. AND and OR gates show which failures must happen together and which are enough alone.</p><p class="use"><strong>Use when:</strong> Safety or engineering systems where failures combine.</p></article>
+</div></section>
+<section id="rank"><h2>Compare and prioritize</h2><p class="intro">For deciding which risk or factor deserves attention first.</p><div class="grid"><article class="card"><svg viewBox="0 0 120 64" role="img" aria-label="Sketch of Failure mode and effects analysis (FMEA)"><rect x="14" y="8" width="22" height="48" rx="3" class=""/><rect x="49" y="8" width="22" height="48" rx="3" class=""/><rect x="84" y="8" width="22" height="48" rx="3" class=""/><rect x="14" y="22" width="22" height="34" rx="3" class="k"/><rect x="49" y="38" width="22" height="18" rx="3" class="k"/><rect x="84" y="14" width="22" height="42" rx="3" class="k"/></svg><h3>Failure mode and effects analysis (FMEA)</h3><p>List the ways a product or process could fail. Score each for severity, how often it happens and how hard it is to detect, then act on the riskiest.</p><p class="use"><strong>Use when:</strong> Preventing failures before they happen, during design or process changes.</p></article>
+<article class="card"><svg viewBox="0 0 120 64" role="img" aria-label="Sketch of Cause-and-effect matrix"><rect x="10" y="6" width="24" height="12" rx="3" class="k"/><rect x="36" y="6" width="24" height="12" rx="3" class=""/><rect x="62" y="6" width="24" height="12" rx="3" class=""/><rect x="88" y="6" width="24" height="12" rx="3" class=""/><rect x="10" y="20" width="24" height="12" rx="3" class=""/><rect x="36" y="20" width="24" height="12" rx="3" class=""/><rect x="62" y="20" width="24" height="12" rx="3" class="k"/><rect x="88" y="20" width="24" height="12" rx="3" class=""/><rect x="10" y="34" width="24" height="12" rx="3" class=""/><rect x="36" y="34" width="24" height="12" rx="3" class="k"/><rect x="62" y="34" width="24" height="12" rx="3" class=""/><rect x="88" y="34" width="24" height="12" rx="3" class=""/><rect x="10" y="48" width="24" height="12" rx="3" class=""/><rect x="36" y="48" width="24" height="12" rx="3" class=""/><rect x="62" y="48" width="24" height="12" rx="3" class=""/><rect x="88" y="48" width="24" height="12" rx="3" class=""/></svg><h3>Cause-and-effect matrix</h3><p>A scoring grid. Weight what the customer cares about, rate how strongly each input affects each item, and multiply to rank the inputs.</p><p class="use"><strong>Use when:</strong> You have many possible factors and limited time to study them.</p></article>
+<article class="card"><svg viewBox="0 0 120 64" role="img" aria-label="Sketch of Kepner-Tregoe problem analysis"><rect x="8" y="6" width="104" height="52" rx="3" class=""/><path d="M60 6 L60 58"/><path d="M8 19 L112 19"/><path d="M8 32 L112 32"/><path d="M8 45 L112 45"/><text x="34" y="16">IS</text><text x="86" y="16">IS NOT</text></svg><h3>Kepner-Tregoe problem analysis</h3><p>Describe what the problem is and is not: what, where, when and how much. A likely cause has to explain both sides.</p><p class="use"><strong>Use when:</strong> The cause is unclear and guesses keep getting mixed up with facts.</p></article>
+</div></section>
+<section id="process"><h2>Run the whole fix</h2><p class="intro">Step-by-step frameworks that take you from the problem to keeping it solved. Other tools on this page fit inside them.</p><div class="grid"><article class="card"><svg viewBox="0 0 120 64" role="img" aria-label="Sketch of DMAIC"><rect x="2" y="22" width="20" height="20" rx="3" class=""/><text x="12" y="36">D</text><rect x="26" y="22" width="20" height="20" rx="3" class=""/><text x="36" y="36">M</text><rect x="50" y="22" width="20" height="20" rx="3" class=""/><text x="60" y="36">A</text><rect x="74" y="22" width="20" height="20" rx="3" class=""/><text x="84" y="36">I</text><rect x="98" y="22" width="20" height="20" rx="3" class=""/><text x="108" y="36">C</text></svg><h3>DMAIC</h3><p>The Six Sigma improvement cycle: Define, Measure, Analyze, Improve, Control.</p><p class="use"><strong>Use when:</strong> Improving an existing process where you can collect data.</p></article>
+<article class="card"><svg viewBox="0 0 120 64" role="img" aria-label="Sketch of 8D problem solving"><rect x="4" y="8" width="25" height="20" rx="3" class=""/><text x="16.5" y="22">1</text><rect x="33" y="8" width="25" height="20" rx="3" class=""/><text x="45.5" y="22">2</text><rect x="62" y="8" width="25" height="20" rx="3" class=""/><text x="74.5" y="22">3</text><rect x="91" y="8" width="25" height="20" rx="3" class=""/><text x="103.5" y="22">4</text><rect x="4" y="36" width="25" height="20" rx="3" class=""/><text x="16.5" y="50">5</text><rect x="33" y="36" width="25" height="20" rx="3" class=""/><text x="45.5" y="50">6</text><rect x="62" y="36" width="25" height="20" rx="3" class=""/><text x="74.5" y="50">7</text><rect x="91" y="36" width="25" height="20" rx="3" class=""/><text x="103.5" y="50">8</text></svg><h3>8D problem solving</h3><p>Eight disciplines: build a team, describe the problem, contain it, find the root cause, choose the permanent fix, put it in place, prevent a repeat, and recognize the team.</p><p class="use"><strong>Use when:</strong> A customer-facing or manufacturing problem that needs containment now and a lasting fix.</p></article>
+</div></section>
+<div class="note">
+<p>The 15th tool in the source list, Pareto analysis, is a chart. It is on the <a href="/finance/stocks/visual_vocabulary.html">Visual Vocabulary page</a>, under Ranking.</p>
+<p>Inspired by the Instagram carousel <a href="https://www.instagram.com/p/DhTwkWpI102/" target="_blank" rel="noopener">"15 Root Cause Analysis Tools"</a> by latifsetiawan.crm. The descriptions and sketches here were written and drawn for this page.</p>
+</div>
+<p class="site-foot">&copy; 2026 &middot; <a href="/">Home</a></p>
+</main>
+  <script>
+    // Curtains wipe transition (vanilla). Intercepts only plain left-clicks
+    // on same-origin links: no modifiers, no middle-click, no target=_blank,
+    // no anchor-only or download links. Reduced motion: instant navigation.
+    (function () {
+      var wipe = document.querySelector(".wipe");
+      if (!wipe) return;
+
+      function reveal() {
+        document.documentElement.classList.remove("wipe-in");
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { requestAnimationFrame(reveal); });
+      } else {
+        requestAnimationFrame(reveal);
+      }
+      // bfcache restore: a page left covered must come back uncovered.
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) {
+          wipe.classList.remove("cover");
+          document.documentElement.classList.remove("wipe-in");
+        }
+      });
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      document.addEventListener("click", function (event) {
+        if (event.defaultPrevented || event.button !== 0
+            || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (wipe.classList.contains("cover")) return;
+        var a = event.target && event.target.closest ? event.target.closest("a") : null;
+        if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+        var href = a.getAttribute("href");
+        if (!href || href.charAt(0) === "#") return;
+        var url;
+        try { url = new URL(href, location.href); } catch (err) { return; }
+        if (url.origin !== location.origin) return;
+        if (url.pathname === location.pathname && url.search === location.search) return;
+        event.preventDefault();
+        try { sessionStorage.setItem("bm-wipe", "1"); } catch (err) {}
+        var done = false;
+        function go() { if (!done) { done = true; location.href = url.href; } }
+        var fallback = setTimeout(go, 600);
+        var last = wipe.children[wipe.children.length - 1];
+        if (last) {
+          last.addEventListener("transitionend", function () { clearTimeout(fallback); go(); }, { once: true });
+        }
+        wipe.classList.add("cover");
+      });
+    })();
+  </script>
+</body>
+</html>
