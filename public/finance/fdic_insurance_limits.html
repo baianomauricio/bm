@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A sourced timeline of U.S. FDIC deposit insurance limits, from $2,500 in 1934 to $250,000 today.">
-<meta name="theme-color" content="#082d40">
+<meta name="theme-color" content="#fafafa">
 <title>History of FDIC Insurance Limits</title>
 <style>
-:root{color-scheme:light;--ink:#082d40;--green:#087343;--paper:#f7faf8;--muted:#3e575f;--line:#b9d4c4}
+:root{color-scheme:light;--ink:#222;--green:#555;--paper:#fafafa;--muted:#666;--line:#ddd}
 *{box-sizing:border-box}html{font:100%/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{margin:0;background:var(--paper);color:var(--ink)}
-main{max-width:75rem;margin:auto;padding:clamp(1rem,4vw,3.5rem)}a{color:#075f39;text-underline-offset:.2em}a:focus-visible{outline:3px solid #bf761a;outline-offset:4px;border-radius:2px}
+main{max-width:75rem;margin:auto;padding:clamp(1rem,4vw,3.5rem)}a{color:#234f86;text-underline-offset:.2em}a:focus-visible{outline:2px solid #234f86;outline-offset:4px;border-radius:2px}
 h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.13}h1{max-width:17ch;font-size:clamp(2.35rem,6vw,4.15rem);letter-spacing:-.055em}h2{font-size:clamp(1.65rem,3.5vw,2.45rem);letter-spacing:-.035em}
 .eyebrow,.period{color:var(--green);font-size:.875rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.eyebrow{margin-bottom:.65rem}
 .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:1.5rem 3.5rem;padding-bottom:1.6rem;border-bottom:1px solid var(--line)}
@@ -25,9 +25,99 @@ section{margin-top:2.45rem;scroll-margin-top:1rem}.period{display:block;margin-b
 @media (max-width:42rem){.hero{grid-template-columns:1fr;gap:1.1rem}.track{grid-template-columns:1fr;gap:.85rem;padding-left:1.1rem;position:relative}.track::before{position:absolute;content:"";left:.31rem;top:.95rem;bottom:1rem;border-left:2px solid var(--line)}.track li{padding-top:0}.track li::before{display:none}.track li::after{top:.58rem;left:-1.1rem}.card-body{padding:.9rem 1rem 1rem}.card time{padding-inline:1rem}section{margin-top:1.9rem}}
 @media (max-width:23rem){h1{font-size:2rem}}
 @media print{main{max-width:none;padding:0}nav{display:none}.hero{display:block}.now{margin-top:1rem}.track{grid-template-columns:repeat(2,minmax(0,1fr))}.card{break-inside:avoid;box-shadow:none;color:#082d40;background:#fff;border:1px solid #80988a}.card time,.card h3 span,.card a{color:#082d40;background:#e3eee6}.card a{background:none}}
+
+/* Home-page light theme (shared across the newer pages) */
+html{font-family:system-ui, -apple-system, "Segoe UI", sans-serif;scroll-padding-top:37px}
+body{padding-top:25px}
+h1{font-size: clamp(2rem, 6vw, 2.6rem); font-weight: 300; line-height: 1.15; letter-spacing: .05em; text-align: center;max-width:none}
+h2{font-size:1.6rem;font-weight:300;letter-spacing:.05em}
+.breadcrumb-bar{flex-wrap:nowrap;font-weight:400}
+.eyebrow,.period{color:#666;font-weight:600}
+.hero{display:block;text-align:center}
+.subtitle{margin-inline:auto}
+.now{background:#fff;border:1px solid #ddd;border-radius:16px;max-width:34rem;margin:1.4rem auto 0}
+.now .amount{font-weight:300;letter-spacing:.02em}
+.now small{color:#666}
+main>nav{justify-content:center;gap:8px;font-weight:400}
+main>nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:#fff;border:1px solid #ddd;border-radius:999px;color:#222;text-decoration:none}
+.period,.period+h2,.section-copy{text-align:center}
+.section-copy{margin-inline:auto}
+.track li::after{background:#bbb}
+.card,.kind-note{background:#fff;color:#222;border:1px solid #ddd;border-radius:16px;box-shadow:none}
+.card time{background:#f2f2f2;color:#222;font-weight:600;border-bottom:1px solid #ddd}
+.card h3{font-weight:400;letter-spacing:.01em}
+.card h3 span{color:#666}
+.card a{color:#234f86}
+.kind-note{background:#fff;border-style:dashed;border-color:#999}
+.kind-note time{background:#fff;border-bottom:1px dashed #999}
+.sources h2{text-align:center}
+@media print{body{padding:0;background:#fff}.breadcrumb-bar,.wipe{display:none}}
+.site-foot{text-align:center;margin:48px 0 0;font-size:.875rem;color:#666}.site-foot a{color:#234f86}
+/* Fixed breadcrumb bar (site-wide): 25px, full width, above content.
+       The bar scrolls horizontally on narrow screens; the page itself
+       never gains horizontal overflow. */
+    .breadcrumb-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 25px; z-index: 100;
+      display: flex; align-items: center; gap: 8px; padding: 0 12px;
+      overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+      background: #fff; border-bottom: 1px solid #ddd;
+      font-size: 12px; line-height: 25px;
+    }
+    .breadcrumb-bar::-webkit-scrollbar { display: none; }
+    .breadcrumb-bar a { color: #234f86; text-underline-offset: .17em; }
+    .breadcrumb-bar a:hover { color: #102f58; }
+    .breadcrumb-bar a:focus-visible { outline: 2px solid #234f86; outline-offset: 2px; }
+
+    /* Curtains wipe transition (vanilla, JS-only). Without JS the overlay
+       stays hidden and navigation is plain. Transform-only panels
+       (composited); the curtain sits above the breadcrumb bar. */
+    .wipe { position: fixed; inset: 0; z-index: 200; display: flex; pointer-events: none; visibility: hidden; transition: visibility 0s linear 480ms; }
+    .wipe-panel { flex: 1; background: #111; transform: translateY(-120%) skewY(12deg); transition: transform 350ms ease; height: calc(100% + 14.2vw); margin-top: -7.1vw; }
+    .wipe-panel:nth-child(2) { transition-delay: 60ms; }
+    .wipe-panel:nth-child(3) { transition-delay: 120ms; }
+    .wipe.cover { visibility: visible; transition: none; }
+    .wipe.cover .wipe-panel { transform: translateY(0) skewY(12deg); }
+    html.wipe-in .wipe { visibility: visible; }
+    html.wipe-in .wipe-panel { transform: translateY(0) skewY(12deg); }
+    @media (prefers-reduced-motion: reduce) {
+      .wipe-panel { transition: none; }
+    }
+    .breadcrumb-bar{background:#fafafa}
 </style>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5LXCBNQ3');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BRBDZ471ZV"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-BRBDZ471ZV');
+  </script>
+<script>
+    // Wipe arrival: if the previous page set the flag, start covered; the
+    // main script at the end of <body> lifts the curtain once ready.
+    // The flag is consumed on every load; reduced motion skips the cover.
+    try {
+      if (sessionStorage.getItem("bm-wipe") === "1") {
+        sessionStorage.removeItem("bm-wipe");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("wipe-in");
+        }
+      }
+    } catch (e) { /* storage unavailable — plain load, no wipe */ }
+  </script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LXCBNQ3"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+<div class="wipe" aria-hidden="true"><div class="wipe-panel"></div><div class="wipe-panel"></div><div class="wipe-panel"></div></div>
+<nav class="breadcrumb-bar" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Finance</span><span aria-hidden="true">/</span><span aria-current="page">FDIC Insurance Limits</span></nav>
 <main>
 <header class="hero">
 <div><p class="eyebrow">U.S. Banking History</p><h1>History of FDIC Insurance Limits</h1><p class="subtitle">From the first $2,500 guarantee in 1934 to today’s $250,000 standard.</p></div>
@@ -59,6 +149,58 @@ section{margin-top:2.45rem;scroll-margin-top:1rem}.period{display:block;margin-b
 <li><a href="https://www.govinfo.gov/content/pkg/STATUTE-88/pdf/STATUTE-88-Pg1500.pdf">Public Law 93-495</a> (signed October 28, 1974).</li>
 <li><a href="https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance">FDIC guide to deposit insurance</a> (what counts as a deposit and how ownership affects coverage).</li>
 </ul><p class="credit">This timeline focuses on the standard limit and selected exceptions. Visual inspiration: the American Deposit Management Co. infographic.</p></section>
+<p class="site-foot">&copy; 2026 &middot; <a href="/">Home</a></p>
 </main>
+<script>
+    // Curtains wipe transition (vanilla). Intercepts only plain left-clicks
+    // on same-origin links: no modifiers, no middle-click, no target=_blank,
+    // no anchor-only or download links. Reduced motion: instant navigation.
+    (function () {
+      var wipe = document.querySelector(".wipe");
+      if (!wipe) return;
+
+      function reveal() {
+        document.documentElement.classList.remove("wipe-in");
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { requestAnimationFrame(reveal); });
+      } else {
+        requestAnimationFrame(reveal);
+      }
+      // bfcache restore: a page left covered must come back uncovered.
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) {
+          wipe.classList.remove("cover");
+          document.documentElement.classList.remove("wipe-in");
+        }
+      });
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      document.addEventListener("click", function (event) {
+        if (event.defaultPrevented || event.button !== 0
+            || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (wipe.classList.contains("cover")) return;
+        var a = event.target && event.target.closest ? event.target.closest("a") : null;
+        if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+        var href = a.getAttribute("href");
+        if (!href || href.charAt(0) === "#") return;
+        var url;
+        try { url = new URL(href, location.href); } catch (err) { return; }
+        if (url.origin !== location.origin) return;
+        if (url.pathname === location.pathname && url.search === location.search) return;
+        event.preventDefault();
+        try { sessionStorage.setItem("bm-wipe", "1"); } catch (err) {}
+        var done = false;
+        function go() { if (!done) { done = true; location.href = url.href; } }
+        var fallback = setTimeout(go, 600);
+        var last = wipe.children[wipe.children.length - 1];
+        if (last) {
+          last.addEventListener("transitionend", function () { clearTimeout(fallback); go(); }, { once: true });
+        }
+        wipe.classList.add("cover");
+      });
+    })();
+  </script>
 </body>
 </html>
