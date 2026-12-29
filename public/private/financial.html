@@ -224,9 +224,15 @@ function render(){
   drawTable();
 }
 function parseOption(sym){
-  const s=(sym||"").toUpperCase().replace(/^[-+]/,"").replace(/\s+/g,"");
-  const m=s.match(/^([A-Z][A-Z.]{0,5})(\d{6})([CP])(\d{5,8})$/);
-  return m?{underlying:m[1],kind:m[3]==="C"?"Call":"Put"}:null;
+  const raw=(sym||"").toUpperCase().trim().replace(/^[-+]/,"");
+  if(EMBEDDED_CLASS.symbols[raw]) return null;
+  const s=raw.replace(/[\s_\/-]+/g,"");
+  let m=s.match(/^([A-Z][A-Z.]{0,5})(\d{6})(CALL|PUT|C|P)(\d{1,8}(?:\.\d+)?)$/);
+  if(!m) m=s.match(/^([A-Z][A-Z.]{0,5})(\d{6})(\d{1,8}(?:\.\d+)?)(CALL|PUT|C|P)$/);
+  if(!m) return null;
+  const underlying=m[1], kind=(m[3]==="C"||m[3]==="CALL"||m[4]==="C"||m[4]==="CALL")?"Call":"Put";
+  if(!EMBEDDED_CLASS.symbols[underlying]&&!classifications[underlying]) return null;
+  return {underlying:underlying,kind:kind};
 }
 function classifyRow(r,lastPrice){
   const sym=(r.symbol||"").toUpperCase(), opt=parseOption(sym);
