@@ -75,6 +75,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       padding: 0.85rem 1.6rem;
       cursor: pointer;
     }
+    .launcher-trigger.ai-link { text-decoration: none; }
     .launcher-trigger:hover { border-color: #bbb; }
     .launcher-trigger:focus-visible { outline: 2px solid #222; outline-offset: 2px; }
     .launcher-icon {
@@ -188,6 +189,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="launcher" id="retirement-launcher"></div>
       <div class="launcher" id="technical-launcher"></div>
       <div class="launcher" id="food-launcher"></div>
+      <div class="launcher"><a class="launcher-trigger ai-link" href="/ai/">Hobby &#8594; AI <span aria-hidden="true">&#8599;</span></a></div>
     </div>
     <p style="margin-top:2rem;font-size:0.8rem;color:#aaa">&copy; 2026</p>
   </main>
@@ -199,8 +201,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // One builder serves all groups; each keeps its own open state.
     const FINANCE_LINKS = [
       { label: "Candlestick Patterns & MACD Signals", href: "/finance/stocks/chart_pattern.html" },
+      { label: "Visual Vocabulary: Which Chart to Use", href: "/finance/stocks/visual_vocabulary.html" },
       { label: "S&P 500 Returns After Major World Events", href: "/finance/stocks/market_recovery.html" },
+      { label: "S&P 500 Large Down Days", href: "/finance/stocks/sp500_large_down_days.html" },
       { label: "The Tax Control Triangle", href: "/finance/stocks/tax_control_triangle.html" },
+      { label: "History of FDIC Insurance Limits", href: "/finance/fdic_insurance_limits.html" },
+      { label: "Car Maintenance Costs", href: "/automotive/maintenance_costs.html" },
       { label: "SSN Protection: 7 Free Locks", href: "/security/ssn_locks.html" }
     ];
 
@@ -211,11 +217,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const TECHNICAL_LINKS = [
       { label: "iPhone Tips", href: "/technical/iphone_tips.html" },
       { label: "Mac Tips", href: "/technical/mac_tips.html" },
-      { label: "WhatsApp Tips", href: "/technical/whatsapp_tips.html" }
+      { label: "WhatsApp Tips", href: "/technical/whatsapp_tips.html" },
+      { label: "Root Cause Analysis Tools", href: "/technical/root_cause_analysis.html" }
     ];
 
     const FOOD_LINKS = [
-      { label: "Lettuce Restaurants", href: "/maps/lettuce.html" }
+      { label: "Lettuce Restaurants", href: "/maps/lettuce.html" },
+      { label: "Tea & Juice Recipes", href: "/food/tea_and_juices.html" }
     ];
 
     function buildLauncher(containerId, menuId, triggerText, links) {
