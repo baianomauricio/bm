@@ -32,6 +32,13 @@ th button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;pad
 #colpanel label{display:block;padding:3px 0;cursor:pointer;white-space:nowrap}
 .controls button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
 .controls button:disabled{opacity:.45;cursor:default}
+#posstrip-wrap{display:flex;align-items:stretch;gap:8px;margin:14px 0}
+#posstrip{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:0;overflow-x:auto;flex:1;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.poscard{padding:10px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:210px}
+.poscard .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.poscard .val{font-size:17px;font-weight:650}
+.poscard .sub{color:var(--mut);font-size:12.5px}
+#posstrip-wrap>button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:0 12px;cursor:pointer;font-size:18px}
 .pill{border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-size:12px}.pill.buy{color:var(--good);border-color:var(--good)}.pill.sell{color:var(--bad);border-color:var(--bad)}
 .note{color:var(--mut);font-size:13px}
 
@@ -72,6 +79,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
   <div style="overflow:auto;max-height:70vh"><table><thead><tr id="headrow"></tr></thead><tbody id="rows"></tbody></table></div>
   <p class="note" id="empty" hidden>No rows match the current filters.</p>
   <div id="poswrap" hidden>
+    <div id="posstrip-wrap"><button type="button" id="strip-prev" aria-label="Scroll positions left">‹</button><div id="posstrip" aria-label="Positions summary"></div><button type="button" id="strip-next" aria-label="Scroll positions right">›</button></div>
     <p class="note" id="pos-note"></p>
     <div style="overflow:auto;max-height:70vh"><table><thead><tr id="poshead"></tr></thead><tbody id="posrows"></tbody></table></div>
     <p class="note" id="pos-empty" hidden>No positions derived yet — load transactions or a positions snapshot CSV.</p>
@@ -121,7 +129,7 @@ function armIdle(){ if(idleTimer)clearTimeout(idleTimer); idleTimer=setTimeout(l
 function lock(){
   try{sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("fin-cols");}catch(e){}
   allRows=[]; seen=new Set(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; view="transactions"; classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
-  $("rows").replaceChildren(); $("posrows").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
+  $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
   $("sugg").replaceChildren(); $("sugg").hidden=true; for(const id of["type","year","broker"]){const s=$(id);s.textContent="";s.appendChild(new Option("All "+id+"s",""));} $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
   visibleCols=new Set(COLUMNS.map(c=>c.id)); sortId=null; page=0; $("colpanel").hidden=true;
   $("app").hidden=true;
@@ -389,6 +397,21 @@ function drawPositions(){
     tbody.appendChild(tr);
   }
   $("pos-empty").hidden=positions.length>0;
+  const strip=$("posstrip"); strip.textContent="";
+  for(const p of positions){
+    const card=el("div","poscard","");
+    const name=(p.row&&(p.row.description||p.row.name))||p.symbol;
+    card.appendChild(el("div","nm",name));
+    const chip=el("span","pill",p.symbol); card.appendChild(chip);
+    card.appendChild(el("div","val",p.mv===null||p.mv===undefined?"—":money(p.mv)));
+    const shares=p.symbol==="CASH"?"cash":(Math.round(p.qty*10000)/10000)+" shares";
+    let sub=shares;
+    if(p.gain!==null&&p.basis)sub+=" · "+(p.gain>=0?"+":"")+Math.round(p.gain/Math.abs(p.basis)*1000)/10+"%";
+    const subEl=el("div","sub",sub);
+    if(p.gain!==null&&p.basis)subEl.style.color=p.gain>=0?"var(--good)":"var(--bad)";
+    card.appendChild(subEl);
+    strip.appendChild(card);
+  }
   const piesEl=$("pies"); piesEl.replaceChildren();
   const held=positions.filter(p=>p.symbol!=="CASH"&&p.mv);
   const mkPie=(title,key,order)=>{
@@ -503,6 +526,8 @@ for(const id of["q","type","year","broker"])$(id).addEventListener("input",()=>{
 $("pagesize").addEventListener("change",()=>{page=0;drawTable();});
 $("view-tx").onclick=()=>setView("transactions");
 $("view-pos").onclick=()=>setView("positions");
+$("strip-prev").onclick=()=>$("posstrip").scrollBy({left:-460,behavior:"smooth"});
+$("strip-next").onclick=()=>$("posstrip").scrollBy({left:460,behavior:"smooth"});
 $("prevpage").onclick=()=>{page--;drawTable();};
 $("nextpage").onclick=()=>{page++;drawTable();};
 $("colbtn").onclick=()=>{const p=$("colpanel"); const open=p.hidden;
