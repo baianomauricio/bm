@@ -18,6 +18,8 @@ main{padding:16px clamp(16px,4vw,64px) 40px;width:100%}
 .card .k{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 .card .v{font-size:22px;font-weight:650;margin-top:4px}
 .bar-row{display:grid;grid-template-columns:74px 1fr 110px;gap:10px;align-items:center;margin:5px 0;font-size:13px}
+#settings{position:fixed;top:0;right:0;height:100dvh;width:min(360px,100vw);background:var(--card);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.12);padding:20px;overflow-y:auto;z-index:20;box-sizing:border-box}
+#settings-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:19}
 .charts{display:flex;gap:40px;flex-wrap:wrap}.charts>div{flex:1 1 420px;min-width:0}
 .bar .dep{background:var(--good)}.bar .wd{background:var(--bad)}
 .bar{height:14px;background:var(--card);border-radius:4px;overflow:hidden;display:flex}
@@ -63,8 +65,10 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
 <div id="gate" hidden><form id="gate-form" autocomplete="off"><label for="passphrase">Passphrase</label><input type="password" id="passphrase" autocomplete="current-password" autocapitalize="none" spellcheck="false"><button type="submit" id="unlock">Unlock</button><p class="error" id="error" role="alert"></p></form></div><div id="fin" hidden>
 <header><span class="actions"><button type="button" id="back">← Private home</button> <button type="button" id="settings-btn" aria-expanded="false" aria-controls="settings">Settings</button> <button type="button" id="lock">Lock</button></span><h1>Financial Dashboard</h1><sub id="payload-note"></sub><br><sub>Local only — files never leave this machine. Drop one or more confirmations CSVs; adding more appends and dedups on order+reference.</sub></header>
 <main>
-<section id="settings" hidden>
-  <h3>Settings</h3>
+<div id="settings-overlay" hidden></div>
+<section id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <p style="text-align:right;margin:0"><button type="button" id="settings-close" aria-label="Close settings">✕</button></p>
+  <h3 id="settings-title">Settings</h3>
   <p class="note">Load your local files — transactions, positions, lot-relief, logos. Files are read in your browser only, never uploaded.</p>
   <p class="note" id="settings-source"></p>
   <div id="drop">Drop CSV file(s) + logos.json here, or click to choose<input type="file" id="file" accept=".csv,.json" multiple hidden></div>
@@ -167,7 +171,7 @@ let idleTimer=null;
 function armIdle(){ if(idleTimer)clearTimeout(idleTimer); const v=parseInt(prefs.idle,10);idleTimer=setTimeout(lock,([5,15,30].includes(v)?v:5)*60*1000); }
 function lock(){
   try{sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("fin-cols");}catch(e){}
-  allRows=[]; seen=new Set(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; $("settings").hidden=true; $("settings-btn").setAttribute("aria-expanded","false"); showPos=true; showTx=true; try{sessionStorage.removeItem("fin-sections");sessionStorage.removeItem("fin-prefs");}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
+  allRows=[]; seen=new Set(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; $("settings").hidden=true; $("settings-overlay").hidden=true; $("settings-btn").setAttribute("aria-expanded","false"); showPos=true; showTx=true; try{sessionStorage.removeItem("fin-sections");sessionStorage.removeItem("fin-prefs");}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
   $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("flows").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
   $("sugg").replaceChildren(); $("sugg").hidden=true; for(const id of["type","year","broker"]){const s=$(id);s.textContent="";s.appendChild(new Option("All "+id+"s",""));} $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
   visibleCols=new Set(COLUMNS.map(c=>c.id)); sortId=null; page=0; $("colpanel").hidden=true;
@@ -627,8 +631,23 @@ for(const k of["density","pagesize","sections","piebasis","currency","year","fif
 applyPrefs();
 if(prefs.sections!=="both"&&!sessionStorage.getItem("fin-sections")){
   showPos=prefs.sections!=="tx";showTx=prefs.sections!=="pos";}
-$("settings-btn").onclick=()=>{const s=$("settings");s.hidden=!s.hidden;
-  $("settings-btn").setAttribute("aria-expanded",String(!s.hidden));};
+function openSettings(){$("settings").hidden=false;$("settings-overlay").hidden=false;
+  $("settings-btn").setAttribute("aria-expanded","true");$("settings-close").focus();}
+function closeSettings(){$("settings").hidden=true;$("settings-overlay").hidden=true;
+  $("settings-btn").setAttribute("aria-expanded","false");$("settings-btn").focus();}
+$("settings-btn").onclick=openSettings;
+$("settings-close").onclick=closeSettings;
+$("settings-overlay").onclick=closeSettings;
+document.addEventListener("keydown",e=>{
+  if($("settings").hidden)return;
+  if(e.key==="Escape")closeSettings();
+  if(e.key==="Tab"){
+    const els=[...$("settings").querySelectorAll("button,select,input,[tabindex]")].filter(x=>!x.disabled&&x.offsetParent!==null);
+    if(!els.length)return;
+    const first=els[0],last=els[els.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }});
 $("clear-loaded").onclick=async()=>{allRows=[];seen=new Set();snapshotRows=[];snapshotAsOf="";
   lotOverrides=[];logos={};render();await loadEmbedded();};
 $("drop").onclick=()=>$("file").click();
