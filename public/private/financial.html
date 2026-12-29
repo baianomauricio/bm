@@ -18,6 +18,8 @@ main{padding:16px clamp(16px,4vw,64px) 40px;width:100%}
 .card .k{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 .card .v{font-size:22px;font-weight:650;margin-top:4px}
 .bar-row{display:grid;grid-template-columns:74px 1fr 110px;gap:10px;align-items:center;margin:5px 0;font-size:13px}
+.charts{display:flex;gap:40px;flex-wrap:wrap}.charts>div{flex:1 1 420px;min-width:0}
+.bar .dep{background:var(--good)}.bar .wd{background:var(--bad)}
 .bar{height:14px;background:var(--card);border-radius:4px;overflow:hidden;display:flex}
 .bar .b{background:var(--good)}.bar .s{background:var(--bad)}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
@@ -67,9 +69,14 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
     <span class="note" id="pos-asof"></span>
   </div>
   <div class="cards" id="cards"></div><p class="note" id="style-agg"></p><div id="pies" style="display:flex;gap:32px;flex-wrap:wrap"></div>
-  <h3>Principal by month <span class="note">(green buys · red sells)</span></h3>
+  <div class="charts">
+  <div><h3>Principal by month <span class="note">(green buys · red sells)</span></h3>
   <p class="note">Buy principal (green) and sell principal (red) per month — trading activity, not deposits, withdrawals, or gains.</p>
-  <div id="months"></div>
+  <div id="months"></div></div>
+  <div><h3>Deposits vs Withdrawals by month</h3>
+  <p class="note">Money you put in vs. took out each month — deposits minus withdrawals, excluding market gains and losses.</p>
+  <div id="flows"></div><p class="note" id="flows-empty" hidden>No deposit or withdrawal rows in the current filter.</p></div>
+  </div>
   <div class="controls">
     <span class="qwrap"><input id="q" placeholder="Search symbol / type / source…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg"><div id="sugg" role="listbox" hidden></div></span>
     <select id="broker"><option value="">All brokers</option></select>
@@ -134,7 +141,7 @@ function armIdle(){ if(idleTimer)clearTimeout(idleTimer); idleTimer=setTimeout(l
 function lock(){
   try{sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("fin-cols");}catch(e){}
   allRows=[]; seen=new Set(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; view="transactions"; classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
-  $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
+  $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("flows").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
   $("sugg").replaceChildren(); $("sugg").hidden=true; for(const id of["type","year","broker"]){const s=$(id);s.textContent="";s.appendChild(new Option("All "+id+"s",""));} $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
   visibleCols=new Set(COLUMNS.map(c=>c.id)); sortId=null; page=0; $("colpanel").hidden=true;
   $("app").hidden=true;
@@ -200,6 +207,7 @@ function normType(r){
   const t=(r.transaction_type||"").toLowerCase();
   if(/bought|purchased|buy/.test(t))return"BUY";
   if(/sold|sell/.test(t))return"SELL";
+  if(/withdraw/.test(t))return"WITHDRAWAL";
   if(/check|deposit/.test(t))return"DEPOSIT";
   if(/dividend/.test(t))return"DIVIDEND";
   if(/fee/.test(t))return"FEE";
@@ -231,6 +239,44 @@ async function addFiles(files){
   allRows.sort((a,b)=>(a.trade_date||"").localeCompare(b.trade_date||""));
   render();
 }
+function drawCharts(){
+  const broker=$("broker").value, year=$("year").value;
+  const rows=allRows.filter(r=>(!broker||(r.broker||"")===broker)&&(!year||(r.trade_date||"").startsWith(year)));
+  const months={};
+  for(const r of rows){const m=(r.trade_date||"").slice(0,7); if(!m)continue;
+    months[m]=months[m]||{b:0,s:0,dep:0,wd:0};
+    const amt=Math.abs(num(r.principal_amount)??num(r.settlement_amount)??0);
+    if(r._type==="BUY")months[m].b+=num(r.principal_amount)??0;
+    if(r._type==="SELL")months[m].s+=num(r.principal_amount)??0;
+    if(r._type==="DEPOSIT")months[m].dep+=amt;
+    if(/WITHDRAW/.test(r._type))months[m].wd+=amt;}
+  const entries=Object.entries(months).sort();
+  const max=Math.max(1,...entries.map(([,v])=>v.b+v.s));
+  const monthsEl=$("months"); monthsEl.textContent="";
+  for(const [m,v] of entries){
+    const row=el("div","bar-row"); row.appendChild(el("span","",m));
+    const bar=el("div","bar");
+    const bb=el("div","b"); bb.style.width=(v.b/max*100)+"%";
+    const sb=el("div","s"); sb.style.width=(v.s/max*100)+"%";
+    bar.appendChild(bb); bar.appendChild(sb); row.appendChild(bar);
+    row.appendChild(el("span","",money(v.b+v.s))); monthsEl.appendChild(row);
+  }
+  const flowEntries=entries.filter(([,v])=>v.dep||v.wd);
+  const fmax=Math.max(1,...flowEntries.map(([,v])=>Math.max(v.dep,v.wd)));
+  const flowsEl=$("flows"); flowsEl.textContent="";
+  for(const [m,v] of flowEntries){
+    const row=el("div","bar-row"); row.appendChild(el("span","",m));
+    const bar=el("div","bar"); bar.style.background="transparent";
+    const dep=el("div","dep"); dep.style.width=(v.dep/fmax*50)+"%"; dep.style.marginLeft=(50-v.dep/fmax*50)+"%";
+    const wd=el("div","wd"); wd.style.width=(v.wd/fmax*50)+"%";
+    bar.appendChild(dep); bar.appendChild(wd); row.appendChild(bar);
+    const net=v.dep-v.wd;
+    const lab=el("span","",(net>=0?"+":"−")+money(Math.abs(net))+" net");
+    lab.style.color=net>=0?"var(--good)":"var(--bad)";
+    row.appendChild(lab); flowsEl.appendChild(row);
+  }
+  $("flows-empty").hidden=flowEntries.length>0;
+}
 function render(){
   $("app").hidden=false;
   const sum=(rows,col)=>rows.reduce((s,r)=>s+(num(r[col])??0),0);
@@ -242,21 +288,7 @@ function render(){
     ["Range",(allRows[0]?.trade_date||"—")+" → "+(allRows[allRows.length-1]?.trade_date||"—")]];
   const cardsEl=$("cards"); cardsEl.textContent="";
   for(const [k,v] of cards){const c=el("div","card");c.appendChild(el("div","k",k));c.appendChild(el("div","v",v));cardsEl.appendChild(c);}
-  const months={};
-  for(const r of allRows){const m=(r.trade_date||"").slice(0,7); if(!m)continue;
-    months[m]=months[m]||{b:0,s:0};
-    if(r._type==="BUY")months[m].b+=num(r.principal_amount)??0;
-    if(r._type==="SELL")months[m].s+=num(r.principal_amount)??0;}
-  const max=Math.max(1,...Object.values(months).map(m=>m.b+m.s));
-  const monthsEl=$("months"); monthsEl.textContent="";
-  for(const [m,v] of Object.entries(months).sort()){
-    const row=el("div","bar-row"); row.appendChild(el("span","",m));
-    const bar=el("div","bar");
-    const bb=el("div","b"); bb.style.width=(v.b/max*100)+"%";
-    const sb=el("div","s"); sb.style.width=(v.s/max*100)+"%";
-    bar.appendChild(bb); bar.appendChild(sb); row.appendChild(bar);
-    row.appendChild(el("span","",money(v.b+v.s))); monthsEl.appendChild(row);
-  }
+  drawCharts();
   const fill=(id,label,vals)=>{const s=$(id),cur=s.value;s.textContent="";s.appendChild(new Option(label,""));
     for(const v of vals)s.appendChild(new Option(v,v)); if(vals.includes(cur))s.value=cur;};
   fill("type","All types",[...new Set(allRows.map(r=>r._type))].sort());
@@ -547,7 +579,7 @@ $("file").onchange=e=>addFiles(e.target.files);
 for(const ev of["dragover","dragleave","drop"])$("drop").addEventListener(ev,e=>{e.preventDefault();
   $("drop").classList.toggle("over",ev==="dragover");
   if(ev==="drop")addFiles(e.dataTransfer.files);});
-for(const id of["q","type","year","broker"])$(id).addEventListener("input",()=>{page=0;if(view==="positions")drawPositions();else drawTable();});
+for(const id of["q","type","year","broker"])$(id).addEventListener("input",()=>{page=0;drawCharts();if(view==="positions")drawPositions();else drawTable();});
 $("pagesize").addEventListener("change",()=>{page=0;drawTable();});
 $("view-tx").onclick=()=>setView("transactions");
 $("view-pos").onclick=()=>setView("positions");
