@@ -237,6 +237,11 @@ function parseOption(sym){
 }
 function classifyRow(r,lastPrice){
   const sym=(r.symbol||"").toUpperCase(), opt=parseOption(sym);
+  if(r.style||r.size||r.sector||r.industry){
+    const size=r.size||"—", style=r.style||"—";
+    return {c:{label:(size!=="—"&&style!=="—")?size+" "+style:"—",
+      sector:r.sector||"—",industry:r.industry||"—",size:size,style:style},opt:opt};
+  }
   if(opt) return {c:classify(opt.underlying,lastPrice[opt.underlying]),opt:opt};
   return {c:classify(sym,lastPrice[sym]),opt:null};
 }
