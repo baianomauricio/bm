@@ -36,6 +36,7 @@ td.num,th.num{text-align:right}.flag{color:var(--warn);font-weight:700}
 #gate .error{color:var(--bad)}
 header .actions{float:right}
 header .actions button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.qwrap{position:relative;display:inline-block}#sugg{position:absolute;left:0;top:100%;z-index:5;background:#fff;border:1px solid #ccc;border-radius:8px;min-width:100%;box-shadow:0 4px 16px rgba(0,0,0,.12);overflow:hidden}#sugg div{padding:6px 10px;cursor:pointer;white-space:nowrap}#sugg div[aria-selected="true"]{background:#e8f0fe}
 </style>
 </head>
 <body>
@@ -48,7 +49,8 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
   <h3>Principal by month <span class="note">(blue buys · green sells)</span></h3>
   <div id="months"></div>
   <div class="controls">
-    <input id="q" placeholder="Search symbol / type / source…">
+    <span class="qwrap"><input id="q" placeholder="Search symbol / type / source…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg"><div id="sugg" role="listbox" hidden></div></span>
+    <select id="broker"><option value="">All brokers</option></select>
     <select id="type"><option value="">All types</option></select>
     <select id="year"><option value="">All years</option></select>
     <span class="note" id="count"></span>
@@ -101,7 +103,7 @@ function lock(){
   try{sessionStorage.removeItem(SESSION_KEY);}catch(e){}
   allRows=[]; seen=new Set(); sessionKeyBytes=null;
   $("rows").replaceChildren(); $("cards").replaceChildren(); $("months").replaceChildren();
-  $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
+  $("sugg").replaceChildren(); $("sugg").hidden=true; for(const id of["type","year","broker"]){const s=$(id);s.textContent="";s.appendChild(new Option("All "+id+"s",""));} $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
   $("app").hidden=true;
   $("fin").hidden=true; $("gate").hidden=false;
   $("passphrase").value=""; $("passphrase").focus();
@@ -202,16 +204,16 @@ function render(){
     bar.appendChild(bb); bar.appendChild(sb); row.appendChild(bar);
     row.appendChild(el("span","",money(v.b+v.s))); monthsEl.appendChild(row);
   }
-  const types=[...new Set(allRows.map(r=>r._type))].sort(),years=[...new Set(allRows.map(r=>(r.trade_date||"").slice(0,4)))].sort();
-  const typeEl=$("type"); typeEl.textContent=""; typeEl.appendChild(new Option("All types",""));
-  for(const t of types) typeEl.appendChild(new Option(t,t));
-  const yearEl=$("year"); yearEl.textContent=""; yearEl.appendChild(new Option("All years",""));
-  for(const y of years) yearEl.appendChild(new Option(y,y));
+  const fill=(id,label,vals)=>{const s=$(id),cur=s.value;s.textContent="";s.appendChild(new Option(label,""));
+    for(const v of vals)s.appendChild(new Option(v,v)); if(vals.includes(cur))s.value=cur;};
+  fill("type","All types",[...new Set(allRows.map(r=>r._type))].sort());
+  fill("year","All years",[...new Set(allRows.map(r=>(r.trade_date||"").slice(0,4)))].filter(Boolean).sort());
+  fill("broker","All brokers",[...new Set(allRows.map(r=>r.broker||""))].filter(Boolean).sort());
   drawTable();
 }
 function drawTable(){
-  const q=$("q").value.toLowerCase(),t=$("type").value,y=$("year").value;
-  const rows=allRows.filter(r=>(!t||r._type===t)&&(!y||(r.trade_date||"").startsWith(y))&&
+  const q=$("q").value.toLowerCase(),t=$("type").value,y=$("year").value,b=$("broker").value;
+  const rows=allRows.filter(r=>(!t||r._type===t)&&(!y||(r.trade_date||"").startsWith(y))&&(!b||(r.broker||"")===b)&&
     (!q||JSON.stringify(r).toLowerCase().includes(q)));
   $("count").textContent=rows.length+" shown";
   const fmt=v=>{const n=num(v);return n===null?"—":money(n);};
@@ -237,7 +239,30 @@ $("file").onchange=e=>addFiles(e.target.files);
 for(const ev of["dragover","dragleave","drop"])$("drop").addEventListener(ev,e=>{e.preventDefault();
   $("drop").classList.toggle("over",ev==="dragover");
   if(ev==="drop")addFiles(e.dataTransfer.files);});
-for(const id of["q","type","year"])$(id).addEventListener("input",drawTable);
+for(const id of["q","type","year","broker"])$(id).addEventListener("input",drawTable);
+let suggItems=[],suggSel=-1;
+function hideSugg(){$("sugg").hidden=true;$("q").setAttribute("aria-expanded","false");suggItems=[];suggSel=-1;}
+function showSugg(){
+  const q=$("q").value.trim().toLowerCase(); if(!q){hideSugg();return;}
+  const pool=[...new Set([...allRows.map(r=>r.symbol||""),...allRows.map(r=>r._type||"")])].filter(Boolean);
+  suggItems=pool.filter(v=>v.toLowerCase().includes(q)&&v.toLowerCase()!==q).sort().slice(0,8);
+  if(!suggItems.length){hideSugg();return;}
+  const box=$("sugg"); box.textContent=""; suggSel=-1;
+  suggItems.forEach((v,i)=>{const d=el("div","",v); d.setAttribute("role","option"); d.setAttribute("aria-selected","false");
+    d.onmousedown=e=>{e.preventDefault();$("q").value=v;hideSugg();drawTable();}; box.appendChild(d);});
+  box.hidden=false; $("q").setAttribute("aria-expanded","true");
+}
+function moveSugg(d){ if(!suggItems.length)return;
+  suggSel=(suggSel+d+suggItems.length)%suggItems.length;
+  [...$("sugg").children].forEach((c,i)=>c.setAttribute("aria-selected",String(i===suggSel))); }
+$("q").addEventListener("input",showSugg);
+$("q").addEventListener("keydown",e=>{
+  if(e.key==="ArrowDown"){e.preventDefault();moveSugg(1);}
+  else if(e.key==="ArrowUp"){e.preventDefault();moveSugg(-1);}
+  else if(e.key==="Enter"&&suggSel>=0){e.preventDefault();$("q").value=suggItems[suggSel];hideSugg();drawTable();}
+  else if(e.key==="Escape")hideSugg();
+});
+$("q").addEventListener("blur",()=>setTimeout(hideSugg,150));
 </script>
 </body>
 </html>
