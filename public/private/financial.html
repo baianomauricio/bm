@@ -77,6 +77,8 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
   <p class="note">Money you put in vs. took out each month — deposits minus withdrawals, excluding market gains and losses.</p>
   <div id="flows"></div><p class="note" id="flows-empty" hidden>No deposit or withdrawal rows in the current filter.</p></div>
   </div>
+  <h3 id="table-title">Transactions</h3>
+  <p class="note" id="table-desc">Every recorded transaction for the selected broker, type, and year.</p>
   <div class="controls">
     <span class="qwrap"><input id="q" placeholder="Search symbol / type / source…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg"><div id="sugg" role="listbox" hidden></div></span>
     <select id="broker"><option value="">All brokers</option></select>
@@ -318,9 +320,9 @@ function classifyRow(r,lastPrice){
   return {c:classify(sym,lastPrice[sym]),opt:null};
 }
 const PIE_COLORS={Growth:"#3fb97f",Value:"#4da3ff",Blend:"#e0a83e",Unknown:"#5a6b7a",Large:"#4da3ff",Mid:"#3fb97f",Small:"#e0a83e","Information Technology":"#4da3ff","Health Care":"#3fb97f",Financials:"#e0a83e","Consumer Discretionary":"#e5604d","Consumer Staples":"#9b7ede",Energy:"#d97b29",Industrials:"#5a9e8f",Materials:"#b56576","Real Estate":"#6c8ebf",Utilities:"#8a9a5b","Communication Services":"#c65d8f","ETF/Index":"#7a8a99"};
-function pie(title,rows,keyOf,order){
+function pie(title,rows,keyOf,order,desc){
   const tot=rows.reduce((s,r)=>s+Math.abs(num(r.principal_amount)??0),0);
-  const wrap=el("div",""); wrap.appendChild(el("h4","",title));
+  const wrap=el("div",""); wrap.appendChild(el("h4","",title)); if(desc)wrap.appendChild(el("p","note",desc));
   if(!tot){wrap.appendChild(el("p","note","No principal shown"));return wrap;}
   const m={}; for(const r of rows){const k=keyOf(r); m[k]=(m[k]||0)+Math.abs(num(r.principal_amount)??0);}
   const NS="http://www.w3.org/2000/svg", svg=document.createElementNS(NS,"svg");
@@ -471,19 +473,21 @@ function drawPositions(){
   }
   const piesEl=$("pies"); piesEl.replaceChildren();
   const held=positions.filter(p=>p.symbol!=="CASH"&&p.mv);
-  const mkPie=(title,key,order)=>{
+  const mkPie=(title,key,order,desc)=>{
     const rows=held.map(p=>({principal_amount:String(Math.abs(p.mv)),_c:p}));
-    piesEl.appendChild(pie(title,rows,r=>{const v=r._c[key];return v&&v!=="—"?v:"Unknown";},order));};
-  mkPie("Style exposure (holdings)","style",["Growth","Value","Blend","Unknown"]);
-  mkPie("Size exposure (holdings)","size",["Large","Mid","Small","Unknown"]);
+    piesEl.appendChild(pie(title,rows,r=>{const v=r._c[key];return v&&v!=="—"?v:"Unknown";},order,desc));};
+  mkPie("Style mix","style",["Growth","Value","Blend","Unknown"],"Holdings by investment style (value/growth), derived from EDGAR data; Unknown means unclassified, never guessed.");
+  mkPie("Size mix","size",["Large","Mid","Small","Unknown"],"Holdings by company size: Large ≥$10B, Mid $2–10B, Small <$2B market cap.");
   const secTot={}; for(const p of held){const k=p.sector&&p.sector!=="—"?p.sector:"Unknown";secTot[k]=(secTot[k]||0)+Math.abs(p.mv);}
-  mkPie("Sector exposure (holdings)","sector",Object.keys(secTot).sort((a,b)=>secTot[b]-secTot[a]));
+  mkPie("Sector mix","sector",Object.keys(secTot).sort((a,b)=>secTot[b]-secTot[a]),"Holdings by sector, from EDGAR SIC codes.");
 }
 function setView(v){
   view=v;
   $("view-tx").setAttribute("aria-selected",String(v==="transactions"));
   $("view-pos").setAttribute("aria-selected",String(v==="positions"));
   $("poswrap").hidden=v!=="positions";
+  $("table-title").textContent=v==="positions"?"Positions":"Transactions";
+  $("table-desc").textContent=v==="positions"?"Derived from your transactions, reconciled against statement snapshots; Δ flags differences.":"Every recorded transaction for the selected broker, type, and year.";
   document.querySelector("main table").closest("div").hidden=v==="positions";
   if(v==="positions")drawPositions(); else {$("pies").replaceChildren();$("pos-asof").textContent="";drawTable();}
 }
