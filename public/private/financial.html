@@ -7,10 +7,10 @@
 <meta name="referrer" content="no-referrer" />
 <title>Private</title>
 <style>
-:root{--bg:#0f1419;--card:#1a222c;--ink:#e8eef4;--mut:#93a5b5;--acc:#4da3ff;--good:#3fb97f;--bad:#e5604d;--warn:#e0a83e;--line:#2a3644}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{padding:20px 28px 8px}h1{font-size:22px;margin:0}sub{color:var(--mut)}
-main{padding:16px 28px 40px;max-width:1200px;margin:auto}
+:root{--bg:#fafafa;--card:#fff;--ink:#222;--mut:#777;--acc:#222;--good:#188038;--bad:#b3261e;--warn:#b06000;--line:#ddd}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:40px clamp(16px,4vw,64px) 8px}h1{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:300;letter-spacing:.15em;margin:0}sub{color:var(--mut)}
+main{padding:16px clamp(16px,4vw,64px) 40px;width:100%}
 #drop{border:2px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mut);cursor:pointer}
 #drop.over{border-color:var(--acc);color:var(--ink)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
@@ -36,7 +36,7 @@ td.num,th.num{text-align:right}.flag{color:var(--warn);font-weight:700}
 #gate .error{color:var(--bad)}
 header .actions{float:right}
 header .actions button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
-.qwrap{position:relative;display:inline-block}#sugg{position:absolute;left:0;top:100%;z-index:5;background:#fff;border:1px solid #ccc;border-radius:8px;min-width:100%;box-shadow:0 4px 16px rgba(0,0,0,.12);overflow:hidden}#sugg div{padding:6px 10px;cursor:pointer;white-space:nowrap}#sugg div[aria-selected="true"]{background:#e8f0fe}
+.qwrap{position:relative;display:inline-block}#sugg{position:absolute;left:0;top:100%;z-index:5;background:#fff;border:1px solid #ccc;border-radius:8px;min-width:100%;box-shadow:0 4px 16px rgba(0,0,0,.12);overflow:hidden}#sugg div{padding:6px 10px;cursor:pointer;white-space:nowrap}#sugg div[aria-selected="true"]{background:#f0f0f0}
 </style>
 </head>
 <body>
