@@ -36,7 +36,9 @@ main{padding:16px clamp(16px,4vw,64px) 40px;width:100%}
 .bar .dep{background:var(--good)}.bar .wd{background:var(--bad)}
 .bar{height:14px;background:var(--card);border-radius:4px;overflow:hidden;display:flex}
 .bar .b{background:var(--good)}.bar .s{background:var(--bad)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px;align-items:center}
+.controls input,.controls select,.controls button{height:36px;box-sizing:border-box;vertical-align:middle}
+.controls .note{display:inline-flex;align-items:center;height:36px}
 input,select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 body.compact th,body.compact td{padding:3px 9px}
