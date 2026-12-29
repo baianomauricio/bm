@@ -23,6 +23,14 @@ main{padding:16px clamp(16px,4vw,64px) 40px;width:100%}
 .card .v{font-size:22px;font-weight:650;margin-top:4px}
 .bar-row{display:grid;grid-template-columns:74px 1fr 110px;gap:10px;align-items:center;margin:5px 0;font-size:13px}
 #settings{position:fixed;top:0;right:0;height:100dvh;width:min(360px,100vw);background:var(--card);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.12);padding:20px;overflow-y:auto;z-index:20;box-sizing:border-box}
+#settings{border-radius:16px 0 0 16px}
+.drawer-head{display:flex;justify-content:space-between;align-items:start}
+#settings-close{border-radius:50%;width:32px;height:32px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:var(--mut);margin:22px 0 8px;font-weight:650}
+.pref-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;background:#f0f0f0;border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--acc);color:#fff}
 #settings-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:19}
 .charts{display:flex;gap:40px;flex-wrap:wrap}.charts>div{flex:1 1 420px;min-width:0}
 .bar .dep{background:var(--good)}.bar .wd{background:var(--bad)}
@@ -71,23 +79,22 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
 <main>
 <div id="settings-overlay" hidden></div>
 <section id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
-  <p style="text-align:right;margin:0"><button type="button" id="settings-close" aria-label="Close settings">✕</button></p>
-  <h3 id="settings-title">Settings</h3>
-  <p class="note">Load your local files — transactions, positions, lot-relief, logos. Files are read in your browser only, never uploaded.</p>
-  <p class="note" id="settings-source"></p>
-  <div id="drop">Drop CSV file(s) + logos.json here, or click to choose<input type="file" id="file" accept=".csv,.json" multiple hidden></div>
-  <div id="prefs">
-  <p><label>Table density <select id="pref-density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label></p>
-  <p><label>Rows per page <select id="pref-pagesize"><option value="25">25</option><option value="50">50</option><option value="100">100</option><option value="0">All</option></select></label></p>
-  <p><label>Sections at unlock <select id="pref-sections"><option value="both">Positions + Transactions</option><option value="pos">Positions only</option><option value="tx">Transactions only</option></select></label></p>
-  <p><label>Pie basis <select id="pref-piebasis"><option value="value">By value</option><option value="cost">By cost</option></select></label></p>
-  <p><label>Currency <select id="pref-currency"><option value="decimals">Decimals ($1,234.56)</option><option value="whole">Whole dollars</option><option value="compact">Compact ($1.2M)</option></select></label></p>
-  <p><label>Default year <select id="pref-year"><option value="all">All years</option><option value="latest">Latest year</option></select></label></p>
-  <p><label>FIFO-estimate label <select id="pref-fifolabel"><option value="always">Always show</option><option value="never">Never show</option></select></label></p>
-  <p><label>Idle lock <select id="pref-idle"><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select></label></p>
-  <p class="note">Preferences are session-only and cleared on Lock.</p>
-  </div>
-  <p><button type="button" id="clear-loaded">Clear loaded data (back to embedded payload)</button></p>
+  <div class="drawer-head"><div><h3 id="settings-title">Settings</h3><p class="note">Session only · Lock clears everything</p></div>
+  <button type="button" id="settings-close" aria-label="Close settings">✕</button></div>
+  <p class="eyebrow">Your data</p>
+  <div id="drop">⬆ Drop files here<br><span class="note">Transactions · Positions · Logos<br>Read in your browser only, never uploaded.</span><input type="file" id="file" accept=".csv,.json" multiple hidden></div>
+  <p class="note"><span id="settings-source"></span> <button type="button" id="clear-loaded">Clear loaded</button></p>
+  <p class="eyebrow">Display</p>
+  <div class="pref-row"><span>Density</span><span class="seg" role="group"><button type="button" data-pref="density" data-val="compact" aria-pressed="false">Compact</button><button type="button" data-pref="density" data-val="comfortable" aria-pressed="false">Comfortable</button></span></div>
+  <div class="pref-row"><span>Rows per page</span><span class="seg" role="group"><button type="button" data-pref="pagesize" data-val="25" aria-pressed="false">25</button><button type="button" data-pref="pagesize" data-val="50" aria-pressed="false">50</button><button type="button" data-pref="pagesize" data-val="100" aria-pressed="false">100</button><button type="button" data-pref="pagesize" data-val="0" aria-pressed="false">All</button></span></div>
+  <div class="pref-row"><span>Sections at unlock</span><span class="seg" role="group"><button type="button" data-pref="sections" data-val="both" aria-pressed="false">Both</button><button type="button" data-pref="sections" data-val="pos" aria-pressed="false">Positions</button><button type="button" data-pref="sections" data-val="tx" aria-pressed="false">Txns</button></span></div>
+  <p class="eyebrow">Numbers</p>
+  <div class="pref-row"><span>Pie basis</span><span class="seg" role="group"><button type="button" data-pref="piebasis" data-val="value" aria-pressed="false">Value</button><button type="button" data-pref="piebasis" data-val="cost" aria-pressed="false">Cost</button></span></div>
+  <div class="pref-row"><span>Currency</span><span class="seg" role="group"><button type="button" data-pref="currency" data-val="decimals" aria-pressed="false">$1,234.56</button><button type="button" data-pref="currency" data-val="whole" aria-pressed="false">$1,235</button><button type="button" data-pref="currency" data-val="compact" aria-pressed="false">$1.2M</button></span></div>
+  <div class="pref-row"><span>Default year</span><span class="seg" role="group"><button type="button" data-pref="year" data-val="all" aria-pressed="false">All</button><button type="button" data-pref="year" data-val="latest" aria-pressed="false">Latest</button></span></div>
+  <div class="pref-row"><span>FIFO-estimate label</span><span class="seg" role="group"><button type="button" data-pref="fifolabel" data-val="always" aria-pressed="false">Show</button><button type="button" data-pref="fifolabel" data-val="never" aria-pressed="false">Hide</button></span></div>
+  <p class="eyebrow">Security</p>
+  <div class="pref-row"><span>Idle lock</span><span class="seg" role="group"><button type="button" data-pref="idle" data-val="5" aria-pressed="false">5m</button><button type="button" data-pref="idle" data-val="15" aria-pressed="false">15m</button><button type="button" data-pref="idle" data-val="30" aria-pressed="false">30m</button></span></div>
 </section>
 <div id="app" hidden>
   <div class="controls" aria-label="Sections">
@@ -166,7 +173,7 @@ async function loadEmbedded(){
     if(bundle.classifications&&bundle.classifications.industries){ EMBEDDED_CLASS=bundle.classifications; }
     else if(bundle.classifications){ classifications=bundle.classifications.symbols||{}; classificationsAsOf=(bundle.classifications.generated_at||"").slice(0,10); }
     if(bundle.logos&&typeof bundle.logos==="object") logos=bundle.logos;
-    if(bundle.generated_at){$("payload-note").textContent="Data payload: "+bundle.generated_at.slice(0,10);$("settings-source").textContent="Source: embedded encrypted payload, "+bundle.generated_at.slice(0,10)+".";}
+    if(bundle.generated_at){$("payload-note").textContent="Data payload: "+bundle.generated_at.slice(0,10);$("settings-source").textContent="● Embedded payload · "+bundle.generated_at.slice(0,10);}
     await addFiles(files.map(function(b){ return new File([b.text], b.name, {type:"text/csv"}); }));
   }catch(e){ /* stale bundle after payload rotation: manual drop still works */ }
 }
@@ -623,15 +630,14 @@ function drawTable(){
 function applyPrefs(){
   document.body.classList.toggle("compact",prefs.density==="compact");
   $("pagesize").value=prefs.pagesize;
-  for(const k of Object.keys(prefs)){const s=$("pref-"+k);if(s)s.value=prefs[k];}
+  document.querySelectorAll("[data-pref]").forEach(b=>b.setAttribute("aria-pressed",String(prefs[b.dataset.pref]===b.dataset.val)));
   try{sessionStorage.setItem("fin-prefs",JSON.stringify(prefs));}catch(e){}
   armIdle();
 }
-for(const k of["density","pagesize","sections","piebasis","currency","year","fifolabel","idle"]){
-  $("pref-"+k).addEventListener("change",e=>{prefs[k]=e.target.value;applyPrefs();
-    if(k==="sections"){showPos=prefs.sections!=="tx";showTx=prefs.sections!=="pos";applySections();}
-    render();});
-}
+document.querySelectorAll("[data-pref]").forEach(b=>b.addEventListener("click",()=>{
+  const k=b.dataset.pref; prefs[k]=b.dataset.val; applyPrefs();
+  if(k==="sections"){showPos=prefs.sections!=="tx";showTx=prefs.sections!=="pos";applySections();}
+  render();}));
 applyPrefs();
 if(prefs.sections!=="both"&&!sessionStorage.getItem("fin-sections")){
   showPos=prefs.sections!=="tx";showTx=prefs.sections!=="pos";}
