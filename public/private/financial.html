@@ -271,7 +271,7 @@ function flagged(r){
 async function addFiles(files){
   for(const f of files){
     if(/\.json$/i.test(f.name)){ try{const j=JSON.parse(await f.text());
-      if(j&&typeof j==="object"&&!Array.isArray(j)) logos=j;}catch(e){} continue; }
+      if(j&&typeof j==="object"&&!Array.isArray(j)){logos=j;$("settings-source").textContent="● Logos loaded: "+Object.keys(j).length+" tickers";}}catch(e){$("settings-source").textContent="⚠ logos.json could not be read";} continue; }
     const parsed=parseCSV(await f.text());
     const isOverride=/lot[-_ ]?relief|overrides?/i.test(f.name)||(parsed.length&&("lot_acquisition_date" in parsed[0]||"lot_date" in parsed[0]));
     if(isOverride){ lotOverrides=parsed; continue; }
@@ -496,7 +496,7 @@ function drawPositions(){
     const card=el("div","poscard","");
     const name=(p.row&&(p.row.description||p.row.name))||p.symbol;
     const badge=el("div","badge","");
-    const logoD=logos[p.symbol];
+    const logoD=logos[p.symbol]||logos[String(p.symbol).toUpperCase()]||logos[(parseOption(p.symbol)||{}).underlying];
     if(typeof logoD==="string"&&/^[MmLlHhVvCcSsQqTtAaZz0-9 ,.\-]+$/.test(logoD)){
       const NS="http://www.w3.org/2000/svg";
       const svg=document.createElementNS(NS,"svg");
