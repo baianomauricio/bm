@@ -62,7 +62,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
 <div id="gate" hidden><form id="gate-form" autocomplete="off"><label for="passphrase">Passphrase</label><input type="password" id="passphrase" autocomplete="current-password" autocapitalize="none" spellcheck="false"><button type="submit" id="unlock">Unlock</button><p class="error" id="error" role="alert"></p></form></div><div id="fin" hidden>
 <header><span class="actions"><button type="button" id="back">← Private home</button> <button type="button" id="lock">Lock</button></span><h1>Financial Dashboard</h1><sub id="payload-note"></sub><br><sub>Local only — files never leave this machine. Drop one or more confirmations CSVs; adding more appends and dedups on order+reference.</sub></header>
 <main>
-<div id="drop">Drop CSV file(s) here, or click to choose<input type="file" id="file" accept=".csv" multiple hidden></div>
+<div id="drop">Drop CSV file(s) + logos.json here, or click to choose<input type="file" id="file" accept=".csv,.json" multiple hidden></div>
 <div id="app" hidden>
   <div class="controls" aria-label="Sections">
     <button type="button" id="view-pos" aria-pressed="true">Positions</button>
@@ -230,6 +230,8 @@ function flagged(r){
 }
 async function addFiles(files){
   for(const f of files){
+    if(/\.json$/i.test(f.name)){ try{const j=JSON.parse(await f.text());
+      if(j&&typeof j==="object"&&!Array.isArray(j)) logos=j;}catch(e){} continue; }
     const parsed=parseCSV(await f.text());
     const isOverride=/lot[-_ ]?relief|overrides?/i.test(f.name)||(parsed.length&&("lot_acquisition_date" in parsed[0]||"lot_date" in parsed[0]));
     if(isOverride){ lotOverrides=parsed; continue; }
