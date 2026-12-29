@@ -34,10 +34,13 @@ th button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;pad
 .controls button:disabled{opacity:.45;cursor:default}
 #posstrip-wrap{display:flex;align-items:stretch;gap:8px;margin:14px 0}
 #posstrip{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:0;overflow-x:auto;flex:1;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.poscard{padding:10px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:210px}
-.poscard .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
-.poscard .val{font-size:17px;font-weight:650}
-.poscard .sub{color:var(--mut);font-size:12.5px}
+.poscard{display:flex;align-items:center;gap:12px;padding:10px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:300px}
+.poscard .badge{flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:#f0f0f0;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--ink)}
+.poscard .mid{flex:1;min-width:0}
+.poscard .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poscard .right{text-align:right}
+.poscard .val{font-size:16px;font-weight:650;white-space:nowrap}
+.poscard .sub{color:var(--mut);font-size:12.5px;white-space:nowrap}
 #posstrip-wrap>button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:0 12px;cursor:pointer;font-size:18px}
 .pill{border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-size:12px}.pill.buy{color:var(--good);border-color:var(--good)}.pill.sell{color:var(--bad);border-color:var(--bad)}
 .note{color:var(--mut);font-size:13px}
@@ -401,15 +404,20 @@ function drawPositions(){
   for(const p of positions){
     const card=el("div","poscard","");
     const name=(p.row&&(p.row.description||p.row.name))||p.symbol;
-    card.appendChild(el("div","nm",name));
-    const chip=el("span","pill",p.symbol); card.appendChild(chip);
-    card.appendChild(el("div","val",p.mv===null||p.mv===undefined?"—":money(p.mv)));
+    card.appendChild(el("div","badge",p.symbol.slice(0,2)));
+    const mid=el("div","mid","");
+    mid.appendChild(el("div","nm",name));
+    mid.appendChild(el("span","pill",p.symbol));
+    card.appendChild(mid);
+    const right=el("div","right","");
+    right.appendChild(el("div","val",p.mv===null||p.mv===undefined?"—":money(p.mv)));
     const shares=p.symbol==="CASH"?"cash":(Math.round(p.qty*10000)/10000)+" shares";
     let sub=shares;
     if(p.gain!==null&&p.basis)sub+=" · "+(p.gain>=0?"+":"")+Math.round(p.gain/Math.abs(p.basis)*1000)/10+"%";
     const subEl=el("div","sub",sub);
     if(p.gain!==null&&p.basis)subEl.style.color=p.gain>=0?"var(--good)":"var(--bad)";
-    card.appendChild(subEl);
+    right.appendChild(subEl);
+    card.appendChild(right);
     strip.appendChild(card);
   }
   const piesEl=$("pies"); piesEl.replaceChildren();
