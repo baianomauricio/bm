@@ -40,7 +40,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
 </head>
 <body>
 <div id="gate" hidden><form id="gate-form" autocomplete="off"><label for="passphrase">Passphrase</label><input type="password" id="passphrase" autocomplete="current-password" autocapitalize="none" spellcheck="false"><button type="submit" id="unlock">Unlock</button><p class="error" id="error" role="alert"></p></form></div><div id="fin" hidden>
-<header><span class="actions"><button type="button" id="back">← Private home</button> <button type="button" id="lock">Lock</button></span><h1>Financial Dashboard</h1><sub>Local only — files never leave this machine. Drop one or more confirmations CSVs; adding more appends and dedups on order+reference.</sub></header>
+<header><span class="actions"><button type="button" id="back">← Private home</button> <button type="button" id="lock">Lock</button></span><h1>Financial Dashboard</h1><sub id="payload-note"></sub><br><sub>Local only — files never leave this machine. Drop one or more confirmations CSVs; adding more appends and dedups on order+reference.</sub></header>
 <main>
 <div id="drop">Drop CSV file(s) here, or click to choose<input type="file" id="file" accept=".csv" multiple hidden></div>
 <div id="app" hidden>
@@ -89,7 +89,9 @@ async function loadEmbedded(){
     const key=await crypto.subtle.importKey("raw",sessionKeyBytes,{name:"AES-GCM"},false,["decrypt"]);
     const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.slice(0,12)},key,bytes.slice(12));
     const bundle=JSON.parse(new TextDecoder().decode(plain));
-    await addFiles(bundle.map(function(b){ return new File([b.text], b.name, {type:"text/csv"}); }));
+    const files=Array.isArray(bundle)?bundle:bundle.files;
+    if(bundle.generated_at) $("payload-note").textContent="Data payload: "+bundle.generated_at.slice(0,10);
+    await addFiles(files.map(function(b){ return new File([b.text], b.name, {type:"text/csv"}); }));
   }catch(e){ /* stale bundle after payload rotation: manual drop still works */ }
 }
 function showFin(){ $("gate").hidden=true; $("fin").hidden=false; armIdle(); loadEmbedded(); }
@@ -99,7 +101,7 @@ function lock(){
   try{sessionStorage.removeItem(SESSION_KEY);}catch(e){}
   allRows=[]; seen=new Set(); sessionKeyBytes=null;
   $("rows").replaceChildren(); $("cards").replaceChildren(); $("months").replaceChildren();
-  $("count").textContent=""; $("q").value=""; $("file").value="";
+  $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
   $("app").hidden=true;
   $("fin").hidden=true; $("gate").hidden=false;
   $("passphrase").value=""; $("passphrase").focus();
