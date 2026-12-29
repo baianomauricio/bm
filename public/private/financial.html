@@ -378,7 +378,11 @@ const POS_COLUMNS=[
  {id:"sector",label:"Sector / Industry",get:p=>p.sector}];
 let visiblePosCols=new Set(POS_COLUMNS.map(c=>c.id));
 function drawPositions(){
-  const positions=derivePositions();
+  const q=$("q").value.trim().toLowerCase();
+  const positions=derivePositions().filter(p=>!q||
+    p.symbol.toLowerCase().includes(q)||
+    ((p.row&&(p.row.description||p.row.name))||"").toLowerCase().includes(q)||
+    (p.sector||"").toLowerCase().includes(q)||(p.industry||"").toLowerCase().includes(q));
   const asOf=snapshotAsOf||(allRows.length?allRows[allRows.length-1].trade_date:"");
   $("pos-asof").textContent=view==="positions"&&asOf?("As of "+asOf+(snapshotRows.length?" (statement snapshot)":" (derived from transactions)")):"";
   $("pos-note").textContent="Cost basis: FIFO lot relief"+(lotOverrides.length?" with your specific-lot overrides applied first":"")+" — unrealized gain is a FIFO estimate unless the snapshot prints cost basis (snapshot wins). Prices: snapshot or last trade in your data. Δ flags derived-vs-snapshot quantity differences; never adjusted silently.";
