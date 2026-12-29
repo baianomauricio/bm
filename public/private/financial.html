@@ -45,7 +45,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
 <main>
 <div id="drop">Drop CSV file(s) here, or click to choose<input type="file" id="file" accept=".csv" multiple hidden></div>
 <div id="app" hidden>
-  <div class="cards" id="cards"></div><p class="note" id="style-agg"></p>
+  <div class="cards" id="cards"></div><p class="note" id="style-agg"></p><div id="pies" style="display:flex;gap:32px;flex-wrap:wrap"></div>
   <h3>Principal by month <span class="note">(green buys · red sells)</span></h3>
   <div id="months"></div>
   <div class="controls">
@@ -102,7 +102,7 @@ const IDLE_LOCK_MS=5*60*1000; let idleTimer=null;
 function armIdle(){ if(idleTimer)clearTimeout(idleTimer); idleTimer=setTimeout(lock,IDLE_LOCK_MS); }
 function lock(){
   try{sessionStorage.removeItem(SESSION_KEY);}catch(e){}
-  allRows=[]; seen=new Set(); classifications={}; $("style-agg").textContent=""; $("style-note").textContent=""; sessionKeyBytes=null;
+  allRows=[]; seen=new Set(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
   $("rows").replaceChildren(); $("cards").replaceChildren(); $("months").replaceChildren();
   $("sugg").replaceChildren(); $("sugg").hidden=true; for(const id of["type","year","broker"]){const s=$(id);s.textContent="";s.appendChild(new Option("All "+id+"s",""));} $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
   $("app").hidden=true;
@@ -223,6 +223,42 @@ function render(){
   fill("broker","All brokers",[...new Set(allRows.map(r=>r.broker||""))].filter(Boolean).sort());
   drawTable();
 }
+function parseOption(sym){
+  const s=(sym||"").toUpperCase().replace(/^[-+]/,"").replace(/\s+/g,"");
+  const m=s.match(/^([A-Z][A-Z.]{0,5})(\d{6})([CP])(\d{5,8})$/);
+  return m?{underlying:m[1],kind:m[3]==="C"?"Call":"Put"}:null;
+}
+function classifyRow(r,lastPrice){
+  const sym=(r.symbol||"").toUpperCase(), opt=parseOption(sym);
+  if(opt) return {c:classify(opt.underlying,lastPrice[opt.underlying]),opt:opt};
+  return {c:classify(sym,lastPrice[sym]),opt:null};
+}
+const PIE_COLORS={Growth:"#3fb97f",Value:"#4da3ff",Blend:"#e0a83e",Unknown:"#5a6b7a",Large:"#4da3ff",Mid:"#3fb97f",Small:"#e0a83e"};
+function pie(title,rows,keyOf,order){
+  const tot=rows.reduce((s,r)=>s+Math.abs(num(r.principal_amount)??0),0);
+  const wrap=el("div",""); wrap.appendChild(el("h4","",title));
+  if(!tot){wrap.appendChild(el("p","note","No principal shown"));return wrap;}
+  const m={}; for(const r of rows){const k=keyOf(r); m[k]=(m[k]||0)+Math.abs(num(r.principal_amount)??0);}
+  const NS="http://www.w3.org/2000/svg", svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox","0 0 100 100"); svg.setAttribute("width","140"); svg.setAttribute("height","140");
+  svg.setAttribute("role","img"); svg.setAttribute("aria-label",title);
+  let a0=-Math.PI/2;
+  for(const k of order){ if(!m[k])continue; const frac=m[k]/tot, a1=a0+frac*2*Math.PI;
+    if(frac>=0.999){const c=document.createElementNS(NS,"circle");
+      c.setAttribute("cx","50");c.setAttribute("cy","50");c.setAttribute("r","48");
+      c.setAttribute("fill",PIE_COLORS[k]||"#888"); svg.appendChild(c);}
+    else{const p=document.createElementNS(NS,"path");
+      const x0=50+48*Math.cos(a0),y0=50+48*Math.sin(a0),x1=50+48*Math.cos(a1),y1=50+48*Math.sin(a1);
+      p.setAttribute("d","M50 50 L"+x0.toFixed(2)+" "+y0.toFixed(2)+" A48 48 0 "+(frac>0.5?1:0)+" 1 "+x1.toFixed(2)+" "+y1.toFixed(2)+" Z");
+      p.setAttribute("fill",PIE_COLORS[k]||"#888"); svg.appendChild(p);}
+    a0=a1; }
+  wrap.appendChild(svg);
+  const ul=el("ul",""); ul.style.cssText="list-style:none;padding:0;margin:6px 0;font-size:13px";
+  for(const k of order){ if(!m[k])continue;
+    const li=el("li",""); const sw=el("span",""); sw.style.cssText="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:"+(PIE_COLORS[k]||"#888");
+    li.appendChild(sw); li.appendChild(document.createTextNode(k+" "+Math.round(m[k]/tot*100)+"%")); ul.appendChild(li); }
+  wrap.appendChild(ul); return wrap;
+}
 function drawTable(){
   const lastPrice={}; for(const r of allRows){const s=(r.symbol||"").toUpperCase(),p=num(r.price); if(s&&p)lastPrice[s]=p;}
   const q=$("q").value.toLowerCase(),t=$("type").value,y=$("year").value,b=$("broker").value;
@@ -230,12 +266,16 @@ function drawTable(){
     (!q||JSON.stringify(r).toLowerCase().includes(q)));
   $("count").textContent=rows.length+" shown";
   const agg=(key,order)=>{const tot=rows.reduce((s,r)=>s+Math.abs(num(r.principal_amount)??0),0)||1;const m={};
-    for(const r of rows){const c=classify((r.symbol||"").toUpperCase(),lastPrice[(r.symbol||"").toUpperCase()])||{};const k=c[key]&&c[key]!=="—"?c[key]:"Unclassified";
+    for(const r of rows){const c=classifyRow(r,lastPrice).c||{};const k=c[key]&&c[key]!=="—"?c[key]:"Unknown";
       m[k]=(m[k]||0)+Math.abs(num(r.principal_amount)??0);}
     return order.filter(k=>m[k]).map(k=>k+" "+Math.round(m[k]/tot*100)+"%").join(" · ");};
   $("style-agg").textContent=rows.length?
-    "Style (derived), % of principal shown — by style: "+agg("style",["Growth","Value","Blend","Unclassified"])+
-    " | by size: "+agg("size",["Large","Mid","Small","Unclassified"]):"";
+    "Style (derived), % of principal shown — by style: "+agg("style",["Growth","Value","Blend","Unknown"])+
+    " | by size: "+agg("size",["Large","Mid","Small","Unknown"]):"";
+  const piesEl=$("pies"); piesEl.replaceChildren();
+  const bucket=key=>r=>{const c=classifyRow(r,lastPrice).c||{};return c[key]&&c[key]!=="—"?c[key]:"Unknown";};
+  piesEl.appendChild(pie("Style exposure",rows,bucket("style"),["Growth","Value","Blend","Unknown"]));
+  piesEl.appendChild(pie("Size exposure",rows,bucket("size"),["Large","Mid","Small","Unknown"]));
   $("style-note").textContent=classificationsAsOf?
     "Style (derived) from SEC EDGAR, as of "+classificationsAsOf+"; unclassified shown as —, never guessed.":"";
   const fmt=v=>{const n=num(v);return n===null?"—":money(n);};
@@ -244,13 +284,15 @@ function drawTable(){
     const tr=document.createElement("tr");
     tr.appendChild(el("td","",r.trade_date||""));
     const typeTd=document.createElement("td"); typeTd.appendChild(el("span","pill"+(r._type==="BUY"?" buy":r._type==="SELL"?" sell":""),r._type)); tr.appendChild(typeTd);
-    tr.appendChild(el("td","",r.symbol||"—"));
+    const symTd=el("td","",r.symbol||"—"); const cr=classifyRow(r,lastPrice);
+    if(cr.opt) symTd.appendChild(el("span","pill","Option · "+cr.opt.underlying+" "+cr.opt.kind));
+    tr.appendChild(symTd);
     tr.appendChild(el("td","num",r.quantity||"—"));
     tr.appendChild(el("td","num",fmt(r.price)));
     tr.appendChild(el("td","num",fmt(r.principal_amount)));
     tr.appendChild(el("td","num",fmt(r.fee_commission)));
     tr.appendChild(el("td","num",fmt(r.settlement_amount)));
-    tr.appendChild(el("td","",(classify((r.symbol||"").toUpperCase(),lastPrice[(r.symbol||"").toUpperCase()])||{}).label||"—"));
+    tr.appendChild(el("td","",(cr.c||{}).label||"—"));
     tr.appendChild(el("td","",r.broker||""));
     tr.appendChild(el("td","note",(r.source_file||"")+" p."+(r.source_page||"")));
     tr.appendChild(el("td","flag",r._flag?"⚠":""));
