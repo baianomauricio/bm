@@ -45,7 +45,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
 <main>
 <div id="drop">Drop CSV file(s) here, or click to choose<input type="file" id="file" accept=".csv" multiple hidden></div>
 <div id="app" hidden>
-  <div class="cards" id="cards"></div>
+  <div class="cards" id="cards"></div><p class="note" id="style-agg"></p>
   <h3>Principal by month <span class="note">(blue buys · green sells)</span></h3>
   <div id="months"></div>
   <div class="controls">
@@ -57,9 +57,9 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
   </div>
   <div style="overflow:auto"><table><thead><tr>
     <th>Date</th><th>Type</th><th>Symbol</th><th class="num">Qty</th><th class="num">Price</th>
-    <th class="num">Principal</th><th class="num">Fee</th><th class="num">Settlement</th><th>Broker</th><th>Source</th><th></th>
+    <th class="num">Principal</th><th class="num">Fee</th><th class="num">Settlement</th><th>Style (derived)</th><th>Broker</th><th>Source</th><th></th>
   </tr></thead><tbody id="rows"></tbody></table></div>
-  <p class="note">⚠ = arithmetic check failed (principal ≠ qty×price, or settlement ≠ principal ± fee). Verify against the source page before trusting the row.</p>
+  <p class="note"><span id="style-note"></span> ⚠ = arithmetic check failed (principal ≠ qty×price, or settlement ≠ principal ± fee). Verify against the source page before trusting the row.</p>
 </div>
 </main>
 </div>
@@ -92,6 +92,7 @@ async function loadEmbedded(){
     const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.slice(0,12)},key,bytes.slice(12));
     const bundle=JSON.parse(new TextDecoder().decode(plain));
     const files=Array.isArray(bundle)?bundle:bundle.files;
+    if(bundle.classifications){ classifications=bundle.classifications.symbols||{}; classificationsAsOf=(bundle.classifications.generated_at||"").slice(0,10); }
     if(bundle.generated_at) $("payload-note").textContent="Data payload: "+bundle.generated_at.slice(0,10);
     await addFiles(files.map(function(b){ return new File([b.text], b.name, {type:"text/csv"}); }));
   }catch(e){ /* stale bundle after payload rotation: manual drop still works */ }
@@ -101,7 +102,7 @@ const IDLE_LOCK_MS=5*60*1000; let idleTimer=null;
 function armIdle(){ if(idleTimer)clearTimeout(idleTimer); idleTimer=setTimeout(lock,IDLE_LOCK_MS); }
 function lock(){
   try{sessionStorage.removeItem(SESSION_KEY);}catch(e){}
-  allRows=[]; seen=new Set(); sessionKeyBytes=null;
+  allRows=[]; seen=new Set(); classifications={}; classificationsAsOf=""; $("style-agg").textContent=""; $("style-note").textContent=""; sessionKeyBytes=null;
   $("rows").replaceChildren(); $("cards").replaceChildren(); $("months").replaceChildren();
   $("sugg").replaceChildren(); $("sugg").hidden=true; for(const id of["type","year","broker"]){const s=$(id);s.textContent="";s.appendChild(new Option("All "+id+"s",""));} $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
   $("app").hidden=true;
@@ -135,6 +136,7 @@ $("gate-form").addEventListener("submit",async function(ev){
 
 // --- Paula financial dashboard v0, textContent-only rendering ---
 let allRows = [], seen = new Set();
+let classifications={}, classificationsAsOf="";
 const money = n => n.toLocaleString("en-US",{style:"currency",currency:"USD"});
 const num = v => { const n = parseFloat(String(v??"").replace(/[$,]/g,"")); return isNaN(n)?null:n; };
 function el(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n;}
@@ -216,6 +218,15 @@ function drawTable(){
   const rows=allRows.filter(r=>(!t||r._type===t)&&(!y||(r.trade_date||"").startsWith(y))&&(!b||(r.broker||"")===b)&&
     (!q||JSON.stringify(r).toLowerCase().includes(q)));
   $("count").textContent=rows.length+" shown";
+  const agg=(key,order)=>{const tot=rows.reduce((s,r)=>s+Math.abs(num(r.principal_amount)??0),0)||1;const m={};
+    for(const r of rows){const c=classifications[(r.symbol||"").toUpperCase()]||{};const k=c[key]&&c[key]!=="—"?c[key]:"Unclassified";
+      m[k]=(m[k]||0)+Math.abs(num(r.principal_amount)??0);}
+    return order.filter(k=>m[k]).map(k=>k+" "+Math.round(m[k]/tot*100)+"%").join(" · ");};
+  $("style-agg").textContent=Object.keys(classifications).length?
+    "Style (derived), % of principal shown — by style: "+agg("style",["Growth","Value","Blend","Unclassified"])+
+    " | by size: "+agg("size",["Large","Mid","Small","Unclassified"]):"";
+  $("style-note").textContent=classificationsAsOf?
+    "Style (derived) from SEC EDGAR, as of "+classificationsAsOf+"; unclassified shown as —, never guessed.":"";
   const fmt=v=>{const n=num(v);return n===null?"—":money(n);};
   const tbody=$("rows"); tbody.textContent="";
   for(const r of rows){
@@ -228,6 +239,7 @@ function drawTable(){
     tr.appendChild(el("td","num",fmt(r.principal_amount)));
     tr.appendChild(el("td","num",fmt(r.fee_commission)));
     tr.appendChild(el("td","num",fmt(r.settlement_amount)));
+    tr.appendChild(el("td","",(classifications[(r.symbol||"").toUpperCase()]||{}).label||"—"));
     tr.appendChild(el("td","",r.broker||""));
     tr.appendChild(el("td","note",(r.source_file||"")+" p."+(r.source_page||"")));
     tr.appendChild(el("td","flag",r._flag?"⚠":""));
