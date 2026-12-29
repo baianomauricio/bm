@@ -655,6 +655,12 @@
       color: var(--muted);
     }
 
+
+    .choice { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; max-width: 26rem; }
+    .choice button { font-size: 1.1rem; font-weight: 700; padding: 20px; border-radius: 16px;
+      border: 1px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; font-family: inherit; }
+    .choice button:hover { background: var(--ink); color: #ffffff; }
+    .choice .choice-lock { font-size: 0.85rem; font-weight: 600; padding: 8px; border: none; background: none; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -668,6 +674,15 @@
       <p class="error" id="error" role="alert"></p>
     </form>
 
+
+    <section id="choice" hidden>
+      <div class="choice">
+        <button type="button" id="choice-dashboard">Projects dashboard</button>
+        <button type="button" id="choice-financial">Financial project</button>
+        <button type="button" class="choice-lock" id="choice-lock">Lock</button>
+      </div>
+    </section>
+
     <section id="dashboard" hidden>
       <nav class="breadcrumb-bar" id="detail-crumbs" aria-label="Breadcrumb" hidden></nav>
       <div id="list-view">
@@ -679,6 +694,7 @@
         </div>
         <div class="dash-head">
           <div class="summary" id="summary"></div>
+          <button type="button" id="dash-home">← Private home</button>
           <button type="button" id="lock">Lock</button>
         </div>
         <div class="cards" id="cards"></div>
@@ -720,6 +736,7 @@
     const completedHeadEl = document.getElementById("completed-head");
     const completedCardsEl = document.getElementById("completed-cards");
     const lockBtn = document.getElementById("lock");
+    const choiceEl = document.getElementById("choice");
 
     function base64ToBytes(b64) {
       const bin = atob(b64);
@@ -774,8 +791,7 @@
         await computeHashes(projectsData.projects || []);
         renderDashboard(projectsData);
         promptForm.hidden = true;
-        dashboardEl.hidden = false;
-        route();
+        choiceEl.hidden = false;
         armIdleLock();
       } catch (err) {
         try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* ignore */ }
@@ -1185,7 +1201,7 @@
     }
 
     function noteActivity() {
-      if (!dashboardEl.hidden) armIdleLock();
+      if (!dashboardEl.hidden || !choiceEl.hidden) armIdleLock();
     }
 
     document.addEventListener("pointerdown", noteActivity);
@@ -1219,6 +1235,7 @@
       listViewEl.hidden = false;
       history.replaceState(null, "", "#/");
       dashboardEl.hidden = true;
+      choiceEl.hidden = true;
       promptForm.hidden = false;
       passInput.value = "";
       errorEl.textContent = "";
@@ -1238,8 +1255,7 @@
         await computeHashes(projectsData.projects || []);
         renderDashboard(projectsData);
         promptForm.hidden = true;
-        dashboardEl.hidden = false;
-        route();
+        choiceEl.hidden = false;
         armIdleLock();
       } catch (err) {
         projectsData = null;
@@ -1257,6 +1273,21 @@
     });
 
     lockBtn.addEventListener("click", lock);
+    document.getElementById("choice-lock").addEventListener("click", lock);
+    document.getElementById("choice-dashboard").addEventListener("click", function () {
+      choiceEl.hidden = true;
+      dashboardEl.hidden = false;
+      route();
+      armIdleLock();
+    });
+    document.getElementById("dash-home").addEventListener("click", function () {
+      dashboardEl.hidden = true;
+      choiceEl.hidden = false;
+      armIdleLock();
+    });
+    document.getElementById("choice-financial").addEventListener("click", function () {
+      window.location.href = "financial.html";
+    });
 
     trySessionUnlock();
   </script>
