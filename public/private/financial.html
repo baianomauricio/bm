@@ -26,6 +26,12 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--bg)}
 td.num,th.num{text-align:right}.flag{color:var(--warn);font-weight:700}
+tbody tr:nth-child(even){background:#f4f4f4}tbody tr:hover{background:#ececec}
+th button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0}
+.colwrap{position:relative;display:inline-block}#colpanel{position:absolute;left:0;top:100%;z-index:6;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.12);padding:8px 12px;min-width:190px}
+#colpanel label{display:block;padding:3px 0;cursor:pointer;white-space:nowrap}
+.controls button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+.controls button:disabled{opacity:.45;cursor:default}
 .pill{border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-size:12px}.pill.buy{color:var(--good);border-color:var(--good)}.pill.sell{color:var(--bad);border-color:var(--bad)}
 .note{color:var(--mut);font-size:13px}
 
@@ -53,12 +59,13 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
     <select id="broker"><option value="">All brokers</option></select>
     <select id="type"><option value="">All types</option></select>
     <select id="year"><option value="">All years</option></select>
+    <span class="colwrap"><button type="button" id="colbtn" aria-haspopup="true" aria-expanded="false">Columns ▾</button><div id="colpanel" role="group" aria-label="Show or hide columns" hidden></div></span>
+    <select id="pagesize" aria-label="Rows per page"><option value="25">25 / page</option><option value="50" selected>50 / page</option><option value="100">100 / page</option><option value="0">All rows</option></select>
+    <button type="button" id="prevpage">← Prev</button><button type="button" id="nextpage">Next →</button>
     <span class="note" id="count"></span>
   </div>
-  <div style="overflow:auto"><table><thead><tr>
-    <th>Date</th><th>Type</th><th>Symbol</th><th class="num">Qty</th><th class="num">Price</th>
-    <th class="num">Principal</th><th class="num">Fee</th><th class="num">Settlement</th><th>Style (derived)</th><th>Sector / Industry</th><th>Broker</th><th>Source</th><th></th>
-  </tr></thead><tbody id="rows"></tbody></table></div>
+  <div style="overflow:auto;max-height:70vh"><table><thead><tr id="headrow"></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="note" id="empty" hidden>No rows match the current filters.</p>
   <p class="note"><span id="style-note"></span> ⚠ = arithmetic check failed (principal ≠ qty×price, or settlement ≠ principal ± fee). Verify against the source page before trusting the row.</p>
 </div>
 </main>
@@ -102,10 +109,11 @@ function showFin(){ $("gate").hidden=true; $("fin").hidden=false; armIdle(); loa
 const IDLE_LOCK_MS=5*60*1000; let idleTimer=null;
 function armIdle(){ if(idleTimer)clearTimeout(idleTimer); idleTimer=setTimeout(lock,IDLE_LOCK_MS); }
 function lock(){
-  try{sessionStorage.removeItem(SESSION_KEY);}catch(e){}
+  try{sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("fin-cols");}catch(e){}
   allRows=[]; seen=new Set(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
   $("rows").replaceChildren(); $("cards").replaceChildren(); $("months").replaceChildren();
   $("sugg").replaceChildren(); $("sugg").hidden=true; for(const id of["type","year","broker"]){const s=$(id);s.textContent="";s.appendChild(new Option("All "+id+"s",""));} $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
+  visibleCols=new Set(COLUMNS.map(c=>c.id)); sortId=null; page=0; $("colpanel").hidden=true;
   $("app").hidden=true;
   $("fin").hidden=true; $("gate").hidden=false;
   $("passphrase").value=""; $("passphrase").focus();
@@ -271,12 +279,62 @@ function pie(title,rows,keyOf,order){
     li.appendChild(sw); li.appendChild(document.createTextNode(k+" "+Math.round(m[k]/tot*100)+"%")); ul.appendChild(li); }
   wrap.appendChild(ul); return wrap;
 }
+const COLUMNS=[
+ {id:"date",label:"Date",get:r=>r.trade_date||"",sort:r=>r.trade_date||""},
+ {id:"type",label:"Type",get:r=>r._type,sort:r=>r._type},
+ {id:"symbol",label:"Symbol",get:r=>r.symbol||"—",sort:r=>(r.symbol||"").toUpperCase()},
+ {id:"qty",label:"Qty",num:true,get:r=>r.quantity||"—",sort:r=>num(r.quantity)??-Infinity},
+ {id:"price",label:"Price",num:true,money:true,get:r=>r.price,sort:r=>num(r.price)??-Infinity},
+ {id:"principal",label:"Principal",num:true,money:true,get:r=>r.principal_amount,sort:r=>num(r.principal_amount)??-Infinity},
+ {id:"fee",label:"Fee",num:true,money:true,get:r=>r.fee_commission,sort:r=>num(r.fee_commission)??-Infinity},
+ {id:"settlement",label:"Settlement",num:true,money:true,get:r=>r.settlement_amount,sort:r=>num(r.settlement_amount)??-Infinity},
+ {id:"style",label:"Style (derived)",get:(r,c)=>(c||{}).label||"—",sort:(r,c)=>(c||{}).label||""},
+ {id:"sector",label:"Sector / Industry",get:(r,c)=>(c||{}).sector||"—",sort:(r,c)=>(c||{}).sector||""},
+ {id:"broker",label:"Broker",get:r=>r.broker||"",sort:r=>r.broker||""},
+ {id:"source",label:"Source",get:r=>(r.source_file||"")+" p."+(r.source_page||""),sort:r=>r.source_file||""},
+ {id:"flag",label:"⚠",get:r=>r._flag?"⚠":"",sort:r=>r._flag?1:0}];
+let visibleCols=new Set(COLUMNS.map(c=>c.id));
+try{const saved=JSON.parse(sessionStorage.getItem("fin-cols")||"null");
+  if(Array.isArray(saved)&&saved.length)visibleCols=new Set(saved.filter(id=>COLUMNS.some(c=>c.id===id)));}catch(e){}
+let sortId=null,sortDir=1,page=0;
+function saveCols(){try{sessionStorage.setItem("fin-cols",JSON.stringify([...visibleCols]));}catch(e){}}
+function drawHead(){
+  const tr=$("headrow"); tr.textContent="";
+  for(const col of COLUMNS){ if(!visibleCols.has(col.id))continue;
+    const th=document.createElement("th"); if(col.num)th.className="num";
+    if(sortId===col.id)th.setAttribute("aria-sort",sortDir>0?"ascending":"descending");
+    const btn=el("button","",col.label+(sortId===col.id?(sortDir>0?" ↑":" ↓"):""));
+    btn.type="button"; btn.onclick=()=>{ if(sortId===col.id)sortDir=-sortDir; else{sortId=col.id;sortDir=1;} page=0; drawTable(); };
+    th.appendChild(btn); tr.appendChild(th); }
+}
+function drawColPanel(){
+  const panel=$("colpanel"); panel.textContent="";
+  for(const col of COLUMNS){
+    const lab=document.createElement("label");
+    const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=visibleCols.has(col.id);
+    cb.onchange=()=>{ if(cb.checked)visibleCols.add(col.id);
+      else if(visibleCols.size<=1){cb.checked=true;return;}
+      else visibleCols.delete(col.id);
+      saveCols(); drawTable(); };
+    lab.appendChild(cb); lab.appendChild(document.createTextNode(" "+col.label)); panel.appendChild(lab);
+  }
+}
 function drawTable(){
   const lastPrice={}; for(const r of allRows){const s=(r.symbol||"").toUpperCase(),p=num(r.price); if(s&&p)lastPrice[s]=p;}
   const q=$("q").value.toLowerCase(),t=$("type").value,y=$("year").value,b=$("broker").value;
   const rows=allRows.filter(r=>(!t||r._type===t)&&(!y||(r.trade_date||"").startsWith(y))&&(!b||(r.broker||"")===b)&&
     (!q||JSON.stringify(r).toLowerCase().includes(q)||JSON.stringify(classifyRow(r,lastPrice).c||{}).toLowerCase().includes(q)));
-  $("count").textContent=rows.length+" shown";
+  if(sortId){const col=COLUMNS.find(c=>c.id===sortId);
+    rows.sort((a,b)=>{const va=col.sort(a,classifyRow(a,lastPrice).c),vb=col.sort(b,classifyRow(b,lastPrice).c);
+      return (va<vb?-1:va>vb?1:0)*sortDir;});}
+  const pageSize=parseInt($("pagesize").value,10)||0;
+  const pages=pageSize?Math.max(1,Math.ceil(rows.length/pageSize)):1;
+  if(page>=pages)page=pages-1; if(page<0)page=0;
+  const pageRows=pageSize?rows.slice(page*pageSize,(page+1)*pageSize):rows;
+  $("count").textContent=rows.length+" shown"+(pageSize?" · page "+(page+1)+" of "+pages:"");
+  $("prevpage").disabled=page<=0; $("nextpage").disabled=page>=pages-1;
+  $("empty").hidden=rows.length>0;
+  drawHead();
   const agg=(key,order)=>{const tot=rows.reduce((s,r)=>s+Math.abs(num(r.principal_amount)??0),0)||1;const m={};
     for(const r of rows){const c=classifyRow(r,lastPrice).c||{};const k=c[key]&&c[key]!=="—"?c[key]:"Unknown";
       m[k]=(m[k]||0)+Math.abs(num(r.principal_amount)??0);}
@@ -294,25 +352,19 @@ function drawTable(){
     "Style (derived) from SEC EDGAR + Nasdaq Trader directories, as of "+classificationsAsOf+"; unclassified shown as —, never guessed; size/style estimated from fundamentals when no price in your data.":"";
   const fmt=v=>{const n=num(v);return n===null?"—":money(n);};
   const tbody=$("rows"); tbody.textContent="";
-  for(const r of rows){
-    const tr=document.createElement("tr");
-    tr.appendChild(el("td","",r.trade_date||""));
-    const typeTd=document.createElement("td"); typeTd.appendChild(el("span","pill"+(r._type==="BUY"?" buy":r._type==="SELL"?" sell":""),r._type)); tr.appendChild(typeTd);
-    const symTd=el("td","",r.symbol||"—"); const cr=classifyRow(r,lastPrice);
-    if(cr.opt) symTd.appendChild(el("span","pill","Option · "+cr.opt.underlying+" "+cr.opt.kind));
-    tr.appendChild(symTd);
-    tr.appendChild(el("td","num",r.quantity||"—"));
-    tr.appendChild(el("td","num",fmt(r.price)));
-    tr.appendChild(el("td","num",fmt(r.principal_amount)));
-    tr.appendChild(el("td","num",fmt(r.fee_commission)));
-    tr.appendChild(el("td","num",fmt(r.settlement_amount)));
-    tr.appendChild(el("td","",(cr.c||{}).label||"—"));
-    const siTd=el("td","",(cr.c||{}).sector||"—");
-    if(cr.c&&cr.c.industry&&cr.c.industry!=="—") siTd.appendChild(el("div","note",cr.c.industry));
-    tr.appendChild(siTd);
-    tr.appendChild(el("td","",r.broker||""));
-    tr.appendChild(el("td","note",(r.source_file||"")+" p."+(r.source_page||"")));
-    tr.appendChild(el("td","flag",r._flag?"⚠":""));
+  for(const r of pageRows){
+    const tr=document.createElement("tr"); const cr=classifyRow(r,lastPrice);
+    for(const col of COLUMNS){ if(!visibleCols.has(col.id))continue;
+      if(col.id==="type"){const td=document.createElement("td");
+        td.appendChild(el("span","pill"+(r._type==="BUY"?" buy":r._type==="SELL"?" sell":""),r._type)); tr.appendChild(td);}
+      else if(col.id==="symbol"){const td=el("td","",r.symbol||"—");
+        if(cr.opt)td.appendChild(el("span","pill","Option · "+cr.opt.underlying+" "+cr.opt.kind)); tr.appendChild(td);}
+      else if(col.id==="sector"){const td=el("td","",(cr.c||{}).sector||"—");
+        if(cr.c&&cr.c.industry&&cr.c.industry!=="—")td.appendChild(el("div","note",cr.c.industry)); tr.appendChild(td);}
+      else if(col.id==="flag")tr.appendChild(el("td","flag",r._flag?"⚠":""));
+      else if(col.id==="source")tr.appendChild(el("td","note",col.get(r,cr.c)));
+      else tr.appendChild(el("td",col.num?"num":"",col.money?fmt(col.get(r,cr.c)):col.get(r,cr.c)));
+    }
     tbody.appendChild(tr);
   }
 }
@@ -321,7 +373,15 @@ $("file").onchange=e=>addFiles(e.target.files);
 for(const ev of["dragover","dragleave","drop"])$("drop").addEventListener(ev,e=>{e.preventDefault();
   $("drop").classList.toggle("over",ev==="dragover");
   if(ev==="drop")addFiles(e.dataTransfer.files);});
-for(const id of["q","type","year","broker"])$(id).addEventListener("input",drawTable);
+for(const id of["q","type","year","broker"])$(id).addEventListener("input",()=>{page=0;drawTable();});
+$("pagesize").addEventListener("change",()=>{page=0;drawTable();});
+$("prevpage").onclick=()=>{page--;drawTable();};
+$("nextpage").onclick=()=>{page++;drawTable();};
+$("colbtn").onclick=()=>{const p=$("colpanel"); const open=p.hidden;
+  if(open)drawColPanel(); p.hidden=!open; $("colbtn").setAttribute("aria-expanded",String(open));};
+document.addEventListener("click",e=>{const p=$("colpanel");
+  if(!p.hidden&&!p.contains(e.target)&&e.target!==$("colbtn")){p.hidden=true;$("colbtn").setAttribute("aria-expanded","false");}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("colpanel").hidden=true;$("colbtn").setAttribute("aria-expanded","false");}});
 let suggItems=[],suggSel=-1;
 function hideSugg(){$("sugg").hidden=true;$("q").setAttribute("aria-expanded","false");suggItems=[];suggSel=-1;}
 function showSugg(){
