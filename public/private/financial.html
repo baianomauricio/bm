@@ -60,9 +60,15 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
 </head>
 <body>
 <div id="gate" hidden><form id="gate-form" autocomplete="off"><label for="passphrase">Passphrase</label><input type="password" id="passphrase" autocomplete="current-password" autocapitalize="none" spellcheck="false"><button type="submit" id="unlock">Unlock</button><p class="error" id="error" role="alert"></p></form></div><div id="fin" hidden>
-<header><span class="actions"><button type="button" id="back">← Private home</button> <button type="button" id="lock">Lock</button></span><h1>Financial Dashboard</h1><sub id="payload-note"></sub><br><sub>Local only — files never leave this machine. Drop one or more confirmations CSVs; adding more appends and dedups on order+reference.</sub></header>
+<header><span class="actions"><button type="button" id="back">← Private home</button> <button type="button" id="settings-btn" aria-expanded="false" aria-controls="settings">Settings</button> <button type="button" id="lock">Lock</button></span><h1>Financial Dashboard</h1><sub id="payload-note"></sub><br><sub>Local only — files never leave this machine. Drop one or more confirmations CSVs; adding more appends and dedups on order+reference.</sub></header>
 <main>
-<div id="drop">Drop CSV file(s) + logos.json here, or click to choose<input type="file" id="file" accept=".csv,.json" multiple hidden></div>
+<section id="settings" hidden>
+  <h3>Settings</h3>
+  <p class="note">Load your local files — transactions, positions, lot-relief, logos. Files are read in your browser only, never uploaded.</p>
+  <p class="note" id="settings-source"></p>
+  <div id="drop">Drop CSV file(s) + logos.json here, or click to choose<input type="file" id="file" accept=".csv,.json" multiple hidden></div>
+  <p><button type="button" id="clear-loaded">Clear loaded data (back to embedded payload)</button></p>
+</section>
 <div id="app" hidden>
   <div class="controls" aria-label="Sections">
     <button type="button" id="view-pos" aria-pressed="true">Positions</button>
@@ -140,7 +146,7 @@ async function loadEmbedded(){
     if(bundle.classifications&&bundle.classifications.industries){ EMBEDDED_CLASS=bundle.classifications; }
     else if(bundle.classifications){ classifications=bundle.classifications.symbols||{}; classificationsAsOf=(bundle.classifications.generated_at||"").slice(0,10); }
     if(bundle.logos&&typeof bundle.logos==="object") logos=bundle.logos;
-    if(bundle.generated_at) $("payload-note").textContent="Data payload: "+bundle.generated_at.slice(0,10);
+    if(bundle.generated_at){$("payload-note").textContent="Data payload: "+bundle.generated_at.slice(0,10);$("settings-source").textContent="Source: embedded encrypted payload, "+bundle.generated_at.slice(0,10)+".";}
     await addFiles(files.map(function(b){ return new File([b.text], b.name, {type:"text/csv"}); }));
   }catch(e){ /* stale bundle after payload rotation: manual drop still works */ }
 }
@@ -149,7 +155,7 @@ const IDLE_LOCK_MS=5*60*1000; let idleTimer=null;
 function armIdle(){ if(idleTimer)clearTimeout(idleTimer); idleTimer=setTimeout(lock,IDLE_LOCK_MS); }
 function lock(){
   try{sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("fin-cols");}catch(e){}
-  allRows=[]; seen=new Set(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; showPos=true; showTx=true; try{sessionStorage.removeItem("fin-sections");}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
+  allRows=[]; seen=new Set(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; $("settings").hidden=true; $("settings-btn").setAttribute("aria-expanded","false"); showPos=true; showTx=true; try{sessionStorage.removeItem("fin-sections");}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
   $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("flows").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
   $("sugg").replaceChildren(); $("sugg").hidden=true; for(const id of["type","year","broker"]){const s=$(id);s.textContent="";s.appendChild(new Option("All "+id+"s",""));} $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
   visibleCols=new Set(COLUMNS.map(c=>c.id)); sortId=null; page=0; $("colpanel").hidden=true;
@@ -586,11 +592,18 @@ function drawTable(){
     tbody.appendChild(tr);
   }
 }
+$("settings-btn").onclick=()=>{const s=$("settings");s.hidden=!s.hidden;
+  $("settings-btn").setAttribute("aria-expanded",String(!s.hidden));};
+$("clear-loaded").onclick=async()=>{allRows=[];seen=new Set();snapshotRows=[];snapshotAsOf="";
+  lotOverrides=[];logos={};render();await loadEmbedded();};
 $("drop").onclick=()=>$("file").click();
 $("file").onchange=e=>addFiles(e.target.files);
 for(const ev of["dragover","dragleave","drop"])$("drop").addEventListener(ev,e=>{e.preventDefault();
   $("drop").classList.toggle("over",ev==="dragover");
   if(ev==="drop")addFiles(e.dataTransfer.files);});
+document.addEventListener("dragover",e=>e.preventDefault());
+document.addEventListener("drop",e=>{e.preventDefault();
+  if(!$("fin").hidden&&e.dataTransfer.files.length)addFiles(e.dataTransfer.files);});
 for(const id of["q","type","year","broker"])$(id).addEventListener("input",()=>{page=0;drawCharts();drawPositions();drawTable();});
 $("pagesize").addEventListener("change",()=>{page=0;drawTable();});
 $("view-tx").onclick=()=>{showTx=!showTx;colTarget="transactions";applySections();};
