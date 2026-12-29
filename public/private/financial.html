@@ -25,6 +25,7 @@ main{padding:16px clamp(16px,4vw,64px) 40px;width:100%}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
 input,select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
+body.compact th,body.compact td{padding:3px 9px}
 th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--bg)}
 td.num,th.num{text-align:right}.flag{color:var(--warn);font-weight:700}
@@ -67,6 +68,17 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
   <p class="note">Load your local files — transactions, positions, lot-relief, logos. Files are read in your browser only, never uploaded.</p>
   <p class="note" id="settings-source"></p>
   <div id="drop">Drop CSV file(s) + logos.json here, or click to choose<input type="file" id="file" accept=".csv,.json" multiple hidden></div>
+  <div id="prefs">
+  <p><label>Table density <select id="pref-density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label></p>
+  <p><label>Rows per page <select id="pref-pagesize"><option value="25">25</option><option value="50">50</option><option value="100">100</option><option value="0">All</option></select></label></p>
+  <p><label>Sections at unlock <select id="pref-sections"><option value="both">Positions + Transactions</option><option value="pos">Positions only</option><option value="tx">Transactions only</option></select></label></p>
+  <p><label>Pie basis <select id="pref-piebasis"><option value="value">By value</option><option value="cost">By cost</option></select></label></p>
+  <p><label>Currency <select id="pref-currency"><option value="decimals">Decimals ($1,234.56)</option><option value="whole">Whole dollars</option><option value="compact">Compact ($1.2M)</option></select></label></p>
+  <p><label>Default year <select id="pref-year"><option value="all">All years</option><option value="latest">Latest year</option></select></label></p>
+  <p><label>FIFO-estimate label <select id="pref-fifolabel"><option value="always">Always show</option><option value="never">Never show</option></select></label></p>
+  <p><label>Idle lock <select id="pref-idle"><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select></label></p>
+  <p class="note">Preferences are session-only and cleared on Lock.</p>
+  </div>
   <p><button type="button" id="clear-loaded">Clear loaded data (back to embedded payload)</button></p>
 </section>
 <div id="app" hidden>
@@ -151,11 +163,11 @@ async function loadEmbedded(){
   }catch(e){ /* stale bundle after payload rotation: manual drop still works */ }
 }
 function showFin(){ $("gate").hidden=true; $("fin").hidden=false; armIdle(); loadEmbedded(); }
-const IDLE_LOCK_MS=5*60*1000; let idleTimer=null;
-function armIdle(){ if(idleTimer)clearTimeout(idleTimer); idleTimer=setTimeout(lock,IDLE_LOCK_MS); }
+let idleTimer=null;
+function armIdle(){ if(idleTimer)clearTimeout(idleTimer); const v=parseInt(prefs.idle,10);idleTimer=setTimeout(lock,([5,15,30].includes(v)?v:5)*60*1000); }
 function lock(){
   try{sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("fin-cols");}catch(e){}
-  allRows=[]; seen=new Set(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; $("settings").hidden=true; $("settings-btn").setAttribute("aria-expanded","false"); showPos=true; showTx=true; try{sessionStorage.removeItem("fin-sections");}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
+  allRows=[]; seen=new Set(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; $("settings").hidden=true; $("settings-btn").setAttribute("aria-expanded","false"); showPos=true; showTx=true; try{sessionStorage.removeItem("fin-sections");sessionStorage.removeItem("fin-prefs");}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
   $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("flows").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
   $("sugg").replaceChildren(); $("sugg").hidden=true; for(const id of["type","year","broker"]){const s=$(id);s.textContent="";s.appendChild(new Option("All "+id+"s",""));} $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
   visibleCols=new Set(COLUMNS.map(c=>c.id)); sortId=null; page=0; $("colpanel").hidden=true;
@@ -201,7 +213,13 @@ function classify(sym,price){ const o=classifications[sym]; if(o) return o;
  let vp=0; if(e[2]/price>0.5)vp++; if(e[3]/price>0.06)vp++; if(e[4]/price>0.02)vp++; if(e[5]/price>1)vp++;
  const gp=e[6], style=gp-vp>=2?"Growth":vp-gp>=2?"Value":"Blend";
  return {label:size+" "+style,sector:SECTORS[e[0]],industry:EMBEDDED_CLASS.industries[e[7]]||"—",size:size,style:style}; }
-const money = n => n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+let prefs={density:"comfortable",pagesize:"50",sections:"both",piebasis:"value",currency:"decimals",year:"all",fifolabel:"always",idle:"5"};
+try{const p=JSON.parse(sessionStorage.getItem("fin-prefs")||"null");if(p)prefs={...prefs,...p};}catch(e){}
+const money = n => prefs.currency==="compact"
+  ? "$"+Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:1}).format(n)
+  : n.toLocaleString("en-US",{style:"currency",currency:"USD",
+      minimumFractionDigits:prefs.currency==="whole"?0:2,
+      maximumFractionDigits:prefs.currency==="whole"?0:2});
 const num = v => { const n = parseFloat(String(v??"").replace(/[$,]/g,"")); return isNaN(n)?null:n; };
 function el(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n;}
 function parseCSV(text){
@@ -309,7 +327,9 @@ function render(){
   const fill=(id,label,vals)=>{const s=$(id),cur=s.value;s.textContent="";s.appendChild(new Option(label,""));
     for(const v of vals)s.appendChild(new Option(v,v)); if(vals.includes(cur))s.value=cur;};
   fill("type","All types",[...new Set(allRows.map(r=>r._type))].sort());
-  fill("year","All years",[...new Set(allRows.map(r=>(r.trade_date||"").slice(0,4)))].filter(Boolean).sort());
+  const years=[...new Set(allRows.map(r=>(r.trade_date||"").slice(0,4)))].filter(Boolean).sort();
+  fill("year","All years",years);
+  if(prefs.year==="latest"&&years.length&&!$("year").value)$("year").value=years[years.length-1];
   fill("broker","All brokers",[...new Set(allRows.map(r=>r.broker||""))].filter(Boolean).sort());
   drawTable();
 }
@@ -424,7 +444,7 @@ const POS_COLUMNS=[
  {id:"price",label:"Price",num:true,money:true,get:p=>p.price},
  {id:"mv",label:"Market value",num:true,money:true,get:p=>p.mv},
  {id:"basis",label:"Cost basis",num:true,money:true,get:p=>p.basis},
- {id:"gain",label:"Unrealized gain (FIFO est.)",num:true,money:true,get:p=>p.gain},
+ {id:"gain",label:"Unrealized gain",num:true,money:true,get:p=>p.gain},
  {id:"style",label:"Style (derived)",get:p=>p.label},
  {id:"sector",label:"Sector / Industry",get:p=>p.sector}];
 let visiblePosCols=new Set(POS_COLUMNS.map(c=>c.id));
@@ -436,7 +456,7 @@ function drawPositions(){
     (p.sector||"").toLowerCase().includes(q)||(p.industry||"").toLowerCase().includes(q));
   const asOf=snapshotAsOf||(allRows.length?allRows[allRows.length-1].trade_date:"");
   $("pos-asof").textContent=asOf?("As of "+asOf+(snapshotRows.length?" (statement snapshot)":" (derived from transactions)")):"";
-  $("pos-note").textContent="Cost basis: FIFO lot relief"+(lotOverrides.length?" with your specific-lot overrides applied first":"")+" — unrealized gain is a FIFO estimate unless the snapshot prints cost basis (snapshot wins). Prices: snapshot or last trade in your data. Δ flags derived-vs-snapshot quantity differences; never adjusted silently.";
+  $("pos-note").textContent=prefs.fifolabel==="never"?"":"Cost basis: FIFO lot relief"+(lotOverrides.length?" with your specific-lot overrides applied first":"")+" — unrealized gain is a FIFO estimate unless the snapshot prints cost basis (snapshot wins). Prices: snapshot or last trade in your data. Δ flags derived-vs-snapshot quantity differences; never adjusted silently.";
   const head=$("poshead"); head.textContent="";
   for(const col of POS_COLUMNS){ if(!visiblePosCols.has(col.id))continue;
     const th=el("th",col.num?"num":"",col.label); head.appendChild(th); }
@@ -489,7 +509,7 @@ function drawPositions(){
   const piesEl=$("pies"); piesEl.replaceChildren();
   const held=positions.filter(p=>p.symbol!=="CASH"&&p.mv);
   const mkPie=(title,key,order,desc)=>{
-    const rows=held.map(p=>({principal_amount:String(Math.abs(p.mv)),_c:p}));
+    const rows=held.map(p=>({principal_amount:String(Math.abs(prefs.piebasis==="cost"?(p.basis??p.mv):p.mv)),_c:p}));
     piesEl.appendChild(pie(title,rows,r=>{const v=r._c[key];return v&&v!=="—"?v:"Unknown";},order,desc));};
   mkPie("Style mix","style",["Growth","Value","Blend","Unknown"],"Holdings by investment style (value/growth), derived from EDGAR data; Unknown means unclassified, never guessed.");
   mkPie("Size mix","size",["Large","Mid","Small","Unknown"],"Holdings by company size: Large ≥$10B, Mid $2–10B, Small <$2B market cap.");
@@ -592,6 +612,21 @@ function drawTable(){
     tbody.appendChild(tr);
   }
 }
+function applyPrefs(){
+  document.body.classList.toggle("compact",prefs.density==="compact");
+  $("pagesize").value=prefs.pagesize;
+  for(const k of Object.keys(prefs)){const s=$("pref-"+k);if(s)s.value=prefs[k];}
+  try{sessionStorage.setItem("fin-prefs",JSON.stringify(prefs));}catch(e){}
+  armIdle();
+}
+for(const k of["density","pagesize","sections","piebasis","currency","year","fifolabel","idle"]){
+  $("pref-"+k).addEventListener("change",e=>{prefs[k]=e.target.value;applyPrefs();
+    if(k==="sections"){showPos=prefs.sections!=="tx";showTx=prefs.sections!=="pos";applySections();}
+    render();});
+}
+applyPrefs();
+if(prefs.sections!=="both"&&!sessionStorage.getItem("fin-sections")){
+  showPos=prefs.sections!=="tx";showTx=prefs.sections!=="pos";}
 $("settings-btn").onclick=()=>{const s=$("settings");s.hidden=!s.hidden;
   $("settings-btn").setAttribute("aria-expanded",String(!s.hidden));};
 $("clear-loaded").onclick=async()=>{allRows=[];seen=new Set();snapshotRows=[];snapshotAsOf="";
