@@ -19,14 +19,14 @@ main{padding:16px 28px 40px;max-width:1200px;margin:auto}
 .card .v{font-size:22px;font-weight:650;margin-top:4px}
 .bar-row{display:grid;grid-template-columns:74px 1fr 110px;gap:10px;align-items:center;margin:5px 0;font-size:13px}
 .bar{height:14px;background:var(--card);border-radius:4px;overflow:hidden;display:flex}
-.bar .b{background:var(--acc)}.bar .s{background:var(--good)}
+.bar .b{background:var(--good)}.bar .s{background:var(--bad)}
 .controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
 input,select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th{color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--bg)}
 td.num,th.num{text-align:right}.flag{color:var(--warn);font-weight:700}
-.pill{border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-size:12px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-size:12px}.pill.buy{color:var(--good);border-color:var(--good)}.pill.sell{color:var(--bad);border-color:var(--bad)}
 .note{color:var(--mut);font-size:13px}
 
 #gate{max-width:26rem;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
@@ -46,7 +46,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
 <div id="drop">Drop CSV file(s) here, or click to choose<input type="file" id="file" accept=".csv" multiple hidden></div>
 <div id="app" hidden>
   <div class="cards" id="cards"></div><p class="note" id="style-agg"></p>
-  <h3>Principal by month <span class="note">(blue buys · green sells)</span></h3>
+  <h3>Principal by month <span class="note">(green buys · red sells)</span></h3>
   <div id="months"></div>
   <div class="controls">
     <span class="qwrap"><input id="q" placeholder="Search symbol / type / source…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg"><div id="sugg" role="listbox" hidden></div></span>
@@ -243,7 +243,7 @@ function drawTable(){
   for(const r of rows){
     const tr=document.createElement("tr");
     tr.appendChild(el("td","",r.trade_date||""));
-    const typeTd=document.createElement("td"); typeTd.appendChild(el("span","pill",r._type)); tr.appendChild(typeTd);
+    const typeTd=document.createElement("td"); typeTd.appendChild(el("span","pill"+(r._type==="BUY"?" buy":r._type==="SELL"?" sell":""),r._type)); tr.appendChild(typeTd);
     tr.appendChild(el("td","",r.symbol||"—"));
     tr.appendChild(el("td","num",r.quantity||"—"));
     tr.appendChild(el("td","num",fmt(r.price)));
