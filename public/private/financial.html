@@ -88,6 +88,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
   <div class="pref-row"><span>Density</span><span class="seg" role="group"><button type="button" data-pref="density" data-val="compact" aria-pressed="false">Compact</button><button type="button" data-pref="density" data-val="comfortable" aria-pressed="false">Comfortable</button></span></div>
   <div class="pref-row"><span>Rows per page</span><span class="seg" role="group"><button type="button" data-pref="pagesize" data-val="25" aria-pressed="false">25</button><button type="button" data-pref="pagesize" data-val="50" aria-pressed="false">50</button><button type="button" data-pref="pagesize" data-val="100" aria-pressed="false">100</button><button type="button" data-pref="pagesize" data-val="0" aria-pressed="false">All</button></span></div>
   <div class="pref-row"><span>Sections at unlock</span><span class="seg" role="group"><button type="button" data-pref="sections" data-val="both" aria-pressed="false">Both</button><button type="button" data-pref="sections" data-val="pos" aria-pressed="false">Positions</button><button type="button" data-pref="sections" data-val="tx" aria-pressed="false">Txns</button></span></div>
+  <div class="pref-row"><span>Hide dollar values<br><span class="note">Mask amounts when showing someone else your screen. Chart shapes stay visible.</span></span><span class="seg" role="group"><button type="button" data-pref="hidevalues" data-val="off" aria-pressed="false">Off</button><button type="button" data-pref="hidevalues" data-val="on" aria-pressed="false">On</button></span></div>
   <p class="eyebrow">Numbers</p>
   <div class="pref-row"><span>Pie basis</span><span class="seg" role="group"><button type="button" data-pref="piebasis" data-val="value" aria-pressed="false">Value</button><button type="button" data-pref="piebasis" data-val="cost" aria-pressed="false">Cost</button></span></div>
   <div class="pref-row"><span>Currency</span><span class="seg" role="group"><button type="button" data-pref="currency" data-val="decimals" aria-pressed="false">$1,234.56</button><button type="button" data-pref="currency" data-val="whole" aria-pressed="false">$1,235</button><button type="button" data-pref="currency" data-val="compact" aria-pressed="false">$1.2M</button></span></div>
@@ -228,9 +229,9 @@ function classify(sym,price){ const o=classifications[sym]; if(o) return o;
  let vp=0; if(e[2]/price>0.5)vp++; if(e[3]/price>0.06)vp++; if(e[4]/price>0.02)vp++; if(e[5]/price>1)vp++;
  const gp=e[6], style=gp-vp>=2?"Growth":vp-gp>=2?"Value":"Blend";
  return {label:size+" "+style,sector:SECTORS[e[0]],industry:EMBEDDED_CLASS.industries[e[7]]||"—",size:size,style:style}; }
-let prefs={density:"comfortable",pagesize:"50",sections:"both",piebasis:"value",currency:"decimals",year:"all",fifolabel:"always",idle:"5"};
+let prefs={density:"comfortable",pagesize:"50",sections:"both",piebasis:"value",currency:"decimals",year:"all",fifolabel:"always",idle:"5",hidevalues:"off"};
 try{const p=JSON.parse(sessionStorage.getItem("fin-prefs")||"null");if(p)prefs={...prefs,...p};}catch(e){}
-const money = n => prefs.currency==="compact"
+const money = n => prefs.hidevalues==="on" ? "$•••" : prefs.currency==="compact"
   ? "$"+Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:1}).format(n)
   : n.toLocaleString("en-US",{style:"currency",currency:"USD",
       minimumFractionDigits:prefs.currency==="whole"?0:2,
