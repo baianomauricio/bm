@@ -366,7 +366,7 @@ function drawValueChart(){
   const all=[...pts,...invested,...daily];
   const t0=Math.min(...all.map(p=>Date.parse(p.d))), t1=Math.max(...all.map(p=>Date.parse(p.d)));
   const vmax=Math.max(...all.map(p=>p.v),0), vmin=Math.min(...all.map(p=>p.v),0);
-  const W=960,H=320,PL=70,PR=16,PT=14,PB=30;
+  const W=1200,H=540,PL=84,PR=20,PT=18,PB=36;
   const X=d=>PL+(t1===t0?0.5:(Date.parse(d)-t0)/(t1-t0))*(W-PL-PR);
   const Y=v=>PT+(1-(v-vmin)/((vmax-vmin)||1))*(H-PT-PB);
   const NS="http://www.w3.org/2000/svg";
@@ -377,7 +377,7 @@ function drawValueChart(){
     for(const k in attrs)n.setAttribute(k,attrs[k]); if(text!==undefined)n.textContent=text; svg.appendChild(n); return n;};
   for(let i=0;i<=4;i++){ const v=vmin+(vmax-vmin)*i/4, y=Y(v);
     mk("line",{x1:PL,x2:W-PR,y1:y,y2:y,stroke:"#e5e5e5"});
-    mk("text",{x:PL-8,y:y+4,"text-anchor":"end","font-size":"12",fill:"#777"},money(v)); }
+    mk("text",{x:PL-8,y:y+4,"text-anchor":"end","font-size":"14",fill:"#777"},money(v)); }
   const line=(series,color,dash)=>{ if(series.length<2)return;
     mk("polyline",{points:series.map(p=>X(p.d)+","+Y(p.v)).join(" "),fill:"none",stroke:color,"stroke-width":"2.5",...(dash?{"stroke-dasharray":"6 4"}:{})}); };
   line(invested,"#777",true); if(daily.length)line(daily,"#222",false); else line(pts,"#222",false);
