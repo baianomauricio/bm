@@ -441,7 +441,7 @@ function drawValueChart(){
     host.textContent="";
     const chart=Highcharts.stockChart(host,{chart:{height:560,backgroundColor:"#fff",
         style:{fontFamily:"system-ui"}},
-      credits:{enabled:false},accessibility:{enabled:false},
+      accessibility:{enabled:false},
       rangeSelector:{selected:3,buttons:[{type:"year",count:1,text:"1Y"},{type:"year",count:5,text:"5Y"},
         {type:"year",count:10,text:"10Y"},{type:"all",text:"All"}]},
       navigator:{enabled:true},scrollbar:{enabled:false},
