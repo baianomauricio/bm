@@ -174,6 +174,8 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
     <p class="note">Money you put in vs. took out each month — deposits minus withdrawals, excluding market gains and losses.</p>
     <div id="flows"></div><p class="note" id="flows-empty" hidden>No deposit or withdrawal rows in the current filter.</p></div>
     </div>
+    <div class="controls"><button type="button" id="manage-btn" aria-pressed="false">Manage transactions</button></div>
+    <div id="manage-panel" hidden></div>
     <div style="overflow:auto;max-height:70vh"><table><thead><tr id="headrow"></tr></thead><tbody id="rows"></tbody></table></div>
     <p class="note" id="empty" hidden>No rows match the current filters.</p>
   </section>
@@ -223,7 +225,7 @@ let idleTimer=null;
 function armIdle(){ if(idleTimer)clearTimeout(idleTimer); const v=parseInt(prefs.idle,10);idleTimer=setTimeout(lock,([5,15,30].includes(v)?v:5)*60*1000); }
 function lock(){
   try{sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("fin-cols");}catch(e){}
-  allRows=[]; seen=new Set(); loadedFiles=[]; dupDetails=[]; drawLoaded(); const _t=$("toast"); if(_t)_t.remove(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; $("settings").hidden=true; $("settings-overlay").hidden=true; $("settings-btn").setAttribute("aria-expanded","false"); showPos=true; showTx=true; showAn=false; showChart=true; valueRange={preset:"All",start:"",end:""}; try{sessionStorage.removeItem("fin-sections");sessionStorage.removeItem("fin-prefs");}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
+  allRows=[]; seen=new Set(); loadedFiles=[]; dupDetails=[]; manageOn=false; undoStack=[]; drawLoaded(); const _t=$("toast"); if(_t)_t.remove(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; $("settings").hidden=true; $("settings-overlay").hidden=true; $("settings-btn").setAttribute("aria-expanded","false"); showPos=true; showTx=true; showAn=false; showChart=true; valueRange={preset:"All",start:"",end:""}; try{sessionStorage.removeItem("fin-sections");sessionStorage.removeItem("fin-prefs");}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
   $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("value-chart").textContent=""; $("value-legend").textContent=""; $("value-chart").textContent=""; $("an-cards").textContent=""; $("an-summary").textContent=""; snapshotsByDate={}; prices={}; $("flows").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
   $("sugg").replaceChildren(); $("sugg").hidden=true; for(const id of["type","year","broker"]){const s=$(id);s.textContent="";s.appendChild(new Option("All "+id+"s",""));} $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
   visibleCols=new Set(COLUMNS.map(c=>c.id)); sortId=null; page=0; $("colpanel").hidden=true;
@@ -393,7 +395,7 @@ function drawValueChart(){
   const dates=Object.keys(snapshotsByDate).sort();
   const pts=dates.filter(inRange).map(d=>({d,v:snapshotsByDate[d].reduce((s,r)=>{ if(broker&&r.broker&&r.broker!==broker)return s;
     const mv=num(r.market_value)??((num(r.quantity)??0)*(num(r.price)??0)); return s+mv; },0)})).filter(p=>p.v);
-  const rows=allRows.filter(r=>!broker||(r.broker||"")===broker);
+  const rows=allRows.filter(r=>!r._deleted&&(!broker||(r.broker||"")===broker));
   let daily=[];
   const priceDates=[...new Set(Object.values(prices).flatMap(o=>Object.keys(o||{})))].sort().filter(inRange);
   if(priceDates.length&&rows.length){
@@ -1032,7 +1034,7 @@ function drawColPanel(){
 function drawTable(){
   const lastPrice={}; for(const r of allRows){const s=(r.symbol||"").toUpperCase(),p=num(r.price); if(s&&p)lastPrice[s]=p;}
   const q=$("q").value.toLowerCase(),t=$("type").value,y=$("year").value,b=$("broker").value;
-  const rows=allRows.filter(r=>(!t||r._type===t)&&(!y||(r.trade_date||"").startsWith(y))&&(!b||(r.broker||"")===b)&&
+  const rows=allRows.filter(r=>!r._deleted&&(!t||r._type===t)&&(!y||(r.trade_date||"").startsWith(y))&&(!b||(r.broker||"")===b)&&
     (!q||JSON.stringify(r).toLowerCase().includes(q)||JSON.stringify(classifyRow(r,lastPrice).c||{}).toLowerCase().includes(q)));
   if(sortId){const col=COLUMNS.find(c=>c.id===sortId);
     rows.sort((a,b)=>{const va=col.sort(a,classifyRow(a,lastPrice).c),vb=col.sort(b,classifyRow(b,lastPrice).c);
@@ -1063,16 +1065,55 @@ function drawTable(){
       if(col.id==="type"){const td=document.createElement("td");
         td.appendChild(el("span","pill"+(r._type==="BUY"?" buy":r._type==="SELL"?" sell":""),r._type)); tr.appendChild(td);}
       else if(col.id==="symbol"){const td=el("td","",r.symbol||"—");
-        if(cr.opt)td.appendChild(el("span","pill","Option · "+cr.opt.underlying+" "+cr.opt.kind)); tr.appendChild(td);}
+        if(cr.opt)td.appendChild(el("span","pill","Option · "+cr.opt.underlying+" "+cr.opt.kind)); if(r._edited)td.appendChild(el("span","pill","edited")); tr.appendChild(td);}
       else if(col.id==="sector"){const td=el("td","",(cr.c||{}).sector||"—");
         if(cr.c&&cr.c.industry&&cr.c.industry!=="—")td.appendChild(el("div","note",cr.c.industry)); tr.appendChild(td);}
       else if(col.id==="flag")tr.appendChild(el("td","flag",r._flag?"⚠":""));
       else if(col.id==="source")tr.appendChild(el("td","note",col.get(r,cr.c)));
       else tr.appendChild(el("td",col.num?"num":"",col.money?fmt(col.get(r,cr.c)):col.get(r,cr.c)));
     }
+    if(manageOn){ const td=document.createElement("td");
+      const eb=el("button","","Edit"); eb.type="button"; eb.onclick=()=>editRow(r);
+      const db=el("button","","Delete"); db.type="button"; db.onclick=()=>{ r._deleted=true; undoStack.push(r); render(); drawManage(); toast("Row deleted \u2014 Undo in Manage panel"); };
+      td.append(eb,db); tr.appendChild(td); }
     tbody.appendChild(tr);
   }
 }
+let manageOn=false, undoStack=[];
+function drawManage(){ const p=$("manage-panel"); p.textContent=""; if(!manageOn){p.hidden=true;return;} p.hidden=false;
+  const mk=(label,fn)=>{const b=el("button","",label);b.type="button";b.onclick=fn;p.appendChild(b);return b;};
+  mk("Add manual row",()=>editRow(null));
+  mk("Undo delete ("+undoStack.length+")",()=>{ const r=undoStack.pop(); if(r){delete r._deleted; render(); drawManage();} });
+  mk("Find near-duplicates",()=>{ const seen2={}, out=[];
+    for(const r of allRows){ if(r._deleted)continue;
+      const k=[r.trade_date,(r.symbol||"").toUpperCase(),r.quantity,r.settlement_amount].join("|");
+      if(seen2[k])out.push(k+" (refs "+(seen2[k].reference_number||"?")+" / "+(r.reference_number||"?")+")"); else seen2[k]=r; }
+    const d=el("div","note",out.length?out.length+" near-duplicate group(s): "+out.slice(0,20).join(" \u00b7 "):"No near-duplicates found.");
+    p.appendChild(d); });
+  const dl=(name,text)=>{ const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([text],{type:"text/csv"})); a.download=name; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000); };
+  const csvOf=rows=>{ const cols=[...new Set(rows.flatMap(r=>Object.keys(r).filter(k=>!k.startsWith("_"))))];
+    const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+    return cols.join(",")+"\n"+rows.map(r=>cols.map(c=>esc(r[c])).join(",")).join("\n"); };
+  mk("Export corrected CSV",()=>{ if(confirm("This downloads PLAINTEXT transactions to this device. Continue?"))
+    dl("transactions-corrected.csv",csvOf(allRows.filter(r=>!r._deleted))); });
+  mk("Export overrides for encryptor",()=>{ if(confirm("This downloads PLAINTEXT edited/added rows. Continue?"))
+    dl("overrides.csv",csvOf(allRows.filter(r=>r._edited&&!r._deleted))); });
+  p.appendChild(el("p","note","Session overlay only \u2014 source CSV untouched. Lock wipes unexported edits."));
+}
+function editRow(r){ const p=$("manage-panel"); p.hidden=false;
+  const fields=["trade_date","transaction_type","symbol","quantity","price","principal_amount","settlement_amount","description"];
+  const inputs={}; const wrap=el("div","controls","");
+  for(const fld of fields){ const i=document.createElement("input"); i.placeholder=fld;
+    i.value=r?(r[fld]??""):""; i.setAttribute("aria-label",fld); inputs[fld]=i; wrap.appendChild(i); }
+  const save=el("button","","Save row"); save.type="button";
+  save.onclick=()=>{ const target=r||{}; for(const fld of fields)target[fld]=inputs[fld].value;
+    target._edited=true; target._type=normType(target); target._flag=flagged(target);
+    if(!r)allRows.push(target);
+    allRows.sort((a,b)=>(a.trade_date||"").localeCompare(b.trade_date||""));
+    render(); drawManage(); toast("Row saved (session overlay)"); };
+  wrap.appendChild(save); p.appendChild(wrap); }
 function applyPrefs(){
   document.body.classList.toggle("compact",prefs.density==="compact");
   $("pagesize").value=prefs.pagesize;
@@ -1118,6 +1159,7 @@ for(const id of["q","type","year","broker"])$(id).addEventListener("input",()=>{
 $("pagesize").addEventListener("change",()=>{page=0;drawTable();});
 $("view-tx").onclick=()=>{showTx=!showTx;colTarget="transactions";applySections();};
 $("view-an").onclick=()=>{showAn=!showAn;applySections();if(showAn)drawAnalysis();};
+$("manage-btn").onclick=()=>{manageOn=!manageOn;$("manage-btn").setAttribute("aria-pressed",String(manageOn));drawManage();drawTable();};
 $("view-chart").onclick=()=>{showChart=!showChart;applySections();if(showChart)drawValueChart();};
 for(const id of["an-style","an-size","an-sector"])$(id).addEventListener("input",drawAnalysis);
 $("view-pos").onclick=()=>{showPos=!showPos;colTarget="positions";applySections();if(showPos)drawPositions();};
