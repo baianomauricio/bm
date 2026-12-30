@@ -381,7 +381,7 @@ function drawValueChart(){
   const startI=mkDate(valueRange.start,"Range start"), endI=mkDate(valueRange.end,"Range end");
   const applyB=el("button","","Apply range"); applyB.type="button";
   applyB.onclick=()=>{valueRange={preset:"Custom",start:startI.value,end:endI.value};drawValueChart();};
-  rangeEl.append(startI,endI,applyB);
+  const dateWrap=el("span","controls",""); dateWrap.style.marginLeft="auto"; dateWrap.append(startI,endI,applyB); rangeEl.style.display="flex"; rangeEl.style.flexWrap="wrap"; rangeEl.style.gap="6px"; rangeEl.appendChild(dateWrap);
   const inRange=d=>{ const now=Date.now();
     if(valueRange.preset==="Custom")return (!valueRange.start||d>=valueRange.start)&&(!valueRange.end||d<=valueRange.end);
     if(valueRange.preset==="All")return true;
@@ -423,7 +423,7 @@ function drawValueChart(){
   const all=[...pts,...invested,...daily];
   const t0=all.length?Math.min(...all.map(p=>Date.parse(p.d))):Date.parse("2005-01-01"), t1=all.length?Math.max(...all.map(p=>Date.parse(p.d))):Date.now();
   const vmax=all.length?Math.max(...all.map(p=>p.v),0):1, vmin=all.length?Math.min(...all.map(p=>p.v),0):0;
-  const W=1200,H=540,PL=110,PR=20,PT=18,PB=36;
+  const W=1200,H=540,PL=20,PR=110,PT=18,PB=36;
   const X=d=>PL+(t1===t0?0.5:(Date.parse(d)-t0)/(t1-t0))*(W-PL-PR);
   const Y=v=>PT+(1-(v-vmin)/((vmax-vmin)||1))*(H-PT-PB);
   const NS="http://www.w3.org/2000/svg";
@@ -434,7 +434,7 @@ function drawValueChart(){
     for(const k in attrs)n.setAttribute(k,attrs[k]); if(text!==undefined)n.textContent=text; svg.appendChild(n); return n;};
   for(let i=0;i<=4;i++){ const v=vmin+(vmax-vmin)*i/4, y=Y(v);
     mk("line",{x1:PL,x2:W-PR,y1:y,y2:y,stroke:"#e5e5e5"});
-    mk("text",{x:PL-8,y:y+4,"text-anchor":"end","font-size":"14",fill:"#777"},money(v)); }
+    mk("text",{x:W-PR+8,y:y+4,"font-size":"14",fill:"#777"},money(v)); }
   const line=(series,color,dash)=>{ if(series.length<2)return;
     mk("polyline",{points:series.map(p=>X(p.d)+","+Y(p.v)).join(" "),fill:"none",stroke:color,"stroke-width":"2.5",...(dash?{"stroke-dasharray":"6 4"}:{})}); };
   line(invested,"#777",true); if(daily.length)line(daily,"#222",false); else line(pts,"#222",false);
@@ -465,7 +465,19 @@ function drawValueChart(){
   }
   mk("text",{x:PL,y:H-8,"font-size":"12",fill:"#777"},new Date(t0).toISOString().slice(0,10));
   mk("text",{x:W-PR,y:H-8,"text-anchor":"end","font-size":"12",fill:"#777"},new Date(t1).toISOString().slice(0,10));
-  host.appendChild(svg);
+  const cross=mk("line",{y1:PT,y2:H-PB,stroke:"#bbb","stroke-dasharray":"4 4",visibility:"hidden"});
+  const tip=el("div","note",""); tip.style.cssText="position:absolute;background:#222;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;pointer-events:none;display:none;z-index:5";
+  host.style.position="relative";
+  svg.addEventListener("pointermove",e=>{ const rect=svg.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/rect.width*W;
+    if(x<PL||x>W-PR){cross.setAttribute("visibility","hidden");tip.style.display="none";return;}
+    const d=new Date(t0+(x-PL)/(W-PL-PR)*(t1-t0)).toISOString().slice(0,10);
+    cross.setAttribute("x1",x); cross.setAttribute("x2",x); cross.setAttribute("visibility","visible");
+    tip.textContent=d+" \u00b7 value "+money(valueAt(d));
+    tip.style.display="block"; tip.style.left=Math.min(rect.width-180,e.clientX-rect.left+14)+"px";
+    tip.style.top=(e.clientY-rect.top+14)+"px"; });
+  svg.addEventListener("pointerleave",()=>{cross.setAttribute("visibility","hidden");tip.style.display="none";});
+  host.appendChild(svg); host.appendChild(tip);
   // Navigator overview strip (full history, rubberband selection)
   const fullDaily=Object.keys(prices).length?null:null;
   const navSeries=Object.keys(snapshotsByDate).sort().map(d=>({d,v:snapshotsByDate[d].reduce((s,r)=>{
