@@ -409,6 +409,69 @@ function drawValueChart(){
   mk("text",{x:PL,y:H-8,"font-size":"12",fill:"#777"},new Date(t0).toISOString().slice(0,10));
   mk("text",{x:W-PR,y:H-8,"text-anchor":"end","font-size":"12",fill:"#777"},new Date(t1).toISOString().slice(0,10));
   host.appendChild(svg);
+  // Navigator overview strip (full history, rubberband selection)
+  const fullDaily=Object.keys(prices).length?null:null;
+  const navSeries=(daily.length?daily:pts);
+  const allDates=[...new Set([...Object.keys(snapshotsByDate),
+    ...Object.values(prices).flatMap(o=>Object.keys(o||{})),
+    ...rows.map(r=>r.trade_date).filter(Boolean)])].sort();
+  if(allDates.length>1){
+    const n0=Date.parse(allDates[0]), n1=Date.parse(allDates[allDates.length-1]);
+    const NW=W, NH=56, NPL=PL, NPR=PR;
+    const NX=d=>NPL+(Date.parse(d)-n0)/((n1-n0)||1)*(NW-NPL-NPR);
+    const nav=document.createElementNS(NS,"svg");
+    nav.setAttribute("viewBox","0 0 "+NW+" "+NH);
+    nav.setAttribute("style","width:100%;height:56px;display:block;touch-action:none");
+    nav.setAttribute("aria-label","Chart navigator: drag to select range");
+    const nmk=(tag,attrs)=>{const n=document.createElementNS(NS,tag);
+      for(const k in attrs)n.setAttribute(k,attrs[k]); nav.appendChild(n); return n;};
+    if(navSeries.length>1){
+      const vs=navSeries.map(p=>p.v), mn=Math.min(...vs), mx=Math.max(...vs);
+      nmk("polyline",{points:navSeries.map(p=>NX(p.d)+","+(NH-8-(p.v-mn)/((mx-mn)||1)*(NH-16))).join(" "),
+        fill:"none",stroke:"#999","stroke-width":"1.5"});
+    }
+    let selStart=valueRange.preset==="Custom"&&valueRange.start?valueRange.start:allDates[0];
+    let selEnd=valueRange.preset==="Custom"&&valueRange.end?valueRange.end:allDates[allDates.length-1];
+    if(valueRange.preset!=="Custom"&&valueRange.preset!=="All"){
+      const yrs=parseInt(valueRange.preset,10);
+      selStart=new Date(Date.now()-yrs*365.25*864e5).toISOString().slice(0,10);
+      if(selStart<allDates[0])selStart=allDates[0];
+    }
+    const x1=NX(selStart), x2=NX(selEnd);
+    nmk("rect",{x:NPL,y:4,width:NW-NPL-NPR,height:NH-12,fill:"#f0f0f0"});
+    const win=nmk("rect",{x:x1,y:4,width:Math.max(8,x2-x1),height:NH-12,fill:"#fff",stroke:"#222","stroke-width":"1.5",style:"cursor:move"});
+    const hL=nmk("rect",{x:x1-4,y:4,width:8,height:NH-12,fill:"#222",style:"cursor:ew-resize",tabindex:"0",role:"slider","aria-label":"Range start handle"});
+    const hR=nmk("rect",{x:x2-4,y:4,width:8,height:NH-12,fill:"#222",style:"cursor:ew-resize",tabindex:"0",role:"slider","aria-label":"Range end handle"});
+    const toDate=x=>new Date(n0+(x-NPL)/(NW-NPL-NPR)*(n1-n0)).toISOString().slice(0,10);
+    const commit=(a,b)=>{ valueRange={preset:"Custom",start:a,end:b}; drawValueChart(); };
+    const drag=(node,mode)=>{ node.addEventListener("pointerdown",e=>{ e.preventDefault();
+      const rect=nav.getBoundingClientRect(), scale=NW/rect.width;
+      const startX=(e.clientX-rect.left)*scale, origL=x1, origR=x2;
+      const move=ev=>{ const dx=(ev.clientX-rect.left)*scale-startX;
+        let a=origL, b=origR;
+        if(mode==="left")a=Math.min(origR-8,Math.max(NPL,origL+dx));
+        else if(mode==="right")b=Math.max(origL+8,Math.min(NW-NPR,origR+dx));
+        else{ const w=origR-origL; a=Math.max(NPL,Math.min(NW-NPR-w,origL+dx)); b=a+w; }
+        win.setAttribute("x",a); win.setAttribute("width",b-a);
+        hL.setAttribute("x",a-4); hR.setAttribute("x",b-4);
+        node._a=a; node._b=b; };
+      const up=()=>{ window.removeEventListener("pointermove",move);
+        window.removeEventListener("pointerup",up);
+        if(node._a!==undefined)commit(toDate(node._a),toDate(node._b)); };
+      window.addEventListener("pointermove",move);
+      window.addEventListener("pointerup",up); }); };
+    drag(hL,"left"); drag(hR,"right"); drag(win,"pan");
+    const key=(node,isStart)=>node.addEventListener("keydown",e=>{
+      const step=e.shiftKey?30:7; let d=new Date(Date.parse(isStart?selStart:selEnd));
+      if(e.key==="ArrowLeft")d=new Date(d.getTime()-step*864e5);
+      else if(e.key==="ArrowRight")d=new Date(d.getTime()+step*864e5);
+      else return;
+      e.preventDefault();
+      const ds=d.toISOString().slice(0,10);
+      commit(isStart?ds:selStart, isStart?selEnd:ds); });
+    key(hL,true); key(hR,false);
+    host.appendChild(nav);
+  }
   if(pts.length&&invested.length){ const gap=pts[pts.length-1].v-invested[invested.length-1].v;
     host.appendChild(el("p","note","Latest snapshot "+money(pts[pts.length-1].v)+" · net invested "+money(invested[invested.length-1].v)+" · gap (gain) "+money(gap)+".")); }
 }
