@@ -215,7 +215,7 @@ let idleTimer=null;
 function armIdle(){ if(idleTimer)clearTimeout(idleTimer); const v=parseInt(prefs.idle,10);idleTimer=setTimeout(lock,([5,15,30].includes(v)?v:5)*60*1000); }
 function lock(){
   try{sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("fin-cols");}catch(e){}
-  allRows=[]; seen=new Set(); loadedFiles=[]; drawLoaded(); const _t=$("toast"); if(_t)_t.remove(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; $("settings").hidden=true; $("settings-overlay").hidden=true; $("settings-btn").setAttribute("aria-expanded","false"); showPos=true; showTx=true; showAn=false; showChart=true; valueRange={preset:"All",start:"",end:""}; try{sessionStorage.removeItem("fin-sections");sessionStorage.removeItem("fin-prefs");}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
+  allRows=[]; seen=new Set(); loadedFiles=[]; dupDetails=[]; drawLoaded(); const _t=$("toast"); if(_t)_t.remove(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; $("settings").hidden=true; $("settings-overlay").hidden=true; $("settings-btn").setAttribute("aria-expanded","false"); showPos=true; showTx=true; showAn=false; showChart=true; valueRange={preset:"All",start:"",end:""}; try{sessionStorage.removeItem("fin-sections");sessionStorage.removeItem("fin-prefs");}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
   $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("value-chart").textContent=""; $("value-legend").textContent=""; $("value-chart").textContent=""; $("an-cards").textContent=""; $("an-summary").textContent=""; snapshotsByDate={}; prices={}; $("flows").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
   $("sugg").replaceChildren(); $("sugg").hidden=true; for(const id of["type","year","broker"]){const s=$(id);s.textContent="";s.appendChild(new Option("All "+id+"s",""));} $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
   visibleCols=new Set(COLUMNS.map(c=>c.id)); sortId=null; page=0; $("colpanel").hidden=true;
@@ -310,14 +310,18 @@ function flagged(r){
   if(st!==null&&pr!==null&&Math.min(Math.abs(Math.abs(st)-Math.abs(Math.abs(pr)+fee)),Math.abs(Math.abs(st)-Math.abs(Math.abs(pr)-fee)))>0.02)return true;
   return false;
 }
-let loadedFiles=[];
+let loadedFiles=[], dupDetails=[];
 function toast(msg){ let el=$("toast"); if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");el.setAttribute("aria-live","polite");document.body.appendChild(el);}
   el.textContent=""; el.appendChild(document.createTextNode(msg));
   const x=document.createElement("button"); x.type="button"; x.textContent="\u00d7"; x.setAttribute("aria-label","Dismiss");
   x.onclick=()=>el.remove(); el.appendChild(x);
   clearTimeout(el._t); el._t=setTimeout(()=>el.remove(),6000); }
 function drawLoaded(){ const host=$("loaded-files"); if(!host)return; host.textContent="";
-  for(const s of loadedFiles){ const d=document.createElement("div"); d.textContent=s; host.appendChild(d); } }
+  for(const s of loadedFiles){ const d=document.createElement("div"); d.textContent=s; host.appendChild(d); }
+  if(dupDetails.length){ const h=document.createElement("div"); h.style.fontWeight="600"; h.style.marginTop="6px";
+    h.textContent="Duplicates skipped ("+dupDetails.length+"):"; host.appendChild(h);
+    for(const s of dupDetails.slice(0,50)){ const d=document.createElement("div"); d.textContent="\u2022 "+s; host.appendChild(d); }
+    if(dupDetails.length>50){ const d=document.createElement("div"); d.textContent="\u2026 and "+(dupDetails.length-50)+" more"; host.appendChild(d); } } }
 async function addFiles(files){
   for(const f of files){
     if(/\.json$/i.test(f.name)){ try{const j=JSON.parse(await f.text());
@@ -346,7 +350,7 @@ async function addFiles(files){
       if(!r.reference_number&&r.transaction_no)r.reference_number=r.transaction_no;
       if(!r.description&&r.company_name)r.description=r.company_name;
       const k=(r.order_number&&r.reference_number)?r.order_number+"|"+r.reference_number:JSON.stringify(r);
-      if(seen.has(k)){dupes++;continue;} seen.add(k); added++;
+      if(seen.has(k)){dupes++; dupDetails.push((r.trade_date||"?")+" "+(r.transaction_type||"")+" "+(r.symbol||"")+" qty "+(r.quantity||"")+" $"+(r.settlement_amount??r.total_amount??"")+" ("+f.name+")"); continue;} seen.add(k); added++;
       if(r.trade_date){if(!lo||r.trade_date<lo)lo=r.trade_date; if(!hi||r.trade_date>hi)hi=r.trade_date;}
       r._type=normType(r); r._flag=flagged(r); allRows.push(r);
     }
