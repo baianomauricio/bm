@@ -411,7 +411,9 @@ function drawValueChart(){
   host.appendChild(svg);
   // Navigator overview strip (full history, rubberband selection)
   const fullDaily=Object.keys(prices).length?null:null;
-  const navSeries=(daily.length?daily:pts);
+  const navSeries=Object.keys(snapshotsByDate).sort().map(d=>({d,v:snapshotsByDate[d].reduce((s,r)=>{
+    if(broker&&r.broker&&r.broker!==broker)return s;
+    return s+(num(r.market_value)??((num(r.quantity)??0)*(num(r.price)??0))); },0)}));
   const allDates=[...new Set([...Object.keys(snapshotsByDate),
     ...Object.values(prices).flatMap(o=>Object.keys(o||{})),
     ...rows.map(r=>r.trade_date).filter(Boolean)])].sort();
