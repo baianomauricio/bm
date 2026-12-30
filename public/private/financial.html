@@ -689,7 +689,7 @@ function derivePositions(){
   const lastPrice={}; for(const r of allRows){const s=(r.symbol||"").toUpperCase(),p=num(r.price); if(s&&p)lastPrice[s]=p;}
   const broker=$("broker").value, map=new Map(), cash=new Map();
   const key=(b,s)=>b+"|"+s;
-  for(const r of allRows){
+  for(const r of allRows){ if(r._deleted)continue;
     const b=r.broker||""; if(broker&&b!==broker)continue;
     const sym=(r.symbol||"").toUpperCase(), q=num(r.quantity);
     const st=num(r.settlement_amount);
@@ -892,7 +892,7 @@ function drawAnalysisSummary(positions){
     line("Performance "+d0+" → "+d1+" (snapshot basis):","value change "+money(v1-v0)+
       " = contributions "+money(contrib)+" + market "+money(v1-v0-contrib));
   }
-  const flows=allRows.filter(r=>!r._deleted&&(r._type==="DEPOSIT"||r._type==="WITHDRAWAL")
+  const flows=allRows.filter(r=>!r._deleted&&(r._type==="DEPOSIT"||r._type==="WITHDRAWAL"))
     .map(r=>({d:r.trade_date,amt:(r._type==="DEPOSIT"?-1:1)*Math.abs(num(r.settlement_amount)??0)}));
   if(flows.length&&dates.length){
     const d1=dates[dates.length-1];
