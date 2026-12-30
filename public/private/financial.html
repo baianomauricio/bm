@@ -75,6 +75,8 @@ th button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;pad
 .pill{border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-size:12px}.pill.buy{color:var(--good);border-color:var(--good)}.pill.sell{color:var(--bad);border-color:var(--bad)}
 .note{color:var(--mut);font-size:13px}
 
+#pos-pager[hidden]{display:none}
+@media (max-width:600px){#posstrip{grid-auto-columns:100%}.poscard{min-width:0;gap:8px;padding:10px}}
 #gate{max-width:26rem;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
 #gate label{display:block;font-weight:600;margin-bottom:8px}
 #gate input{width:100%;font-size:1rem;padding:10px 12px;border-radius:8px}
@@ -140,7 +142,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
     <span class="colwrap"><button type="button" id="colbtn" aria-haspopup="true" aria-expanded="false">Columns ▾</button><div id="colpanel" role="group" aria-label="Show or hide columns" hidden></div></span>
     <select id="pagesize" aria-label="Rows per page"><option value="25">25 / page</option><option value="50" selected>50 / page</option><option value="100">100 / page</option><option value="0">All rows</option></select>
     <button type="button" id="prevpage">← Prev</button><button type="button" id="nextpage">Next →</button>
-    <span class="note" id="count"></span>
+    <span class="note" id="count"></span><button type="button" id="day-clear" hidden></button>
   </div>
   <p class="note" id="both-off" hidden>Both sections are off — toggle Positions or Transactions above to show one.</p>
   <section id="pos-section">
@@ -150,6 +152,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
     <div id="pies" style="display:flex;gap:32px;flex-wrap:wrap"></div>
     <p class="note" id="pos-note"></p>
     <div style="overflow:auto;max-height:70vh"><table><thead><tr id="poshead"></tr></thead><tbody id="posrows"></tbody></table></div>
+    <div class="controls" id="pos-pager" hidden><button type="button" id="pos-prev">← Prev</button><button type="button" id="pos-next">Next →</button><span class="note" id="pos-count"></span></div>
     <p class="note" id="pos-empty" hidden>No positions derived yet — load transactions or a positions snapshot CSV.</p>
   </section>
   <section id="an-section" hidden>
@@ -225,6 +228,7 @@ function showFin(){ $("gate").hidden=true; $("fin").hidden=false; armIdle(); loa
 let idleTimer=null;
 function armIdle(){ if(idleTimer)clearTimeout(idleTimer); const v=parseInt(prefs.idle,10);idleTimer=setTimeout(lock,([5,15,30].includes(v)?v:5)*60*1000); }
 function lock(){
+  destroyCharts(); dayFilter=""; posPage=0; $("day-clear").hidden=true; $("day-clear").textContent=""; $("pos-pager").hidden=true; $("pos-count").textContent="";
   try{sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("fin-cols");}catch(e){}
   allRows=[]; seen=new Set(); loadedFiles=[]; dupDetails=[]; manageOn=false; undoStack=[]; drawLoaded(); const _t=$("toast"); if(_t)_t.remove(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; $("settings").hidden=true; $("settings-overlay").hidden=true; $("settings-btn").setAttribute("aria-expanded","false"); showPos=true; showTx=true; showAn=false; showChart=true; valueRange={preset:"All",start:"",end:""}; try{sessionStorage.removeItem("fin-sections");sessionStorage.removeItem("fin-prefs");}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
   $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("value-chart").textContent=""; $("value-legend").textContent=""; $("value-chart").textContent=""; $("an-cards").textContent=""; $("an-summary").textContent=""; snapshotsByDate={}; prices={}; $("flows").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
@@ -274,7 +278,7 @@ function classify(sym,price){ const o=classifications[sym]; if(o) return o;
  return {label:size+" "+style,sector:SECTORS[e[0]],industry:EMBEDDED_CLASS.industries[e[7]]||"—",size:size,style:style}; }
 let prefs={density:"comfortable",pagesize:"50",sections:"both",piebasis:"value",currency:"decimals",year:"all",fifolabel:"always",idle:"5",hidevalues:"off"};
 try{const p=JSON.parse(sessionStorage.getItem("fin-prefs")||"null");if(p)prefs={...prefs,...p};}catch(e){}
-const money = n => prefs.hidevalues==="on" ? "$•••" : prefs.currency==="compact"
+const money = n => n===null||n===undefined ? "—" : prefs.hidevalues==="on" ? "$•••" : prefs.currency==="compact"
   ? "$"+Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:1}).format(n)
   : n.toLocaleString("en-US",{style:"currency",currency:"USD",
       minimumFractionDigits:prefs.currency==="whole"?0:2,
@@ -290,6 +294,20 @@ function normDate(d){ const m=String(d||"").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4}
   return m?m[3]+"-"+m[1].padStart(2,"0")+"-"+m[2].padStart(2,"0"):d; }
 function latestPrice(sym){ const o=prices[sym]; if(!o)return null;
   const ds=Object.keys(o).sort(); return ds.length?{price:o[ds[ds.length-1]],asOf:ds[ds.length-1]}:null; }
+// Statement snapshot value on a date: holdings plus cash (the statement's CASH row, else derived).
+function snapshotValue(d,broker){
+  let holdings=0, cashRow=null;
+  for(const r of snapshotsByDate[d]){ if(broker&&r.broker&&r.broker!==broker)continue;
+    const sym=(r.symbol||"").toUpperCase(), mv=num(r.market_value)??((num(r.quantity)??0)*(num(r.price)??(sym==="CASH"?1:0))*mult(sym));
+    if(sym==="CASH")cashRow=(cashRow||0)+mv; else holdings+=mv; }
+  if(cashRow!==null)return {v:holdings+cashRow,cashKnown:true};
+  const rows=allRows.filter(r=>!r._deleted&&(!broker||(r.broker||"")===broker)&&(r.trade_date||"")<=d);
+  const cash=rows.reduce((t,r)=>t+cashDelta(r),0), known=rows.length>0&&cash>-0.005;
+  return {v:holdings+(known?cash:0),cashKnown:known};
+}
+const investedAt=(d,broker)=>allRows.filter(r=>!r._deleted&&(!broker||(r.broker||"")===broker)&&(r.trade_date||"")<=d)
+  .reduce((t,r)=>t+(r._type==="DEPOSIT"?1:r._type==="WITHDRAWAL"?-1:0)*Math.abs(num(r.settlement_amount)??0),0);
+let dayFilter="";
 function el(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n;}
 function parseCSV(text){
   const rows=[]; let row=[],cur="",q=false;
@@ -372,6 +390,7 @@ async function addFiles(files){
   render();
 }
 
+function destroyCharts(){ if(window.Highcharts)for(const c of [...Highcharts.charts])if(c)c.destroy(); }
 function drawValueChart(){
   const host=$("value-chart"), legend=$("value-legend"); host.textContent=""; legend.textContent="";
   const rangeEl=$("value-range"); rangeEl.textContent="";
@@ -385,7 +404,9 @@ function drawValueChart(){
   const applyB=el("button","","Apply range"); applyB.type="button";
   applyB.onclick=()=>{valueRange={preset:"Custom",start:startI.value,end:endI.value};drawValueChart();};
   const dateWrap=el("span","controls",""); dateWrap.style.marginLeft="auto"; dateWrap.append(startI,endI,applyB); rangeEl.style.display="flex"; rangeEl.style.flexWrap="wrap"; rangeEl.style.gap="6px"; rangeEl.appendChild(dateWrap);
+  destroyCharts();
   const inRange=d=>{ const now=Date.now();
+    if(window.Highcharts)return true; // the chart keeps all data and zooms to the range instead
     if(valueRange.preset==="Custom")return (!valueRange.start||d>=valueRange.start)&&(!valueRange.end||d<=valueRange.end);
     if(valueRange.preset==="All")return true;
     const yrs=parseInt(valueRange.preset,10);
@@ -394,8 +415,7 @@ function drawValueChart(){
     (valueRange.preset==="Custom"?" "+(valueRange.start||"…")+" → "+(valueRange.end||"…"):"")));
   const broker=$("broker").value;
   const dates=Object.keys(snapshotsByDate).sort();
-  const pts=dates.filter(inRange).map(d=>({d,v:snapshotsByDate[d].reduce((s,r)=>{ if(broker&&r.broker&&r.broker!==broker)return s;
-    const mv=num(r.market_value)??((num(r.quantity)??0)*(num(r.price)??0)); return s+mv; },0)})).filter(p=>p.v);
+  const pts=dates.filter(inRange).map(d=>({d,...snapshotValue(d,broker)})).filter(p=>p.v);
   const rows=allRows.filter(r=>!r._deleted&&(!broker||(r.broker||"")===broker));
   let daily=[];
   const priceDates=[...new Set(Object.values(prices).flatMap(o=>Object.keys(o||{})))].sort().filter(inRange);
@@ -436,7 +456,7 @@ function drawValueChart(){
     const invSeries=invested.map(p=>[Date.parse(p.d),p.v]);
     const flagPts=[];
     for(const r of rows){ const k=r._type==="DIVIDEND"?"D":r._type==="BUY"?"B":r._type==="SELL"?"S":null;
-      if(k&&valueLayers[r._type]&&r.trade_date)flagPts.push({x:Date.parse(r.trade_date),title:k,
+      if(k&&valueLayers[r._type]&&r.trade_date)flagPts.push({x:Date.parse(r.trade_date),title:k,day:r.trade_date,kind:r._type,
         text:r.trade_date+" "+r._type+" "+(r.symbol||"")+" "+money(Math.abs(num(r.settlement_amount)??0))}); }
     host.textContent="";
     const chart=Highcharts.stockChart(host,{chart:{height:560,backgroundColor:"#fff",
@@ -444,15 +464,26 @@ function drawValueChart(){
       accessibility:{enabled:false},
       rangeSelector:{selected:3,buttons:[{type:"year",count:1,text:"1Y"},{type:"year",count:5,text:"5Y"},
         {type:"year",count:10,text:"10Y"},{type:"all",text:"All"}]},
-      navigator:{enabled:true},scrollbar:{enabled:false},
+      navigator:{enabled:true,height:48,handles:{width:24,height:44}},scrollbar:{enabled:false},
       xAxis:{min:Date.parse("2005-01-01"),max:Date.now()},
       yAxis:{opposite:true,labels:{formatter:function(){return money(this.value);}}},
-      tooltip:{formatter:function(){ return "<b>"+Highcharts.dateFormat("%Y-%m-%d",this.x)+"</b><br/>"+this.points.map(p=>p.series.name+": "+money(p.y)).join("<br/>"); }},
+      tooltip:{formatter:function(){ if(!this.points)return String((this.point&&this.point.text)||(this.options&&this.options.text)||"").replace(/[<>&]/g,"");
+        return "<b>"+Highcharts.dateFormat("%Y-%m-%d",this.x)+"</b><br/>"+this.points.map(p=>p.series.name+": "+money(p.y)).join("<br/>"); }},
       series:[{type:"area",name:"Portfolio value",data:valueSeries,color:"#222",
           fillColor:"rgba(34,34,34,0.08)",lineWidth:2,marker:{enabled:false}},
         {type:"line",name:"Net invested",data:invSeries,color:"#777",dashStyle:"Dash",lineWidth:1.5,marker:{enabled:false}},
-        {type:"flags",name:"Events",data:flagPts,onSeries:0,shape:"circlepin",width:14,
+        {type:"flags",name:"Events",data:flagPts,cursor:"pointer",point:{events:{click:function(){
+          dayFilter=this.options.day; showTx=true; applySections(); $("type").value=this.options.kind; page=0; drawTable(); }}},onSeries:0,shape:"circlepin",width:14,
           color:"#234f86",fillColor:"#234f86",style:{color:"#fff"}}]});
+    const ax=chart.xAxis[0];
+    if(valueRange.preset==="Custom")ax.setExtremes(valueRange.start?Date.parse(valueRange.start):ax.min, valueRange.end?Date.parse(valueRange.end):Date.now());
+    else if(valueRange.preset!=="All")ax.setExtremes(Date.now()-parseInt(valueRange.preset,10)*365.25*864e5,Date.now());
+    for(const side of ["left","right"]){ const h=host.querySelector(".highcharts-navigator-handle-"+side); if(!h)continue;
+      h.setAttribute("tabindex","0"); h.setAttribute("role","slider"); h.setAttribute("aria-label",side==="left"?"Range start":"Range end");
+      h.addEventListener("keydown",e=>{ if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return; e.preventDefault();
+        const x=ax.getExtremes(), step=(e.shiftKey?30:7)*864e5*(e.key==="ArrowLeft"?-1:1);
+        let a=x.min, b=x.max; if(side==="left")a=Math.min(Math.max(a+step,x.dataMin),b-864e5); else b=Math.max(Math.min(b+step,Math.max(x.dataMax,x.max)),a+864e5);
+        ax.setExtremes(a,b); h.focus(); }); }
     const legend2=$("value-legend"); legend2.textContent="";
     const kinds2={DIVIDEND:"#234f86",BUY:"#188038",SELL:"#b3261e",FLOW:"#999"};
     const labels2={DIVIDEND:"Dividends",BUY:"Buys",SELL:"Sells",FLOW:"Deposits/withdrawals"};
@@ -776,7 +807,7 @@ function derivePositions(){
 const POS_COLUMNS=[
  {id:"symbol",label:"Symbol",get:p=>p.symbol},
  {id:"broker",label:"Broker",get:p=>p.broker},
- {id:"qty",label:"Qty (derived)",num:true,get:p=>prefs.hidevalues==="on"?"•••":String(Math.round(p.qty*10000)/10000)},
+ {id:"qty",label:"Qty (derived)",num:true,get:p=>p.symbol==="CASH"?"—":prefs.hidevalues==="on"?"•••":String(Math.round(p.qty*10000)/10000)},
  {id:"snapqty",label:"Qty (snapshot)",num:true,get:p=>p.snapQty===null?"—":prefs.hidevalues==="on"?"•••":String(p.snapQty)},
  {id:"diff",label:"Δ vs snapshot",num:true,get:p=>p.diff===null?"✓":prefs.hidevalues==="on"?"•••":String(Math.round(p.diff*10000)/10000)},
  {id:"price",label:"Price",num:true,money:true,get:p=>p.price},
@@ -802,6 +833,8 @@ function drawPositions(){
   const posSize=parseInt($("pagesize").value,10)||0;
   const posPages=posSize?Math.max(1,Math.ceil(positions.length/posSize)):1;
   if(posPage>=posPages)posPage=posPages-1; if(posPage<0)posPage=0;
+  $("pos-pager").hidden=posPages<2; $("pos-prev").disabled=posPage<=0; $("pos-next").disabled=posPage>=posPages-1;
+  $("pos-count").textContent="page "+(posPage+1)+" of "+posPages;
   const posShown=posSize?positions.slice(posPage*posSize,(posPage+1)*posSize):positions;
   const head=$("poshead"); head.textContent="";
   for(const col of POS_COLUMNS){ if(!visiblePosCols.has(col.id))continue;
@@ -885,11 +918,12 @@ function drawAnalysisSummary(positions){
       m[k]=(m[k]||0)+Math.abs(p.mv||0); }
     return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+" "+(v/eqTot*100).toFixed(1)+"%").join(" · "); };
   line("Exposure (classified equity basis, as of latest data):","style "+expo("style")+" | size "+expo("size")+" | sector "+expo("sector"));
-  const ws=positions.filter(p=>p.symbol!=="CASH").map(p=>Math.abs(p.mv||0)/Math.abs(total)).sort((a,b)=>b-a);
+  const ws=eq.map(p=>Math.abs(p.mv||0)/eqTot).sort((a,b)=>b-a);
+  if(ws.length){
   const eff=1/ws.reduce((s,w)=>s+w*w,0);
   line("Concentration:","top 5 "+(ws.slice(0,5).reduce((s,w)=>s+w,0)*100).toFixed(1)+"% · top 10 "+
     (ws.slice(0,10).reduce((s,w)=>s+w,0)*100).toFixed(1)+"% · largest "+(ws[0]*100).toFixed(1)+
-    "% · effective positions "+eff.toFixed(1));
+    "% · effective positions "+eff.toFixed(1)+" (cash excluded)"); }
   const secM={}; for(const p of eq){ const k=p.sector&&p.sector!=="—"?p.sector:"Unclassified";
     secM[k]=(secM[k]||0)+Math.abs(p.mv||0); }
   const over=Object.entries(secM).filter(([,v])=>v/eqTot>0.25).map(([k])=>k);
@@ -915,20 +949,22 @@ function drawAnalysisSummary(positions){
   line("Risk / tax (FIFO lots):","short-term unrealized "+money(stGain)+" · long-term "+money(ltGain)+
     " · harvestable losses "+money(harvest)+(wash?" · ⚠ possible wash-sale window (buy within 30d of a sale)":"")+
     " · expense ratio: unknown (Phase 2), not zero");
+  const broker=$("broker").value;
   const dates=Object.keys(snapshotsByDate).sort();
+  const noCash="not available, the cash balance can't be worked out from the loaded transactions";
   if(dates.length>=2){
-    const val=d=>snapshotsByDate[d].reduce((s,r)=>s+(num(r.market_value)??((num(r.quantity)??0)*(num(r.price)??0))),0);
-    const d0=dates[0], d1=dates[dates.length-1], v0=val(d0), v1=val(d1);
-    const contrib=allRows.filter(r=>!r._deleted&&(r._type==="DEPOSIT"||r._type==="WITHDRAWAL")&&r.trade_date>d0&&r.trade_date<=d1)
-      .reduce((s,r)=>s+(r._type==="DEPOSIT"?1:-1)*Math.abs(num(r.settlement_amount)??0),0);
-    line("Performance "+d0+" → "+d1+" (snapshot basis):","value change "+money(v1-v0)+
-      " = contributions "+money(contrib)+" + market "+money(v1-v0-contrib));
+    const d0=dates[0], d1=dates[dates.length-1], v0=snapshotValue(d0,broker), v1=snapshotValue(d1,broker);
+    const contrib=investedAt(d1,broker)-investedAt(d0,broker);
+    line("Performance "+d0+" → "+d1+" (snapshot basis):",v0.cashKnown&&v1.cashKnown?"value change "+money(v1.v-v0.v)+
+      " = contributions "+money(contrib)+" + market "+money(v1.v-v0.v-contrib):noCash);
   }
-  const flows=allRows.filter(r=>!r._deleted&&(r._type==="DEPOSIT"||r._type==="WITHDRAWAL"))
+  const flows=allRows.filter(r=>!r._deleted&&(!broker||(r.broker||"")===broker)&&(r._type==="DEPOSIT"||r._type==="WITHDRAWAL")&&(!dates.length||r.trade_date<=dates[dates.length-1]))
     .map(r=>({d:r.trade_date,amt:(r._type==="DEPOSIT"?-1:1)*Math.abs(num(r.settlement_amount)??0)}));
-  if(flows.length&&dates.length){
+  if(dates.length&&!flows.length)line("Money-weighted return:","not available, no deposits or withdrawals up to "+dates[dates.length-1]);
+  else if(dates.length&&!snapshotValue(dates[dates.length-1],broker).cashKnown)line("Money-weighted return:",noCash);
+  else if(dates.length){
     const d1=dates[dates.length-1];
-    const v1=snapshotsByDate[d1].reduce((s,r)=>s+(num(r.market_value)??((num(r.quantity)??0)*(num(r.price)??0))),0);
+    const v1=snapshotValue(d1,broker).v;
     const t0=Date.parse(flows[0].d);
     const npv=r=>flows.reduce((s,f)=>s+f.amt/Math.pow(1+r,(Date.parse(f.d)-t0)/31536e6),0)+
       v1/Math.pow(1+r,(Date.parse(d1)-t0)/31536e6);
@@ -940,7 +976,7 @@ function drawAnalysisSummary(positions){
         const a=sd.filter(d=>d>=flows[0].d)[0], b=sd.filter(d=>d<=d1).pop();
         if(a&&b&&prices.SPY[a])spy=" · SPY same dates "+((prices.SPY[b]/prices.SPY[a]-1)*100).toFixed(1)+"% (price only)"; }
       line("Money-weighted return (IRR, labeled):",(((lo+hi)/2)*100).toFixed(2)+"%/yr to "+d1+spy); }
-    else line("Money-weighted return:","unavailable — flows and latest snapshot do not bracket a rate (check deposits after the snapshot date).");
+    else line("Money-weighted return:","not available, no rate between -90% and 500% fits these flows.");
   }
 }
 function bucketOf(p){
@@ -996,7 +1032,7 @@ function drawAnalysis(){
         line.appendChild(document.createTextNode(" ")); line.appendChild(pill); }
       card.appendChild(line);
       const inc=ttmIncome(p.symbol);
-      card.appendChild(el("div","note","Value "+money(p.mv)+" · "+pctOf(p.mv,totalMv)+"% of portfolio"+(prefs.hidevalues==="on"?"":" · "+(Math.round(p.qty*10000)/10000)+" shares")));
+      card.appendChild(el("div","note","Value "+money(p.mv)+" · "+pctOf(p.mv,totalMv)+"% of portfolio"+(prefs.hidevalues==="on"||p.symbol==="CASH"?"":" · "+(Math.round(p.qty*10000)/10000)+(mult(p.symbol)===100?" contracts":" shares"))));
       card.appendChild(el("div","note","Unrealized "+money(p.gain)+(p.basis?" ("+(p.gain/Math.abs(p.basis)*100).toFixed(1)+"%)":"")+(inc?" · TTM income "+money(inc):"")));
       grid.appendChild(card);
     }
@@ -1066,7 +1102,8 @@ function drawColPanel(){
 function drawTable(){
   const lastPrice={}; for(const r of allRows){const s=(r.symbol||"").toUpperCase(),p=num(r.price); if(s&&p)lastPrice[s]=p;}
   const q=$("q").value.toLowerCase(),t=$("type").value,y=$("year").value,b=$("broker").value;
-  const rows=allRows.filter(r=>!r._deleted&&(!t||r._type===t)&&(!y||(r.trade_date||"").startsWith(y))&&(!b||(r.broker||"")===b)&&
+  $("day-clear").hidden=!dayFilter; $("day-clear").textContent=dayFilter?"Showing "+dayFilter+" · clear":"";
+  const rows=allRows.filter(r=>!r._deleted&&(!dayFilter||r.trade_date===dayFilter)&&(!t||r._type===t)&&(!y||(r.trade_date||"").startsWith(y))&&(!b||(r.broker||"")===b)&&
     (!q||JSON.stringify(r).toLowerCase().includes(q)||JSON.stringify(classifyRow(r,lastPrice).c||{}).toLowerCase().includes(q)));
   if(sortId){const col=COLUMNS.find(c=>c.id===sortId);
     rows.sort((a,b)=>{const va=col.sort(a,classifyRow(a,lastPrice).c),vb=col.sort(b,classifyRow(b,lastPrice).c);
@@ -1179,6 +1216,9 @@ document.addEventListener("keydown",e=>{
   }});
 $("clear-loaded").onclick=async()=>{allRows=[];seen=new Set();snapshotRows=[];snapshotAsOf="";snapshotsByDate={};
   lotOverrides=[];logos={};render();await loadEmbedded();};
+$("day-clear").onclick=()=>{dayFilter="";$("type").value="";page=0;drawTable();};
+$("pos-prev").onclick=()=>{posPage--;drawPositions();};
+$("pos-next").onclick=()=>{posPage++;drawPositions();};
 $("drop").onclick=()=>$("file").click();
 $("file").onchange=e=>addFiles(e.target.files);
 for(const ev of["dragover","dragleave","drop"])$("drop").addEventListener(ev,e=>{e.preventDefault();
