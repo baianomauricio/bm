@@ -189,6 +189,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="launcher" id="retirement-launcher"></div>
       <div class="launcher" id="technical-launcher"></div>
       <div class="launcher" id="food-launcher"></div>
+      <div class="launcher" id="chicago-launcher"></div>
       <div class="launcher"><a class="launcher-trigger ai-link" href="/ai/">Hobby &#8594; AI <span aria-hidden="true">&#8599;</span></a></div>
     </div>
     <p style="margin-top:2rem;font-size:0.8rem;color:#aaa">&copy; 2026</p>
@@ -207,7 +208,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       { label: "S&P 500 Large Down Days", href: "/finance/stocks/sp500_large_down_days.html" },
       { label: "The Tax Control Triangle", href: "/finance/stocks/tax_control_triangle.html" },
       { label: "History of FDIC Insurance Limits", href: "/finance/fdic_insurance_limits.html" },
-      { label: "New Regulations Coming to Chicago in 2027", href: "/finance/chicago_regulations_2027.html" },
       { label: "Car Maintenance Costs", href: "/automotive/maintenance_costs.html" },
       { label: "SSN Protection: 7 Free Locks", href: "/security/ssn_locks.html" }
     ];
@@ -224,8 +224,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     ];
 
     const FOOD_LINKS = [
-      { label: "Lettuce Restaurants", href: "/maps/lettuce.html" },
       { label: "Tea & Juice Recipes", href: "/food/tea_and_juices.html" }
+    ];
+
+    const CHICAGO_LINKS = [
+      { label: "New Regulations Coming to Chicago in 2027", href: "/finance/chicago_regulations_2027.html" },
+      { label: "Lettuce Restaurants", href: "/maps/lettuce.html" }
     ];
 
     function buildLauncher(containerId, menuId, triggerText, links) {
@@ -314,6 +318,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     buildLauncher("retirement-launcher", "retirement-launcher-menu", "Retirement → Planning", RETIREMENT_LINKS);
     buildLauncher("technical-launcher", "technical-launcher-menu", "Technical", TECHNICAL_LINKS);
     buildLauncher("food-launcher", "food-launcher-menu", "Hobby \u2192 Food", FOOD_LINKS);
+    buildLauncher("chicago-launcher", "chicago-launcher-menu", "Chicago", CHICAGO_LINKS);
   </script>
 
   <script>
