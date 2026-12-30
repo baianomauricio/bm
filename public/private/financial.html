@@ -578,7 +578,7 @@ function drawValueChart(){
 }
 function drawCharts(){
   const broker=$("broker").value, year=$("year").value;
-  const rows=allRows.filter(r=>(!broker||(r.broker||"")===broker)&&(!year||(r.trade_date||"").startsWith(year)));
+  const rows=allRows.filter(r=>!r._deleted&&(!broker||(r.broker||"")===broker)&&(!year||(r.trade_date||"").startsWith(year)));
   const months={};
   for(const r of rows){const m=(r.trade_date||"").slice(0,7); if(!m)continue;
     months[m]=months[m]||{b:0,s:0,dep:0,wd:0};
@@ -839,7 +839,7 @@ function drawPositions(){
 function pctOf(v,tot){ return tot?((v||0)/tot*100).toFixed(1):"0.0"; }
 function ttmIncome(sym){
   const cutoff=new Date(Date.now()-365*864e5).toISOString().slice(0,10);
-  return allRows.filter(r=>(r.symbol||"").toUpperCase()===sym&&r._type==="DIVIDEND"&&(r.trade_date||"")>=cutoff)
+  return allRows.filter(r=>!r._deleted&&(r.symbol||"").toUpperCase()===sym&&r._type==="DIVIDEND"&&(r.trade_date||"")>=cutoff)
     .reduce((s,r)=>s+Math.abs(num(r.settlement_amount)??num(r.principal_amount)??0),0);
 }
 function drawAnalysisSummary(positions){
@@ -872,7 +872,7 @@ function drawAnalysisSummary(positions){
       if(lot.date&&lot.date<=yrAgo)ltGain+=g; else stGain+=g;
       if(g<0)harvest+=-g; } }
   let wash=false;
-  const lossSales=allRows.filter(r=>{ if(r._type!=="SELL")return false;
+  const lossSales=allRows.filter(r=>{ if(r._deleted||r._type!=="SELL")return false;
     const buys=allRows.filter(b=>b._type==="BUY"&&(b.symbol||"")===(r.symbol||"")&&(b.trade_date||"")<(r.trade_date||""));
     if(!buys.length)return false;
     const avg=buys.reduce((s,b)=>s+(num(b.price)??0),0)/buys.length;
@@ -887,12 +887,12 @@ function drawAnalysisSummary(positions){
   if(dates.length>=2){
     const val=d=>snapshotsByDate[d].reduce((s,r)=>s+(num(r.market_value)??((num(r.quantity)??0)*(num(r.price)??0))),0);
     const d0=dates[0], d1=dates[dates.length-1], v0=val(d0), v1=val(d1);
-    const contrib=allRows.filter(r=>(r._type==="DEPOSIT"||r._type==="WITHDRAWAL")&&r.trade_date>d0&&r.trade_date<=d1)
+    const contrib=allRows.filter(r=>!r._deleted&&(r._type==="DEPOSIT"||r._type==="WITHDRAWAL")&&r.trade_date>d0&&r.trade_date<=d1)
       .reduce((s,r)=>s+(r._type==="DEPOSIT"?1:-1)*Math.abs(num(r.settlement_amount)??0),0);
     line("Performance "+d0+" → "+d1+" (snapshot basis):","value change "+money(v1-v0)+
       " = contributions "+money(contrib)+" + market "+money(v1-v0-contrib));
   }
-  const flows=allRows.filter(r=>r._type==="DEPOSIT"||r._type==="WITHDRAWAL")
+  const flows=allRows.filter(r=>!r._deleted&&(r._type==="DEPOSIT"||r._type==="WITHDRAWAL")
     .map(r=>({d:r.trade_date,amt:(r._type==="DEPOSIT"?-1:1)*Math.abs(num(r.settlement_amount)??0)}));
   if(flows.length&&dates.length){
     const d1=dates[dates.length-1];
