@@ -14,6 +14,7 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 |---|---|
 | `/` | Holding page — minimal, with Hobby → Finance, Retirement → Planning, Technical and Security expandable launchers side by side, linking the finance, retirement, technical and security pages |
 | `/finance/stocks/chart_pattern.html` | Bearish Candlestick Patterns reference - 16 pattern cards with example charts, plus a MACD Indicator section (signal line crossover, divergence, centerline crossover — bullish and bearish) |
+| `/finance/stocks/options_strategies.html` | 3 Options Strategies - embedded Tom Sosnoff video with tabs for naked short puts, credit spreads and covered calls, payoff charts, portfolio split and risk notes |
 | `/finance/stocks/visual_vocabulary.html` | Visual Vocabulary - 74 chart types in 9 colour-coded data relationships plus an added Pareto card, with icons and descriptions (source: Financial Times Visual vocabulary, CC BY-SA 4.0) |
 | `/finance/stocks/market_recovery.html` | Market Shocks & Recovery - S&P 500 returns 1 and 12 months after 28 major world events, 1940–2026, with sparklines and a near-a-recession column (source: LPL Financial; three rows computed from index closes) |
 | `/finance/stocks/sp500_large_down_days.html` | S&P 500 Number of Large Down Days - year-by-year heatmap of large S&P 500 declines from 1950 through December 24, 2026 |
@@ -40,6 +41,7 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 
 - https://www.baianomauricio.com/ (holding page — the sitemap will grow when the real site is scoped)
 - https://www.baianomauricio.com/finance/stocks/chart_pattern.html (Bearish Candlestick Patterns reference)
+- https://www.baianomauricio.com/finance/stocks/options_strategies.html (3 Options Strategies)
 - https://www.baianomauricio.com/finance/stocks/visual_vocabulary.html (Visual Vocabulary chart reference)
 - https://www.baianomauricio.com/finance/stocks/market_recovery.html (Market Shocks & Recovery reference)
 - https://www.baianomauricio.com/finance/stocks/tax_control_triangle.html (The Tax Control Triangle reference)
