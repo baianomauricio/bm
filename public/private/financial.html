@@ -326,6 +326,11 @@ async function addFiles(files){
       $("settings-source").textContent="⚠ Skipped "+f.name+" (not a transactions CSV)"; continue; }
     for(const r of parsed){
       r.trade_date=normDate(r.trade_date);
+      if(r.settlement_amount===undefined&&r.total_amount!==undefined)r.settlement_amount=r.total_amount;
+      if(r.fee_commission===undefined&&(r.commission!==undefined||r.reg_fee!==undefined||r.misc_fee!==undefined))
+        r.fee_commission=String((num(r.commission)??0)+(num(r.reg_fee)??0)+(num(r.misc_fee)??0));
+      if(!r.reference_number&&r.transaction_no)r.reference_number=r.transaction_no;
+      if(!r.description&&r.company_name)r.description=r.company_name;
       const k=(r.order_number&&r.reference_number)?r.order_number+"|"+r.reference_number:JSON.stringify(r);
       if(seen.has(k))continue; seen.add(k);
       r._type=normType(r); r._flag=flagged(r); allRows.push(r);
