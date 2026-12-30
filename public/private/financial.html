@@ -141,6 +141,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
       <select id="an-size" aria-label="Size filter"><option value="">All sizes</option><option>Large</option><option>Mid</option><option>Small</option></select>
       <select id="an-sector" aria-label="Sector filter"><option value="">All sectors</option></select>
     </div>
+    <div id="an-summary"></div>
     <div id="an-cards"></div>
   </section>
   <section id="tx-section">
@@ -204,7 +205,7 @@ function armIdle(){ if(idleTimer)clearTimeout(idleTimer); const v=parseInt(prefs
 function lock(){
   try{sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("fin-cols");}catch(e){}
   allRows=[]; seen=new Set(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; $("settings").hidden=true; $("settings-overlay").hidden=true; $("settings-btn").setAttribute("aria-expanded","false"); showPos=true; showTx=true; showAn=false; try{sessionStorage.removeItem("fin-sections");sessionStorage.removeItem("fin-prefs");}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
-  $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("value-chart").textContent=""; $("value-legend").textContent=""; $("value-chart").textContent=""; $("an-cards").textContent=""; snapshotsByDate={}; prices={}; $("flows").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
+  $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("value-chart").textContent=""; $("value-legend").textContent=""; $("value-chart").textContent=""; $("an-cards").textContent=""; $("an-summary").textContent=""; snapshotsByDate={}; prices={}; $("flows").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
   $("sugg").replaceChildren(); $("sugg").hidden=true; for(const id of["type","year","broker"]){const s=$(id);s.textContent="";s.appendChild(new Option("All "+id+"s",""));} $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
   visibleCols=new Set(COLUMNS.map(c=>c.id)); sortId=null; page=0; $("colpanel").hidden=true;
   $("app").hidden=true;
@@ -635,6 +636,77 @@ function drawPositions(){
   mkPie("Sector mix","sector",Object.keys(secTot).sort((a,b)=>secTot[b]-secTot[a]),"Holdings by sector, from EDGAR SIC codes.");
 }
 
+
+function pctOf(v,tot){ return tot?((v||0)/tot*100).toFixed(1):"0.0"; }
+function ttmIncome(sym){
+  const cutoff=new Date(Date.now()-365*864e5).toISOString().slice(0,10);
+  return allRows.filter(r=>(r.symbol||"").toUpperCase()===sym&&r._type==="DIVIDEND"&&(r.trade_date||"")>=cutoff)
+    .reduce((s,r)=>s+Math.abs(num(r.settlement_amount)??num(r.principal_amount)??0),0);
+}
+function drawAnalysisSummary(positions){
+  const host=$("an-summary"); host.textContent="";
+  const total=positions.reduce((s,p)=>s+(p.mv||0),0); if(!total)return;
+  const line=(label,text)=>{ const p=el("p","note"); const b=el("strong","",label+" "); p.appendChild(b);
+    p.appendChild(document.createTextNode(text)); host.appendChild(p); };
+  const eq=positions.filter(p=>!["Cash","Money market"].includes(bucketOf(p)));
+  const eqTot=eq.reduce((s,p)=>s+Math.abs(p.mv||0),0)||1;
+  const expo=key=>{ const m={}; for(const p of eq){ const k=p[key]&&p[key]!=="—"?p[key]:"Unclassified";
+      m[k]=(m[k]||0)+Math.abs(p.mv||0); }
+    return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+" "+(v/eqTot*100).toFixed(1)+"%").join(" · "); };
+  line("Exposure (classified equity basis, as of latest data):","style "+expo("style")+" | size "+expo("size")+" | sector "+expo("sector"));
+  const ws=positions.map(p=>Math.abs(p.mv||0)/Math.abs(total)).sort((a,b)=>b-a);
+  const eff=1/ws.reduce((s,w)=>s+w*w,0);
+  line("Concentration:","top 5 "+(ws.slice(0,5).reduce((s,w)=>s+w,0)*100).toFixed(1)+"% · top 10 "+
+    (ws.slice(0,10).reduce((s,w)=>s+w,0)*100).toFixed(1)+"% · largest "+(ws[0]*100).toFixed(1)+
+    "% · effective positions "+eff.toFixed(1));
+  const secM={}; for(const p of eq){ const k=p.sector&&p.sector!=="—"?p.sector:"Unclassified";
+    secM[k]=(secM[k]||0)+Math.abs(p.mv||0); }
+  const over=Object.entries(secM).filter(([,v])=>v/eqTot>0.25).map(([k])=>k);
+  if(over.length)line("⚠ Sector >25%:",""+over.join(", "));
+  const cashMM=positions.filter(p=>["Cash","Money market"].includes(bucketOf(p))).reduce((s,p)=>s+(p.mv||0),0);
+  line("Cash + money market:",pctOf(cashMM,total)+"% of portfolio (target band: owner-set, not configured)");
+  const yrAgo=new Date(Date.now()-365*864e5).toISOString().slice(0,10);
+  let stGain=0, ltGain=0, harvest=0;
+  for(const p of positions){ if(p.symbol==="CASH"||p.price===null||p.price===undefined)continue;
+    for(const lot of (p.lots||[])){ if(lot.qty<=0)continue;
+      const g=lot.qty*(p.price-lot.price);
+      if(lot.date&&lot.date<=yrAgo)ltGain+=g; else stGain+=g;
+      if(g<0)harvest+=-g; } }
+  let wash=false;
+  const lossSales=allRows.filter(r=>r._type==="SELL");
+  for(const s of lossSales){ const sd=Date.parse(s.trade_date||""); if(!sd)continue;
+    if(allRows.some(r=>r._type==="BUY"&&(r.symbol||"")===(s.symbol||"")&&
+      Math.abs(Date.parse(r.trade_date||"")-sd)<=30*864e5&&r!==s)){ wash=true; break; } }
+  line("Risk / tax (FIFO lots):","short-term unrealized "+money(stGain)+" · long-term "+money(ltGain)+
+    " · harvestable losses "+money(harvest)+(wash?" · ⚠ possible wash-sale window (buy within 30d of a sale)":"")+
+    " · expense ratio: unknown (Phase 2), not zero");
+  const dates=Object.keys(snapshotsByDate).sort();
+  if(dates.length>=2){
+    const val=d=>snapshotsByDate[d].reduce((s,r)=>s+(num(r.market_value)??((num(r.quantity)??0)*(num(r.price)??0))),0);
+    const d0=dates[0], d1=dates[dates.length-1], v0=val(d0), v1=val(d1);
+    const contrib=allRows.filter(r=>(r._type==="DEPOSIT"||r._type==="WITHDRAWAL")&&r.trade_date>d0&&r.trade_date<=d1)
+      .reduce((s,r)=>s+(r._type==="DEPOSIT"?1:-1)*Math.abs(num(r.settlement_amount)??0),0);
+    line("Performance "+d0+" → "+d1+" (snapshot basis):","value change "+money(v1-v0)+
+      " = contributions "+money(contrib)+" + market "+money(v1-v0-contrib));
+  }
+  const flows=allRows.filter(r=>r._type==="DEPOSIT"||r._type==="WITHDRAWAL")
+    .map(r=>({d:r.trade_date,amt:(r._type==="DEPOSIT"?-1:1)*Math.abs(num(r.settlement_amount)??0)}));
+  if(flows.length&&dates.length){
+    const d1=dates[dates.length-1];
+    const v1=snapshotsByDate[d1].reduce((s,r)=>s+(num(r.market_value)??((num(r.quantity)??0)*(num(r.price)??0))),0);
+    const t0=Date.parse(flows[0].d);
+    const npv=r=>flows.reduce((s,f)=>s+f.amt/Math.pow(1+r,(Date.parse(f.d)-t0)/31536e6),0)+
+      v1/Math.pow(1+r,(Date.parse(d1)-t0)/31536e6);
+    let lo=-0.9, hi=5;
+    if(npv(lo)*npv(hi)<0){ for(let i=0;i<80;i++){ const mid=(lo+hi)/2;
+        if(npv(lo)*npv(mid)<=0)hi=mid; else lo=mid; }
+      let spy="";
+      if(prices.SPY){ const sd=Object.keys(prices.SPY).sort();
+        const a=sd.filter(d=>d>=flows[0].d)[0], b=sd.filter(d=>d<=d1).pop();
+        if(a&&b&&prices.SPY[a])spy=" · SPY same dates "+((prices.SPY[b]/prices.SPY[a]-1)*100).toFixed(1)+"% (price only)"; }
+      line("Money-weighted return (IRR, labeled):",(((lo+hi)/2)*100).toFixed(2)+"%/yr to "+d1+spy); }
+  }
+}
 function bucketOf(p){
   const s=p.symbol.toUpperCase(), desc=((p.row&&(p.row.description||p.row.name))||"").toLowerCase();
   if(s==="CASH")return "Cash";
@@ -648,19 +720,23 @@ function bucketOf(p){
 function drawAnalysis(){
   const host=$("an-cards"); host.textContent="";
   const positions=derivePositions();
+  drawAnalysisSummary(positions);
   const sectors=[...new Set(positions.map(p=>p.sector).filter(s=>s&&s!=="—"))].sort();
   const sel=$("an-sector"), cur=sel.value; sel.textContent="";
   sel.appendChild(new Option("All sectors",""));
   for(const s of sectors)sel.appendChild(new Option(s,s));
   sel.value=sectors.includes(cur)?cur:"";
   const fs=$("an-style").value, fz=$("an-size").value, fc=sel.value;
+  const totalMv=positions.reduce((s,p)=>s+(p.mv||0),0);
   const shown=positions.filter(p=>(!fs||p.style===fs)&&(!fz||p.size===fz)&&(!fc||p.sector===fc));
   const order=["Stocks","ETFs","Mutual funds","Money market","Crypto","Options","Cash"];
   const NS="http://www.w3.org/2000/svg";
   for(const b of order){
     const items=shown.filter(p=>bucketOf(p)===b); if(!items.length)continue;
     const sub=items.reduce((s,p)=>s+(p.mv||0),0);
-    host.appendChild(el("h4","",b+" · "+money(sub)));
+    const bGain=items.reduce((s,p)=>s+(p.gain||0),0);
+    const bInc=items.reduce((s,p)=>s+ttmIncome(p.symbol),0);
+    host.appendChild(el("h4","",b+" · "+money(sub)+" · "+pctOf(sub,totalMv)+"% of portfolio · unrealized "+money(bGain)+(sub?" · TTM yield "+(bInc/Math.abs(sub)*100).toFixed(2)+"%":"")));
     const grid=el("div","cards");
     for(const p of items){
       const card=el("div","card");
@@ -683,7 +759,9 @@ function drawAnalysis(){
       if(chg!==null){ const pill=el("span","pill "+(chg<0?"sell":"buy"),(chg>=0?"+":"")+chg.toFixed(2)+"%");
         line.appendChild(document.createTextNode(" ")); line.appendChild(pill); }
       card.appendChild(line);
-      card.appendChild(el("div","note","Value "+money(p.mv)+(prefs.hidevalues==="on"?"":" · "+(Math.round(p.qty*10000)/10000)+" shares")));
+      const inc=ttmIncome(p.symbol);
+      card.appendChild(el("div","note","Value "+money(p.mv)+" · "+pctOf(p.mv,totalMv)+"% of portfolio"+(prefs.hidevalues==="on"?"":" · "+(Math.round(p.qty*10000)/10000)+" shares")));
+      card.appendChild(el("div","note","Unrealized "+money(p.gain)+(p.basis?" ("+(p.gain/Math.abs(p.basis)*100).toFixed(1)+"%)":"")+(inc?" · TTM income "+money(inc):"")));
       grid.appendChild(card);
     }
     host.appendChild(grid);
