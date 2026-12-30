@@ -127,7 +127,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
     <div id="value-range" class="controls"></div></div>
     <div id="value-legend" class="controls" style="margin:10px 0"></div>
     <div id="value-chart"></div>
-    <p class="note chart-foot" id="value-foot">Basis: statement snapshots (derived daily line when prices loaded) · prices delayed</p>
+    <p class="note chart-foot" id="value-foot">Basis: statement snapshots when loaded; otherwise derived from transactions at last trade price (estimate) · prices delayed</p>
    </div>
   </section>
   <div class="controls"><span class="note" id="pos-asof"></span></div>
@@ -410,6 +410,19 @@ function drawValueChart(){
       let v=cash; for(const s in qty){ if(qty[s]&&lastClose[s]!==undefined)v+=qty[s]*lastClose[s]*mult(s); }
       daily.push({d,v});
     }
+  }
+  if(!daily.length&&!pts.length&&rows.length){
+    const qty={}, lastPx={}; let cash=0;
+    const sorted=[...rows].sort((a,b)=>(a.trade_date||"").localeCompare(b.trade_date||""));
+    for(const r of sorted){ const sym=(r.symbol||"").toUpperCase(), q=num(r.quantity), p=num(r.price);
+      if(sym&&p!==null&&p>0)lastPx[sym]=p;
+      if(sym&&q!==null){ if(r._type==="BUY")qty[sym]=(qty[sym]||0)+Math.abs(q);
+        else if(r._type==="SELL")qty[sym]=(qty[sym]||0)-Math.abs(q);
+        else if(["TRANSFER","SPLIT","ASSIGN","EXERCISE","EXPIR"].some(k=>r._type.startsWith(k)))qty[sym]=(qty[sym]||0)+q; }
+      cash+=cashDelta(r);
+      if(r.trade_date&&inRange(r.trade_date)){ let v=cash;
+        for(const s in qty){ if(qty[s]&&lastPx[s]!==undefined)v+=qty[s]*lastPx[s]*mult(s); }
+        daily.push({d:r.trade_date,v}); } }
   }
   let cum=0; const invested=[];
   for(const r of rows){ const st=num(r.settlement_amount)??0;
