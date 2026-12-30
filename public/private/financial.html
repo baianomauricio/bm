@@ -183,6 +183,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
 </div>
 </main>
 </div>
+<script src="highstock.js"></script>
 <script>
 "use strict";
 // Passphrase gate: same payload/session as projects.html. The embedded
@@ -430,6 +431,37 @@ function drawValueChart(){
   for(const r of rows){ const st=num(r.settlement_amount)??0;
     if(r._type==="DEPOSIT")cum+=Math.abs(st); else if(r._type==="WITHDRAWAL")cum-=Math.abs(st);
     else continue; if(inRange(r.trade_date))invested.push({d:r.trade_date,v:cum}); }
+  if(window.Highcharts&&(daily.length||pts.length)){
+    const valueSeries=(daily.length?daily:pts).map(p=>[Date.parse(p.d),p.v]);
+    const invSeries=invested.map(p=>[Date.parse(p.d),p.v]);
+    const flagPts=[];
+    for(const r of rows){ const k=r._type==="DIVIDEND"?"D":r._type==="BUY"?"B":r._type==="SELL"?"S":null;
+      if(k&&valueLayers[r._type]&&r.trade_date)flagPts.push({x:Date.parse(r.trade_date),title:k,
+        text:r.trade_date+" "+r._type+" "+(r.symbol||"")+" "+money(Math.abs(num(r.settlement_amount)??0))}); }
+    host.textContent="";
+    const chart=Highcharts.stockChart(host,{chart:{height:560,backgroundColor:"#fff",
+        style:{fontFamily:"system-ui"}},
+      credits:{enabled:false},accessibility:{enabled:false},
+      rangeSelector:{selected:3,buttons:[{type:"year",count:1,text:"1Y"},{type:"year",count:5,text:"5Y"},
+        {type:"year",count:10,text:"10Y"},{type:"all",text:"All"}]},
+      navigator:{enabled:true},scrollbar:{enabled:false},
+      xAxis:{min:Date.parse("2005-01-01"),max:Date.now()},
+      yAxis:{opposite:true,labels:{formatter:function(){return money(this.value);}}},
+      tooltip:{formatter:function(){ return "<b>"+Highcharts.dateFormat("%Y-%m-%d",this.x)+"</b><br/>"+this.points.map(p=>p.series.name+": "+money(p.y)).join("<br/>"); }},
+      series:[{type:"area",name:"Portfolio value",data:valueSeries,color:"#222",
+          fillColor:"rgba(34,34,34,0.08)",lineWidth:2,marker:{enabled:false}},
+        {type:"line",name:"Net invested",data:invSeries,color:"#777",dashStyle:"Dash",lineWidth:1.5,marker:{enabled:false}},
+        {type:"flags",name:"Events",data:flagPts,onSeries:0,shape:"circlepin",width:14,
+          color:"#234f86",fillColor:"#234f86",style:{color:"#fff"}}]});
+    const legend2=$("value-legend"); legend2.textContent="";
+    const kinds2={DIVIDEND:"#234f86",BUY:"#188038",SELL:"#b3261e",FLOW:"#999"};
+    const labels2={DIVIDEND:"Dividends",BUY:"Buys",SELL:"Sells",FLOW:"Deposits/withdrawals"};
+    for(const k in kinds2){ const b=el("button","",labels2[k]); b.type="button";
+      b.setAttribute("aria-pressed",String(!!valueLayers[k]));
+      b.style.borderColor=kinds2[k]; if(valueLayers[k]){b.style.background=kinds2[k];b.style.color="#fff";}
+      b.onclick=()=>{valueLayers[k]=!valueLayers[k];drawValueChart();}; legend2.appendChild(b); }
+    return;
+  }
   if(!pts.length&&!invested.length&&!daily.length){
     host.appendChild(el("p","note",allRows.length?"No data in the selected range — widen it with the presets or navigator."
       :"Load statement snapshot CSVs (one per date) to see portfolio value over time."));
