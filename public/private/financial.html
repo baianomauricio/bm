@@ -456,9 +456,9 @@ function derivePositions(){
 const POS_COLUMNS=[
  {id:"symbol",label:"Symbol",get:p=>p.symbol},
  {id:"broker",label:"Broker",get:p=>p.broker},
- {id:"qty",label:"Qty (derived)",num:true,get:p=>String(Math.round(p.qty*10000)/10000)},
- {id:"snapqty",label:"Qty (snapshot)",num:true,get:p=>p.snapQty===null?"—":String(p.snapQty)},
- {id:"diff",label:"Δ vs snapshot",num:true,get:p=>p.diff===null?"✓":String(Math.round(p.diff*10000)/10000)},
+ {id:"qty",label:"Qty (derived)",num:true,get:p=>prefs.hidevalues==="on"?"•••":String(Math.round(p.qty*10000)/10000)},
+ {id:"snapqty",label:"Qty (snapshot)",num:true,get:p=>p.snapQty===null?"—":prefs.hidevalues==="on"?"•••":String(p.snapQty)},
+ {id:"diff",label:"Δ vs snapshot",num:true,get:p=>p.diff===null?"✓":prefs.hidevalues==="on"?"•••":String(Math.round(p.diff*10000)/10000)},
  {id:"price",label:"Price",num:true,money:true,get:p=>p.price},
  {id:"mv",label:"Market value",num:true,money:true,get:p=>p.mv},
  {id:"basis",label:"Cost basis",num:true,money:true,get:p=>p.basis},
@@ -515,7 +515,7 @@ function drawPositions(){
     card.appendChild(mid);
     const right=el("div","right","");
     right.appendChild(el("div","val",p.mv===null||p.mv===undefined?"—":money(p.mv)));
-    const shares=p.symbol==="CASH"?"cash":(Math.round(p.qty*10000)/10000)+" shares";
+    const shares=p.symbol==="CASH"?"cash":(prefs.hidevalues==="on"?"•••":Math.round(p.qty*10000)/10000)+" shares";
     let sub=shares;
     if(p.gain!==null&&p.basis)sub+=" · "+(p.gain>=0?"+":"")+Math.round(p.gain/Math.abs(p.basis)*1000)/10+"%";
     const subEl=el("div","sub",sub);
@@ -548,7 +548,7 @@ const COLUMNS=[
  {id:"date",label:"Date",get:r=>r.trade_date||"",sort:r=>r.trade_date||""},
  {id:"type",label:"Type",get:r=>r._type,sort:r=>r._type},
  {id:"symbol",label:"Symbol",get:r=>r.symbol||"—",sort:r=>(r.symbol||"").toUpperCase()},
- {id:"qty",label:"Qty",num:true,get:r=>r.quantity||"—",sort:r=>num(r.quantity)??-Infinity},
+ {id:"qty",label:"Qty",num:true,get:r=>prefs.hidevalues==="on"?"•••":r.quantity||"—",sort:r=>num(r.quantity)??-Infinity},
  {id:"price",label:"Price",num:true,money:true,get:r=>r.price,sort:r=>num(r.price)??-Infinity},
  {id:"principal",label:"Principal",num:true,money:true,get:r=>r.principal_amount,sort:r=>num(r.principal_amount)??-Infinity},
  {id:"fee",label:"Fee",num:true,money:true,get:r=>r.fee_commission,sort:r=>num(r.fee_commission)??-Infinity},
