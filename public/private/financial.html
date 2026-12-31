@@ -800,18 +800,19 @@ function derivePositions(){
     const snapQty=s?num(s.quantity):null;
     const lp=latestPrice(pos.symbol);
     const price=(lp?lp.price:null)||(s&&num(s.price))||lastPrice[pos.symbol]||null;
-    const mv=price!==null?pos.qty*price*mult(pos.symbol):((s&&num(s.market_value))??null);
+    const effQty=(pos.qty===0&&snapQty)?snapQty:pos.qty;
+    const mv=(s&&num(s.market_value)!==null&&pos.qty===0)?num(s.market_value):price!==null?effQty*price*mult(pos.symbol):((s&&num(s.market_value))??null);
     const fifoBasis=pos.lots&&pos.lots.length?pos.lots.reduce((sum,l)=>sum+l.qty*l.price,0)*mult(pos.symbol):null;
     const basis=(s&&num(s.cost_basis))??fifoBasis;
     const c=classifyRow(pos.row,lastPrice).c||{};
-    out.push({...pos,snapQty,price,mv,basis,
+    out.push({...pos,qty:effQty,snapQty,price,mv,basis,
       gain:(mv!==null&&basis!==null)?mv-basis:null,
-      diff:(snapQty!==null&&Math.abs(snapQty-pos.qty)>0.0001)?snapQty-pos.qty:null,
+      diff:(snapQty!==null&&pos.qty!==0&&Math.abs(snapQty-pos.qty)>0.0001)?snapQty-pos.qty:null,
       label:c.label||"—",sector:c.sector||"—",industry:c.industry||"—",style:c.style,size:c.size});
   }
   if(snapCash.has("")&&cash.size===1){const only=[...cash.keys()][0]; if(!snapCash.has(only))snapCash.set(only,snapCash.get("")); snapCash.delete("");}
-  for(const [b,amt] of snapCash)if(!cash.has(b)&&amt!=null)out.push({broker:b,symbol:"CASH",qty:amt,snapQty:amt,price:1,mv:amt,basis:amt,gain:0,diff:null,label:"—",sector:"Cash",industry:"—",style:"—",size:"—"});
-  for(const [b,amt] of cash)out.push({broker:b,symbol:"CASH",qty:amt,snapQty:snapCash.get(b)??null,diff:(snapCash.get(b)!=null&&Math.abs(snapCash.get(b)-amt)>0.0001)?snapCash.get(b)-amt:null,price:1,mv:amt,basis:amt,gain:0,label:"—",sector:"Cash",industry:"—",style:"—",size:"—"});
+  for(const [b,amt] of snapCash)if(!cash.has(b)&&amt!=null&&(!broker||b===broker))out.push({broker:b,symbol:"CASH",qty:amt,snapQty:amt,price:1,mv:amt,basis:amt,gain:0,diff:null,label:"—",sector:"Cash",industry:"—",style:"—",size:"—"});
+  for(const [b,amt] of cash){ if(broker&&b!==broker)continue; out.push({broker:b,symbol:"CASH",qty:amt,snapQty:snapCash.get(b)??null,diff:(snapCash.get(b)!=null&&Math.abs(snapCash.get(b)-amt)>0.0001)?snapCash.get(b)-amt:null,price:1,mv:amt,basis:amt,gain:0,label:"—",sector:"Cash",industry:"—",style:"—",size:"—"}); }
   return out.filter(p=>Math.abs(p.qty)>0.0001||p.snapQty).sort((a,b)=>Math.abs(b.mv||0)-Math.abs(a.mv||0));
 }
 const POS_COLUMNS=[
