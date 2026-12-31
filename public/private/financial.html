@@ -95,7 +95,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
 #value-chart svg{width:100%;height:auto;display:block}
 .chart-foot{border-top:1px solid #eee;margin-top:14px;padding-top:10px}
 .heatmap{width:100%;overflow-x:auto}.hm-row{display:flex;gap:3px;align-items:center;margin:2px 0}.hm-year{flex:0 0 44px;font-size:12px;color:#777}.hm-month{flex:1;display:flex;gap:2px}.hm-cell{flex:1;min-width:8px;height:16px;border-radius:3px;background:#eee;border:0;padding:0;cursor:pointer}.hm-cell:focus-visible{outline:2px solid #222;outline-offset:1px}.hm-head{display:flex;gap:3px;min-width:640px}.hm-row{min-width:640px}.hm-head span{flex:1;text-align:center;font-size:11px;color:#777}.hm-head span:first-child{flex:0 0 44px}
-@media (max-width:600px){header{flex-wrap:wrap}.seg{flex-wrap:wrap}}
+@media (max-width:600px){header{flex-wrap:wrap}.seg{flex-wrap:wrap}#posstrip-wrap>button{display:none}}
 </style>
 </head>
 <body>
@@ -107,7 +107,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
   <div class="drawer-head"><div><h3 id="settings-title">Settings</h3><p class="note">Session only · Lock clears everything</p></div>
   <button type="button" id="settings-close" aria-label="Close settings">✕</button></div>
   <p class="eyebrow">Your data</p>
-  <div id="drop">⬆ Drop files here<br><span class="note">Transactions CSV · Positions snapshot CSV · Prices JSON · Logos JSON · Lot-relief CSV<br>Read in your browser only, never uploaded.</span><input type="file" id="file" accept=".csv,.json" multiple hidden></div>
+  <div id="drop">⬆ Drop files here<br><span class="note">Transactions CSV · Positions snapshot CSV · Prices JSON · Logos JSON · Lot-relief CSV · Classifications JSON<br>Read in your browser only, never uploaded.</span><input type="file" id="file" accept=".csv,.json" multiple hidden></div>
   <div id="loaded-files"></div>
 <p class="note"><span id="settings-source"></span> <button type="button" id="clear-loaded">Clear loaded</button></p>
   <p class="eyebrow">Display</p>
@@ -234,7 +234,7 @@ function armIdle(){ if(idleTimer)clearTimeout(idleTimer); const v=parseInt(prefs
 function lock(){
   destroyCharts(); dayFilter=""; posPage=0; $("day-clear").hidden=true; $("day-clear").textContent=""; $("pos-pager").hidden=true; $("pos-count").textContent="";
   try{sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("fin-cols");}catch(e){}
-  allRows=[]; seen=new Set(); loadedFiles=[]; dupDetails=[]; manageOn=false; undoStack=[]; window._finChart=null; drawLoaded(); const _t=$("toast"); if(_t)_t.remove(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; $("settings").hidden=true; $("settings-overlay").hidden=true; $("settings-btn").setAttribute("aria-expanded","false"); showPos=true; showTx=true; showAn=false; showChart=true; valueRange={preset:"All",start:"",end:""}; try{sessionStorage.removeItem("fin-sections");sessionStorage.removeItem("fin-prefs");}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
+  allRows=[]; seen=new Set(); loadedFiles=[]; dupDetails=[]; manageOn=false; undoStack=[]; window._finChart=null; drawLoaded(); const _t=$("toast"); if(_t)_t.remove(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; $("settings").hidden=true; $("settings-overlay").hidden=true; $("settings-btn").setAttribute("aria-expanded","false"); showPos=true; showTx=true; showAn=false; showChart=true; valueRange={preset:"All",start:"",end:""}; try{sessionStorage.removeItem("fin-sections");}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
   $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("value-chart").textContent=""; $("value-legend").textContent=""; $("value-chart").textContent=""; $("an-cards").textContent=""; $("an-heatmap").textContent=""; $("manage-panel").textContent=""; txMonth=""; yearDefaultApplied=false; $("manage-btn").setAttribute("aria-pressed","false"); $("manage-panel").hidden=true; hmMode="count"; hmYears="2020"; $("an-summary").textContent=""; snapshotsByDate={}; prices={}; $("flows").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
   $("sugg").replaceChildren(); $("sugg").hidden=true; for(const id of["type","year","broker"]){const s=$(id);s.textContent="";s.appendChild(new Option("All "+id+"s",""));} $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
   visibleCols=new Set(COLUMNS.map(c=>c.id)); sortId=null; page=0; $("colpanel").hidden=true;
@@ -305,7 +305,7 @@ function snapshotValue(d,broker){
     const sym=(r.symbol||"").toUpperCase(), mv=num(r.market_value)??((num(r.quantity)??0)*(num(r.price)??(sym==="CASH"?1:0))*mult(sym));
     if(sym==="CASH")cashRow=(cashRow||0)+mv; else holdings+=mv; }
   if(cashRow!==null){ const cashBrokers=new Set(snapshotsByDate[d].filter(r=>(r.symbol||"").toUpperCase()==="CASH").map(r=>r.broker||""));
-    const extra=allRows.filter(r=>!r._deleted&&(!broker||(r.broker||"")===broker)&&!cashBrokers.has(r.broker||"")&&(r.trade_date||"")<=d)
+    const extra=allRows.filter(r=>!r._deleted&&(!broker||(r.broker||"")===broker)&&!cashBrokers.has("")&&!cashBrokers.has(r.broker||"")&&(r.trade_date||"")<=d)
       .reduce((t,r)=>t+cashDelta(r),0);
     return {v:holdings+cashRow+Math.max(0,extra),cashKnown:true}; }
   const rows=allRows.filter(r=>!r._deleted&&(!broker||(r.broker||"")===broker)&&(r.trade_date||"")<=d);
@@ -356,7 +356,7 @@ function drawLoaded(){ const host=$("loaded-files"); if(!host)return; host.textC
   for(const s of loadedFiles){ const d=document.createElement("div"); d.textContent=s; host.appendChild(d); }
   if(dupDetails.length){ const h=document.createElement("div"); h.style.fontWeight="600"; h.style.marginTop="6px";
     h.textContent="Duplicates skipped ("+dupDetails.length+"):"; host.appendChild(h);
-    for(const s of dupDetails.slice(0,50)){ const d=document.createElement("div"); d.textContent="\u2022 "+s; host.appendChild(d); }
+    for(const s of dupDetails.slice(0,50)){ const d=document.createElement("div"); d.textContent="\u2022 "+(typeof s==="string"?s:s.label+" "+money(s.amt)+" ("+s.file+")"); host.appendChild(d); }
     if(dupDetails.length>50){ const d=document.createElement("div"); d.textContent="\u2026 and "+(dupDetails.length-50)+" more"; host.appendChild(d); } } }
 async function addFiles(files){
   for(const f of files){
@@ -388,7 +388,7 @@ async function addFiles(files){
       if(!r.reference_number&&r.transaction_no)r.reference_number=r.transaction_no;
       if(!r.description&&r.company_name)r.description=r.company_name;
       const k=(r.order_number&&r.reference_number)?(r.broker||"")+"|"+r.order_number+"|"+r.reference_number:JSON.stringify(r);
-      if(seen.has(k)){dupes++; dupDetails.push((r.trade_date||"?")+" "+(r.transaction_type||"")+" "+(r.symbol||"")+" qty "+(r.quantity||"")+" "+money(num(r.settlement_amount??r.total_amount))+" ("+f.name+")"); continue;} seen.add(k); added++;
+      if(seen.has(k)){dupes++; dupDetails.push({label:(r.trade_date||"?")+" "+(r.transaction_type||"")+" "+(r.symbol||"")+" qty "+(r.quantity||""),amt:num(r.settlement_amount??r.total_amount),file:f.name}); continue;} seen.add(k); added++;
       if(r.trade_date){if(!lo||r.trade_date<lo)lo=r.trade_date; if(!hi||r.trade_date>hi)hi=r.trade_date;}
       r._type=normType(r); r._flag=flagged(r); allRows.push(r);
     }
@@ -712,7 +712,7 @@ function render(){
   fill("year","All years",years);
   if(prefs.year==="latest"&&years.length&&!yearDefaultApplied){$("year").value=years[years.length-1];yearDefaultApplied=true;}
   fill("broker","All brokers",[...new Set([...allRows.map(r=>r.broker||""),...snapshotRows.map(r=>r.broker||"")])].filter(Boolean).sort());
-  drawCards(allRows);
+  drawLoaded(); drawCards(allRows);
   drawValueChart(); drawCharts(); drawPositions(); if(showAn)drawAnalysis(); applySections();
   drawTable();
 }
@@ -808,7 +808,7 @@ function derivePositions(){
     const snapQty=s?num(s.quantity):null;
     const lp=latestPrice(pos.symbol);
     const price=(lp?lp.price:null)||(s&&num(s.price))||lastPrice[pos.symbol]||null;
-    const traded=allRows.some(r=>!r._deleted&&(r.symbol||"").toUpperCase()===pos.symbol);
+    const traded=allRows.some(r=>!r._deleted&&(r.symbol||"").toUpperCase()===pos.symbol&&(r.broker||"")===(pos.broker||"")&&["BUY","SELL","TRANSFER","SPLIT","ASSIGN","EXERCISE"].some(k=>r._type.startsWith(k)));
     const effQty=(pos.qty===0&&snapQty&&!traded)?snapQty:pos.qty;
     const mv=(s&&num(s.market_value)!==null&&pos.qty===0&&!traded)?num(s.market_value):price!==null?effQty*price*mult(pos.symbol):((s&&num(s.market_value))??null);
     const fifoBasis=pos.lots&&pos.lots.length?pos.lots.reduce((sum,l)=>sum+l.qty*l.price,0)*mult(pos.symbol):null;
