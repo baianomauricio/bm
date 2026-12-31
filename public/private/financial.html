@@ -304,7 +304,10 @@ function snapshotValue(d,broker){
   for(const r of snapshotsByDate[d]){ if(broker&&r.broker&&r.broker!==broker)continue;
     const sym=(r.symbol||"").toUpperCase(), mv=num(r.market_value)??((num(r.quantity)??0)*(num(r.price)??(sym==="CASH"?1:0))*mult(sym));
     if(sym==="CASH")cashRow=(cashRow||0)+mv; else holdings+=mv; }
-  if(cashRow!==null)return {v:holdings+cashRow,cashKnown:true};
+  if(cashRow!==null){ const cashBrokers=new Set(snapshotsByDate[d].filter(r=>(r.symbol||"").toUpperCase()==="CASH").map(r=>r.broker||""));
+    const extra=allRows.filter(r=>!r._deleted&&(!broker||(r.broker||"")===broker)&&!cashBrokers.has(r.broker||"")&&(r.trade_date||"")<=d)
+      .reduce((t,r)=>t+cashDelta(r),0);
+    return {v:holdings+cashRow+Math.max(0,extra),cashKnown:true}; }
   const rows=allRows.filter(r=>!r._deleted&&(!broker||(r.broker||"")===broker)&&(r.trade_date||"")<=d);
   const cash=rows.reduce((t,r)=>t+cashDelta(r),0), known=rows.length>0&&cash>-0.005;
   return {v:holdings+(known?cash:0),cashKnown:known};
@@ -367,7 +370,8 @@ async function addFiles(files){
     if(isOverride){ lotOverrides=parsed; continue; }
     const isSnapshot=/positions/i.test(f.name)||(parsed.length&&!("trade_date" in parsed[0])&&("symbol" in parsed[0]));
     if(isSnapshot){
-      snapshotRows=parsed;
+      const brk2=new Set(parsed.map(r=>r.broker||""));
+      snapshotRows=snapshotRows.filter(r=>!brk2.has(r.broker||"")).concat(parsed);
       const m=f.name.match(/(\d{4}-\d{2}-\d{2})/); snapshotAsOf=m?m[1]:(parsed[0].as_of_date||parsed[0].date||"");
       if(snapshotAsOf){ const brk=new Set(parsed.map(r=>r.broker||""));
       snapshotsByDate[snapshotAsOf]=(snapshotsByDate[snapshotAsOf]||[]).filter(r=>!brk.has(r.broker||"")).concat(parsed); }
@@ -409,6 +413,7 @@ function drawValueChart(){
   const applyB=el("button","","Apply range"); applyB.type="button";
   applyB.onclick=()=>{valueRange={preset:"Custom",start:startI.value,end:endI.value};drawValueChart(); if(window._finChart)window._finChart.xAxis[0].setExtremes(startI.value?Date.parse(startI.value):undefined,endI.value?Date.parse(endI.value):undefined);};
   const dateWrap=el("span","controls",""); dateWrap.style.marginLeft="auto"; dateWrap.append(startI,endI,applyB); rangeEl.style.display="flex"; rangeEl.style.flexWrap="wrap"; rangeEl.style.gap="6px"; rangeEl.appendChild(dateWrap);
+  window._finEstimate=false;
   destroyCharts();
   const inRange=d=>{ const now=Date.now();
     if(window.Highcharts)return true; // the chart keeps all data and zooms to the range instead
@@ -436,7 +441,7 @@ function drawValueChart(){
           else if(["TRANSFER","SPLIT","ASSIGN","EXERCISE","EXPIR"].some(k=>r._type.startsWith(k)))qty[sym]=(qty[sym]||0)+q; }
         cash+=cashDelta(r); }
       for(const s in prices){ if(prices[s][d]!==undefined)lastClose[s]=prices[s][d]; }
-      let v=cash; for(const s in qty){ if(qty[s]&&lastClose[s]!==undefined)v+=qty[s]*lastClose[s]*mult(s); }
+      let v=cash; for(const s in qty){ if(qty[s]&&lastClose[s]!==undefined){v+=qty[s]*lastClose[s]*mult(s); if(!(prices[s]&&prices[s][d]!==undefined))window._finEstimate=true;} }
       daily.push({d,v});
     }
   }
@@ -535,6 +540,7 @@ function drawValueChart(){
     b.setAttribute("aria-pressed",String(!!valueLayers[k]));
     b.style.borderColor=kinds[k]; if(valueLayers[k]){b.style.background=kinds[k];b.style.color="#fff";}
     b.onclick=()=>{valueLayers[k]=!valueLayers[k];drawValueChart();}; legend.appendChild(b); }
+  if(window._finEstimate)legend.appendChild(el("span","note","Includes holdings valued at last trade price (estimate — no price history)"));
   const agg={};
   for(const r of rows){ const k=r._type==="DIVIDEND"?"DIVIDEND":r._type==="BUY"?"BUY":r._type==="SELL"?"SELL":
       (r._type==="DEPOSIT"||r._type==="WITHDRAWAL")?"FLOW":null;
@@ -1245,7 +1251,10 @@ function editRow(r){ const p=$("manage-panel"); p.hidden=false;
   for(const fld of fields){ const i=document.createElement("input"); i.placeholder=fld;
     i.value=r?(r[fld]??""):""; i.setAttribute("aria-label",fld); inputs[fld]=i; wrap.appendChild(i); }
   const save=el("button","","Save row"); save.type="button";
-  save.onclick=()=>{ const target=r||{}; const typeChanged=!r||inputs.transaction_type.value!==(r.transaction_type??"");
+  save.onclick=()=>{ const dv=normDate(inputs.trade_date.value.trim());
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(dv)||isNaN(Date.parse(dv))){toast("\u26a0 Enter a valid date (YYYY-MM-DD or MM/DD/YYYY)");return;}
+    if(!inputs.transaction_type.value.trim()){toast("\u26a0 Enter a transaction type");return;}
+    const target=r||{}; const typeChanged=!r||inputs.transaction_type.value!==(r.transaction_type??"");
     for(const fld of fields)target[fld]=inputs[fld].value;
     target.trade_date=normDate(target.trade_date); target._edited=true; if(typeChanged)delete target.transaction_type_normalized; target._type=normType(target); target._flag=flagged(target);
     if(!r)allRows.push(target);
