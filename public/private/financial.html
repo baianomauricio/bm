@@ -120,6 +120,11 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
   <div class="pref-row"><span>Currency</span><span class="seg" role="group"><button type="button" data-pref="currency" data-val="decimals" aria-pressed="false">$1,234.56</button><button type="button" data-pref="currency" data-val="whole" aria-pressed="false">$1,235</button><button type="button" data-pref="currency" data-val="compact" aria-pressed="false">$1.2M</button></span></div>
   <div class="pref-row"><span>Default year</span><span class="seg" role="group"><button type="button" data-pref="year" data-val="all" aria-pressed="false">All</button><button type="button" data-pref="year" data-val="latest" aria-pressed="false">Latest</button></span></div>
   <div class="pref-row"><span>FIFO-estimate label</span><span class="seg" role="group"><button type="button" data-pref="fifolabel" data-val="always" aria-pressed="false">Show</button><button type="button" data-pref="fifolabel" data-val="never" aria-pressed="false">Hide</button></span></div>
+  <p class="eyebrow">Treemap</p>
+  <div class="pref-row"><span>Grouping</span><span class="seg" role="group"><button type="button" data-pref="tmgroup" data-val="sector" aria-pressed="false">Sector</button><button type="button" data-pref="tmgroup" data-val="bucket" aria-pressed="false">Bucket</button><button type="button" data-pref="tmgroup" data-val="broker" aria-pressed="false">Broker</button><button type="button" data-pref="tmgroup" data-val="style" aria-pressed="false">Style</button></span></div>
+  <div class="pref-row"><span>Color</span><span class="seg" role="group"><button type="button" data-pref="tmcolor" data-val="day" aria-pressed="false">Day %</button><button type="button" data-pref="tmcolor" data-val="unreal" aria-pressed="false">Unrealized %</button><button type="button" data-pref="tmcolor" data-val="neutral" aria-pressed="false">Neutral</button></span></div>
+  <div class="pref-row"><span>Include cash</span><span class="seg" role="group"><button type="button" data-pref="tmcash" data-val="yes" aria-pressed="false">Yes</button><button type="button" data-pref="tmcash" data-val="no" aria-pressed="false">No</button></span></div>
+  <div class="pref-row"><span>Top holdings</span><span class="seg" role="group"><button type="button" data-pref="tmtop" data-val="0" aria-pressed="false">All</button><button type="button" data-pref="tmtop" data-val="10" aria-pressed="false">10</button><button type="button" data-pref="tmtop" data-val="20" aria-pressed="false">20</button></span></div>
   <p class="eyebrow">Security</p>
   <div class="pref-row"><span>Idle lock</span><span class="seg" role="group"><button type="button" data-pref="idle" data-val="5" aria-pressed="false">5m</button><button type="button" data-pref="idle" data-val="15" aria-pressed="false">15m</button><button type="button" data-pref="idle" data-val="30" aria-pressed="false">30m</button></span></div>
 </section>
@@ -165,6 +170,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
       <select id="an-size" aria-label="Size filter"><option value="">All sizes</option><option>Large</option><option>Mid</option><option>Small</option></select>
       <select id="an-sector" aria-label="Sector filter"><option value="">All sectors</option></select>
     </div>
+    <div id="an-treemap"></div>
     <div id="an-heatmap"></div>
     <div id="an-summary"></div>
     <div id="an-cards"></div>
@@ -190,6 +196,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
 </main>
 </div>
 <script src="highstock.js" integrity="sha384-zj/HD5RR970qTTzXb/IPdAHyzSkHSVJWMj459FyJG0jBdoY6oE7ym39C3yrg9pNi"></script>
+<script src="treemap.js" integrity="sha384-L/JumdSu4hio1goa1XI5DlahnW9CkMcalmmIpQFVZBBDAGVuM1NR7T404ilzoa9+"></script>
 <script>
 "use strict";
 // Passphrase gate: same payload/session as projects.html. The embedded
@@ -235,7 +242,7 @@ function lock(){
   destroyCharts(); dayFilter=""; posPage=0; $("day-clear").hidden=true; $("day-clear").textContent=""; $("pos-pager").hidden=true; $("pos-count").textContent="";
   try{sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("fin-cols");}catch(e){}
   allRows=[]; seen=new Set(); loadedFiles=[]; dupDetails=[]; manageOn=false; undoStack=[]; window._finChart=null; drawLoaded(); const _t=$("toast"); if(_t)_t.remove(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; $("settings").hidden=true; $("settings-overlay").hidden=true; $("settings-btn").setAttribute("aria-expanded","false"); showPos=true; showTx=true; showAn=false; showChart=true; valueRange={preset:"All",start:"",end:""}; prefs.idle="5"; try{sessionStorage.removeItem("fin-sections");sessionStorage.setItem("fin-prefs",JSON.stringify(prefs));}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
-  $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("value-chart").textContent=""; $("value-legend").textContent=""; $("value-chart").textContent=""; $("an-cards").textContent=""; $("an-heatmap").textContent=""; $("manage-panel").textContent=""; txMonth=""; yearDefaultApplied=false; $("manage-btn").setAttribute("aria-pressed","false"); $("manage-panel").hidden=true; hmMode="count"; hmYears="2020"; $("an-summary").textContent=""; snapshotsByDate={}; prices={}; $("flows").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
+  $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("value-chart").textContent=""; $("value-legend").textContent=""; $("value-chart").textContent=""; $("an-cards").textContent=""; $("an-heatmap").textContent=""; $("an-treemap").textContent=""; tmHidden.clear(); $("manage-panel").textContent=""; txMonth=""; yearDefaultApplied=false; $("manage-btn").setAttribute("aria-pressed","false"); $("manage-panel").hidden=true; hmMode="count"; hmYears="2020"; $("an-summary").textContent=""; snapshotsByDate={}; prices={}; $("flows").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
   $("sugg").replaceChildren(); $("sugg").hidden=true; for(const id of["type","year","broker"]){const s=$(id);s.textContent="";s.appendChild(new Option("All "+id+"s",""));} $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
   visibleCols=new Set(COLUMNS.map(c=>c.id)); sortId=null; page=0; $("colpanel").hidden=true;
   $("app").hidden=true;
@@ -280,7 +287,7 @@ function classify(sym,price){ const o=classifications[sym]; if(o) return o;
  let vp=0; if(e[2]/price>0.5)vp++; if(e[3]/price>0.06)vp++; if(e[4]/price>0.02)vp++; if(e[5]/price>1)vp++;
  const gp=e[6], style=gp-vp>=2?"Growth":vp-gp>=2?"Value":"Blend";
  return {label:size+" "+style,sector:SECTORS[e[0]],industry:EMBEDDED_CLASS.industries[e[7]]||"—",size:size,style:style}; }
-let prefs={density:"comfortable",pagesize:"50",sections:"both",piebasis:"value",currency:"decimals",year:"all",fifolabel:"always",idle:"5",hidevalues:"off"};
+let prefs={tmgroup:"sector",tmcolor:"day",tmcash:"yes",tmtop:"0",density:"comfortable",pagesize:"50",sections:"both",piebasis:"value",currency:"decimals",year:"all",fifolabel:"always",idle:"5",hidevalues:"off"};
 try{const p=JSON.parse(sessionStorage.getItem("fin-prefs")||"null");if(p)prefs={...prefs,...p};}catch(e){}
 const money = n => n===null||n===undefined ? "—" : prefs.hidevalues==="on" ? "$•••" : prefs.currency==="compact"
   ? (n<0?"-$":"$")+Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:1}).format(Math.abs(n))
@@ -1069,7 +1076,52 @@ function drawHeatmap(){
   host.appendChild(wrap);
   host.appendChild(el("p","note","Weekly cells in month blocks; darker = more "+(hmMode==="volume"?"dollar volume":"transactions")+". Green buys, red sells, blue deposits, purple withdrawals, grey other. Click a cell to filter Transactions to that month."));
 }
-function drawAnalysis(){ drawHeatmap();
+let tmHidden=new Set();
+function drawTreemap(){
+  const host=$("an-treemap"); host.textContent="";
+  const head=el("div","controls",""); head.appendChild(el("h3","","Portfolio treemap"));
+  const gear=el("button","","\u2699 Treemap settings"); gear.type="button";
+  gear.onclick=()=>openSettings(); head.appendChild(gear); host.appendChild(head);
+  let positions=derivePositions().filter(p=>p.mv>0&&!tmHidden.has(p.broker+"|"+p.symbol));
+  if(prefs.tmcash==="no")positions=positions.filter(p=>p.symbol!=="CASH");
+  positions.sort((a,b)=>b.mv-a.mv);
+  const top=parseInt(prefs.tmtop,10)||0;
+  let other=null;
+  if(top&&positions.length>top){ other=positions.slice(top).reduce((s,p)=>s+p.mv,0); positions=positions.slice(0,top); }
+  const groupOf=p=>prefs.tmgroup==="broker"?(p.broker||"—"):prefs.tmgroup==="style"?(p.label||"—"):prefs.tmgroup==="bucket"?(p.symbol==="CASH"?"Cash":p.sector==="ETF/Index"?"ETFs":"Stocks"):(p.sector||"—");
+  const dayPct=p=>{ const o=prices[p.symbol]; if(!o)return null; const ds=Object.keys(o).sort();
+    if(ds.length<2)return null; const a=o[ds[ds.length-2]],b=o[ds[ds.length-1]]; return a?((b-a)/a*100):null; };
+  const pctOf=p=>prefs.tmcolor==="neutral"?null:prefs.tmcolor==="unreal"?(p.basis?((p.mv-p.basis)/Math.abs(p.basis)*100):null):dayPct(p);
+  const colorOf=pct=>pct===null?"#9aa0a6":pct>=0?"rgba(24,128,56,"+(0.35+Math.min(0.65,Math.abs(pct)/5))+")":"rgba(179,38,30,"+(0.35+Math.min(0.65,Math.abs(pct)/5))+")";
+  const groups={}; for(const p of positions){const g=groupOf(p); (groups[g]=groups[g]||[]).push(p);}
+  const data=[]; let gi=0;
+  for(const g in groups){ const gid="g"+(gi++);
+    data.push({id:gid,name:g});
+    for(const p of groups[g]){ const pct=pctOf(p);
+      data.push({name:p.symbol,parent:gid,value:p.mv,color:colorOf(pct),
+        custom:{broker:p.broker,pct:pct}}); } }
+  if(other)data.push({name:"Other",value:other,color:"#9aa0a6",custom:{}});
+  const chartHost=el("div","",""); chartHost.style.height="420px"; host.appendChild(chartHost);
+  if(window.Highcharts&&positions.length){
+    Highcharts.chart(chartHost,{chart:{height:420},title:{text:null},credits:{enabled:true},
+      series:[{type:"treemap",layoutAlgorithm:"squarified",allowDrillToNode:true,
+        dataLabels:{enabled:true,formatter:function(){return this.point.name+"<br>"+(prefs.hidevalues==="on"?"$\u2022\u2022\u2022":money(this.point.value));}},
+        levels:[{level:1,dataLabels:{enabled:true,style:{fontWeight:"bold"}},borderWidth:2}],
+        data:data}],
+      tooltip:{formatter:function(){const c=this.point.custom||{};
+        return this.point.name+"<br>"+money(this.point.value)+(c.pct!=null?"<br>"+c.pct.toFixed(2)+"%":"")+"<br>Click gear to hide via Settings list";}}});
+  } else host.appendChild(el("p","note","Load transactions or a snapshot to see the treemap."));
+  const src=Object.keys(prices).length?"Day % from prices.json closes (delayed)":"Day % unknown — no prices file loaded (grey)";
+  host.appendChild(el("p","note","Size = total value · color = "+(prefs.tmcolor==="day"?"day change":prefs.tmcolor)+" · "+src));
+  if(tmHidden.size){ const r=el("p","note","Hidden: "+[...tmHidden].join(", ")+" ");
+    const b=el("button","","Restore all"); b.type="button";
+    b.onclick=()=>{tmHidden.clear();drawTreemap();}; r.appendChild(b); host.appendChild(r); }
+  const hideWrap=el("div","controls","");
+  for(const p of positions.slice(0,20)){ const b=el("button","","Hide "+p.symbol); b.type="button";
+    b.onclick=()=>{tmHidden.add(p.broker+"|"+p.symbol);drawTreemap();}; hideWrap.appendChild(b); }
+  host.appendChild(hideWrap);
+}
+function drawAnalysis(){ drawTreemap(); drawHeatmap();
   const host=$("an-cards"); host.textContent="";
   const positions=derivePositions();
   drawAnalysisSummary(positions);
