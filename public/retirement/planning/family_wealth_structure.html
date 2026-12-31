@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5LXCBNQ3');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Wealth Structure | Mauricio Baiano</title>
+  <meta name="description" content="How trusts, accounts, insurance and real estate fit together: an illustrative family wealth flowchart.">
+  <link rel="canonical" href="https://www.baianomauricio.com/retirement/planning/family_wealth_structure.html">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BRBDZ471ZV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-BRBDZ471ZV');
+  </script>
+  <style>
+    :root { --ink:#222; --muted:#555; --line:#ddd; --red:#b01e2e; --tint:#fdf0f1; --dash:#777; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { font-size:14pt; }
+    body { background:#fafafa; color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.5; padding:65px 20px 32px; }
+    .page { max-width:1020px; margin:0 auto; }
+    .eyebrow { text-align:center; color:var(--red); font-size:.7rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+    h1 { font-weight:300; letter-spacing:.025em; font-size:32px; line-height:1.2; text-align:center; margin-top:6px; }
+    .subtitle { text-align:center; color:var(--muted); margin-top:8px; }
+    .legend { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 32px; margin:24px 0; padding-top:16px; border-top:1px solid var(--line); font-size:.72rem; color:var(--muted); }
+    .legend span { display:flex; align-items:center; gap:8px; }
+    .box { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 10px; text-align:center; }
+    .t { font-weight:700; font-size:.88rem; line-height:1.25; }
+    .d { margin-top:5px; font-size:.68rem; line-height:1.4; color:var(--muted); }
+    .ico { width:28px; height:28px; color:var(--red); display:block; margin:0 auto 6px; }
+    .apt { background:#111; border-color:#111; color:#fff; }
+    .apt .d { color:#ddd; } .apt .ico { color:#fff; }
+    .hold { background:var(--tint); border:2px solid var(--red); }
+    .hold .t { color:var(--red); }
+    .top { width:36%; min-width:300px; margin:0 auto; }
+    .top .box { display:grid; grid-template-columns:auto 1fr; column-gap:14px; align-items:center; text-align:left; }
+    .top .ico { grid-row:1 / 3; margin:0; width:36px; height:36px; }
+    .top .d { margin-top:2px; }
+    .wires { position:relative; height:48px; }
+    .wires svg { display:block; width:100%; height:48px; overflow:visible; }
+    .wires path { fill:none; stroke-width:2; vector-effect:non-scaling-stroke; }
+    .wires .s { stroke:var(--red); } .wires .c { stroke:var(--dash); stroke-dasharray:5 4; }
+    .head { position:absolute; bottom:0; margin-left:-6px; border-left:6px solid transparent; border-right:6px solid transparent; border-top:9px solid var(--red); }
+    .dot { position:absolute; width:8px; height:8px; margin-left:-4px; margin-top:-2px; border-radius:50%; background:var(--dash); }
+    .tier { display:grid; grid-template-columns:repeat(3,1fr); }
+    .tier > .box { margin:0 8px; }
+    .cols { display:grid; grid-template-columns:repeat(4,1fr); }
+    .c { display:flex; flex-direction:column; padding:0 8px; position:relative; }
+    .c > .box { flex:1; }
+    .c1 { grid-column:1; padding-left:18px; } .c2 { grid-column:2; } .c3 { grid-column:3; } .c4 { grid-column:4; }
+    .r1 { grid-row:1; } .r2 { grid-row:2; height:34px; } .r3 { grid-row:3; }
+    /* dashed coordination line from Trust A down the left edge to Retirement */
+    .c1::before { content:""; position:absolute; left:1px; top:0; bottom:0; border-left:2px dashed var(--dash); }
+    .c1.r3::before { bottom:50%; }
+    .c1.r3::after { content:""; position:absolute; left:1px; width:17px; top:50%; margin-top:-1px; border-top:2px dashed var(--dash); }
+    .c1.r3 > .box { position:relative; }
+    .c1.r3 > .box::before { content:""; position:absolute; left:-5px; top:50%; margin-top:-4px; width:8px; height:8px; border-radius:50%; background:var(--dash); }
+    .arrow::before { content:""; position:absolute; left:50%; margin-left:-1px; top:0; bottom:6px; border-left:2px solid var(--red); }
+    .arrow::after { content:""; position:absolute; left:50%; margin-left:-6px; bottom:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:9px solid var(--red); }
+    .group { padding:0 0 8px; overflow:hidden; }
+    .gh { background:var(--tint); color:var(--red); border-bottom:1px solid var(--line); padding:6px 4px; font-size:.64rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+    .group ul { list-style:none; padding:0 10px; font-size:.7rem; }
+    .group li { padding:7px 0; display:flex; gap:6px; justify-content:center; align-items:center; }
+    .group li + li { border-top:1px solid var(--line); }
+    .group li .ico { width:16px; height:16px; margin:0; }
+    .solo { padding-top:14px; font-size:.82rem; font-weight:700; }
+    .tree { display:none; list-style:none; }
+    .why { margin-top:32px; padding-top:20px; border-top:1px solid var(--line); }
+    h2 { font-size:1.3rem; font-weight:600; line-height:1.3; }
+    .why p { margin-top:8px; line-height:1.65; }
+    .callout { margin-top:16px; background:#111; color:#fff; border-radius:8px; padding:12px 16px; text-align:center; font-weight:700; font-size:.9rem; }
+    .notes { margin-top:32px; }
+    .notes ul { margin-top:10px; padding-left:20px; line-height:1.65; font-size:.85rem; }
+    .notes li + li { margin-top:8px; }
+    .credit { margin-top:20px; font-size:.75rem; color:var(--muted); }
+    a { color:#234f86; text-underline-offset:.17em; } a:hover { color:#102f58; }
+    main a:focus-visible { outline:3px solid #234f86; outline-offset:4px; }
+    footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem; }
+    @media (max-width:760px) {
+      body { padding-left:14px; padding-right:14px; }
+      .diagram { display:none; }
+      .tree { display:block; }
+      .tree ul.k { list-style:none; margin-left:8px; }
+      .tree ul.k > li { position:relative; padding:14px 0 0 24px; }
+      .tree ul.k > li::before { content:""; position:absolute; left:0; top:0; bottom:0; border-left:2px solid var(--line); }
+      .tree ul.k > li:last-child::before { height:42px; bottom:auto; }
+      .tree ul.k > li::after { content:""; position:absolute; left:0; top:41px; width:24px; border-top:2px solid var(--red); }
+      .tree ul.k > li.coord::after { border-top:2px dashed var(--dash); }
+      .tree .box { text-align:left; }
+      .tree .box .ico { display:none; }
+      .tree .group { padding-bottom:4px; }
+      .tree .group li { justify-content:flex-start; }
+      .tree .group li .ico { display:block; }
+      .tree .gh { padding-left:10px; }
+      .tree .solo { padding:10px; display:flex; gap:6px; align-items:center; }
+      .tree .solo .ico { display:block; width:16px; height:16px; margin:0; }
+    }
+
+    /* Fixed breadcrumb bar (site-wide): 25px, full width, above content.
+       The bar scrolls horizontally on narrow screens; the page itself
+       never gains horizontal overflow. */
+    .breadcrumb-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 25px; z-index: 100;
+      display: flex; align-items: center; gap: 8px; padding: 0 12px;
+      overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+      background: #fafafa; border-bottom: 1px solid #ddd;
+      font-size: 12px; line-height: 25px;
+    }
+    .breadcrumb-bar::-webkit-scrollbar { display: none; }
+    .breadcrumb-bar a { color: #234f86; text-underline-offset: .17em; }
+    .breadcrumb-bar a:hover { color: #102f58; }
+    .breadcrumb-bar a:focus-visible { outline: 2px solid #234f86; outline-offset: 2px; }
+
+    /* Curtains wipe transition (vanilla, JS-only). Without JS the overlay
+       stays hidden and navigation is plain. Transform-only panels
+       (composited); the curtain sits above the breadcrumb bar. */
+    .wipe { position: fixed; inset: 0; z-index: 200; display: flex; pointer-events: none; visibility: hidden; transition: visibility 0s linear 480ms; }
+    .wipe-panel { flex: 1; background: #111; transform: translateY(-120%) skewY(12deg); transition: transform 350ms ease; height: calc(100% + 14.2vw); margin-top: -7.1vw; }
+    .wipe-panel:nth-child(2) { transition-delay: 60ms; }
+    .wipe-panel:nth-child(3) { transition-delay: 120ms; }
+    .wipe.cover { visibility: visible; transition: none; }
+    .wipe.cover .wipe-panel { transform: translateY(0) skewY(12deg); }
+    html.wipe-in .wipe { visibility: visible; }
+    html.wipe-in .wipe-panel { transform: translateY(0) skewY(12deg); }
+    @media (prefers-reduced-motion: reduce) {
+      .wipe-panel { transition: none; }
+    }
+  </style>
+
+  <script>
+    // Wipe arrival: if the previous page set the flag, start covered; the
+    // main script at the end of <body> lifts the curtain once ready.
+    // The flag is consumed on every load; reduced motion skips the cover.
+    try {
+      if (sessionStorage.getItem("bm-wipe") === "1") {
+        sessionStorage.removeItem("bm-wipe");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("wipe-in");
+        }
+      }
+    } catch (e) { /* storage unavailable — plain load, no wipe */ }
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LXCBNQ3"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+<div class="wipe" aria-hidden="true"><div class="wipe-panel"></div><div class="wipe-panel"></div><div class="wipe-panel"></div></div>
+<nav class="breadcrumb-bar" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Retirement</span><span aria-hidden="true">/</span><span>Planning</span><span aria-hidden="true">/</span><span aria-current="page">Family Wealth Structure</span></nav>
+
+<main class="page">
+<p class="eyebrow">Estate planning</p>
+<h1>Family Wealth Structure</h1>
+<p class="subtitle">How trusts, accounts, insurance and real estate fit together.</p>
+<div class="legend">
+<span><svg width="40" height="10" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5H32" stroke="#b01e2e" stroke-width="2"/><path d="M31 1l8 4-8 4z" fill="#b01e2e"/></svg>Illustrative ownership</span>
+<span><svg width="40" height="10" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5H32" stroke="#777" stroke-width="2" stroke-dasharray="5 4"/><circle cx="35" cy="5" r="3.5" fill="#777"/></svg>Planning coordination only</span>
+</div>
+<div class="diagram" role="img" aria-label="Flowchart. The Asset Protection Trust owns a stake in the Holding Company, which owns LLC 1 (properties 1 to 3) and LLC 2 (property 4). Revocable Trust A holds brokerage accounts and coordinates with the ILIT and retirement accounts. The ILIT holds two insurance policies. The Asset Protection Trust coordinates with Revocable Trusts A and B.">
+<div class="top"><div class="box apt"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p class="t">Asset Protection Trust</p><p class="d">The trustee may hold a stake in the company.</p></div></div>
+<div class="wires" aria-hidden="true"><svg viewBox="0 0 1200 48" preserveAspectRatio="none"><path class="s" d="M600 0V48"/><path class="c" d="M450 0V20H200V48"/><path class="c" d="M750 0V20H1000V48"/></svg><i class="head" style="left:50.0%"></i><i class="dot" style="left:16.666666666666668%;top:42px"></i><i class="dot" style="left:83.33333333333333%;top:42px"></i></div>
+<div class="tier"><div class="box "><p class="t">Revocable Trust A</p><p class="d">Directs how a trustee manages and distributes personal assets.</p></div><div class="box hold"><p class="t">Holding Company</p><p class="d">Holds membership interests in both property LLCs.</p></div><div class="box "><p class="t">Revocable Trust B</p><p class="d">Provides a separate plan for a second person’s assets.</p></div></div>
+<div class="wires" aria-hidden="true"><svg viewBox="0 0 1200 48" preserveAspectRatio="none"><path class="s" d="M200 0V48"/><path class="s" d="M600 0V22H1050V48"/><path class="s" d="M750 22V48"/><path class="c" d="M300 0V22H450V48"/><path class="c" d="M70 0V22H2V48"/></svg><i class="head" style="left:16.666666666666668%"></i><i class="head" style="left:62.5%"></i><i class="head" style="left:87.5%"></i><i class="dot" style="left:37.5%;top:42px"></i></div>
+<div class="cols">
+  <div class="c c1 r1"><div class="box "><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20v-5M11 20v-8M16 20v-11"/><path d="M5 10l5-4 3 2 6-5M15 3h4v4"/></svg><p class="t">Brokerage Accounts</p><p class="d">The trustee can hold taxable investments.</p></div></div><div class="c c2 r1"><div class="box "><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v6M6 3v18h6M9 8h6M9 12h4"/><path d="M17 14l4 1.5v2.5c0 2-1.7 3.2-4 4-2.3-.8-4-2-4-4v-2.5z"/></svg><p class="t">ILIT</p><p class="d">Irrevocable life insurance trust.</p></div></div><div class="c c3 r1"><div class="box "><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l9-2v18M13 9h7v12M2 21h20M7 8h3M7 12h3M7 16h3M16 13h1M16 17h1"/></svg><p class="t">LLC 1</p><p class="d">Holds three properties in one company.</p></div></div><div class="c c4 r1"><div class="box "><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l9-2v18M13 9h7v12M2 21h20M7 8h3M7 12h3M7 16h3M16 13h1M16 17h1"/></svg><p class="t">LLC 2</p><p class="d">Holds the fourth property separately.</p></div></div>
+  <div class="c c1 r2"></div><div class="c c2 r2 arrow"></div><div class="c c3 r2 arrow"></div><div class="c c4 r2 arrow"></div>
+  <div class="c c1 r3"><div class="box "><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v8M4 5v15h8M4 9h16M8 3v4M16 3v4"/><circle cx="17" cy="17" r="4"/><path d="M17 15v2l1.5 1"/></svg><p class="t">Retirement Accounts</p><p class="d">Review beneficiaries under the plan rules.</p></div></div><div class="c c2 r3"><div class="box group"><p class="gh">Two policies</p><ul><li>Indexed universal life (IUL)</li><li>Additional insurance policy</li></ul></div></div><div class="c c3 r3"><div class="box group"><p class="gh">Three properties</p><ul><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>Property 1</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>Property 2</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>Property 3</li></ul></div></div><div class="c c4 r3"><div class="box group"><p class="gh">One property</p><div class="solo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>Property 4</div></div></div>
+</div>
+</div>
+<ul class="tree" aria-label="Family wealth structure"><li class=""><div class="box apt"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p class="t">Asset Protection Trust</p><p class="d">The trustee may hold a stake in the company.</p></div><ul class="k"><li class="own"><div class="box hold"><p class="t">Holding Company</p><p class="d">Holds membership interests in both property LLCs.</p></div><ul class="k"><li class="own"><div class="box "><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l9-2v18M13 9h7v12M2 21h20M7 8h3M7 12h3M7 16h3M16 13h1M16 17h1"/></svg><p class="t">LLC 1</p><p class="d">Holds three properties in one company.</p></div><ul class="k"><li class="own"><div class="box group"><p class="gh">Three properties</p><ul><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>Property 1</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>Property 2</li><li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>Property 3</li></ul></div></li></ul></li><li class="own"><div class="box "><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l9-2v18M13 9h7v12M2 21h20M7 8h3M7 12h3M7 16h3M16 13h1M16 17h1"/></svg><p class="t">LLC 2</p><p class="d">Holds the fourth property separately.</p></div><ul class="k"><li class="own"><div class="box group"><p class="gh">One property</p><div class="solo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>Property 4</div></div></li></ul></li></ul></li><li class="coord"><div class="box "><p class="t">Revocable Trust A</p><p class="d">Directs how a trustee manages and distributes personal assets.</p></div><ul class="k"><li class="own"><div class="box "><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20v-5M11 20v-8M16 20v-11"/><path d="M5 10l5-4 3 2 6-5M15 3h4v4"/></svg><p class="t">Brokerage Accounts</p><p class="d">The trustee can hold taxable investments.</p></div></li><li class="coord"><div class="box "><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v6M6 3v18h6M9 8h6M9 12h4"/><path d="M17 14l4 1.5v2.5c0 2-1.7 3.2-4 4-2.3-.8-4-2-4-4v-2.5z"/></svg><p class="t">ILIT</p><p class="d">Irrevocable life insurance trust.</p></div><ul class="k"><li class="own"><div class="box group"><p class="gh">Two policies</p><ul><li>Indexed universal life (IUL)</li><li>Additional insurance policy</li></ul></div></li></ul></li><li class="coord"><div class="box "><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v8M4 5v15h8M4 9h16M8 3v4M16 3v4"/><circle cx="17" cy="17" r="4"/><path d="M17 15v2l1.5 1"/></svg><p class="t">Retirement Accounts</p><p class="d">Review beneficiaries under the plan rules.</p></div></li></ul></li><li class="coord"><div class="box "><p class="t">Revocable Trust B</p><p class="d">Provides a separate plan for a second person’s assets.</p></div></li></ul></li></ul>
+<section class="why">
+<h2>Why the property split matters</h2>
+<p>A judgment against LLC 1 could put all three of its properties at risk. LLC 2 holds Property 4 separately, which may limit its exposure to claims against LLC 1.</p>
+<p class="callout">Confirm each property’s owner against its recorded deed.</p>
+</section>
+<section class="notes">
+<h2>Check before relying on it</h2>
+<ul>
+<li><strong>Asset protection trusts depend on state law.</strong> Only some states allow one that also benefits the person who funds it, and Illinois is not one of them: a creditor can reach whatever the trust could pay that person. <a href="https://www.ilga.gov/documents/legislation/ilcs/documents/076000030K505.htm" target="_blank" rel="noopener">760 ILCS 3/505</a>, <a href="https://www.alperlaw.com/wp-content/uploads/charts/dapt-states-2026.pdf" target="_blank" rel="noopener">2026 state chart (Alper Law)</a>.</li>
+<li><strong>A revocable trust does not block your own creditors.</strong> In Illinois its property stays open to their claims during your lifetime. <a href="https://www.ilga.gov/documents/legislation/ilcs/documents/076000030K505.htm" target="_blank" rel="noopener">760 ILCS 3/505</a>.</li>
+<li><strong>An ILIT only works if the insured gives up control of the policy.</strong> Keeping any “incident of ownership” brings the payout back into the taxable estate. <a href="https://www.law.cornell.edu/uscode/text/26/2042" target="_blank" rel="noopener">26 U.S.C. § 2042</a>.</li>
+<li><strong>Retirement accounts pass by beneficiary form.</strong> Keep those forms current. <a href="https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-beneficiary" target="_blank" rel="noopener">IRS, beneficiaries</a>.</li>
+<li><strong>Ask the lender before moving a mortgaged home into an LLC.</strong> Federal law protects certain transfers into a living trust from due-on-sale clauses, and LLC transfers are not on that list. <a href="https://www.law.cornell.edu/uscode/text/12/1701j-3" target="_blank" rel="noopener">12 U.S.C. § 1701j-3</a>.</li>
+</ul>
+<p class="credit">Related: <a href="/retirement/planning/family_trust_structure.html">Family Trust Structure</a></p>
+<p class="credit">Chart adapted from <a href="https://www.instagram.com/p/DhIjCdrB0xv/" target="_blank" rel="noopener">@marcusegiebor (Trust Access Firm), Instagram, December 19, 2026</a>, labelled there as AI content. The notes above were added for this page. Educational only, not legal or tax advice.</p>
+</section>
+<footer>© 2026</footer>
+</main>
+
+  <script>
+    // Curtains wipe transition (vanilla). Intercepts only plain left-clicks
+    // on same-origin links: no modifiers, no middle-click, no target=_blank,
+    // no anchor-only or download links. Reduced motion: instant navigation.
+    (function () {
+      var wipe = document.querySelector(".wipe");
+      if (!wipe) return;
+
+      function reveal() {
+        document.documentElement.classList.remove("wipe-in");
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { requestAnimationFrame(reveal); });
+      } else {
+        requestAnimationFrame(reveal);
+      }
+      // bfcache restore: a page left covered must come back uncovered.
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) {
+          wipe.classList.remove("cover");
+          document.documentElement.classList.remove("wipe-in");
+        }
+      });
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      document.addEventListener("click", function (event) {
+        if (event.defaultPrevented || event.button !== 0
+            || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (wipe.classList.contains("cover")) return;
+        var a = event.target && event.target.closest ? event.target.closest("a") : null;
+        if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+        var href = a.getAttribute("href");
+        if (!href || href.charAt(0) === "#") return;
+        var url;
+        try { url = new URL(href, location.href); } catch (err) { return; }
+        if (url.origin !== location.origin) return;
+        if (url.pathname === location.pathname && url.search === location.search) return;
+        event.preventDefault();
+        try { sessionStorage.setItem("bm-wipe", "1"); } catch (err) {}
+        var done = false;
+        function go() { if (!done) { done = true; location.href = url.href; } }
+        var fallback = setTimeout(go, 600);
+        var last = wipe.children[wipe.children.length - 1];
+        if (last) {
+          last.addEventListener("transitionend", function () { clearTimeout(fallback); go(); }, { once: true });
+        }
+        wipe.classList.add("cover");
+      });
+    })();
+  </script>
+</body>
+</html>
