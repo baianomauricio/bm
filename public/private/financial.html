@@ -76,7 +76,7 @@ th button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;pad
 .note{color:var(--mut);font-size:13px}
 
 #pos-pager[hidden]{display:none}
-@media (max-width:600px){#posstrip{grid-auto-columns:100%}.poscard{min-width:0;gap:8px;padding:10px}.poscard .right{flex:0 1 auto;min-width:0}.poscard .val{font-size:14px}.poscard .sub{white-space:normal}}
+@media (max-width:600px){#posstrip{grid-auto-columns:100%}.poscard{min-width:0;gap:8px;padding:10px;display:grid;grid-template-columns:32px minmax(0,1fr) auto}.poscard .badge{flex:none;width:32px;height:32px;font-size:11px}.poscard .mid{min-width:0}.poscard .nm{white-space:normal;overflow-wrap:anywhere}.poscard .right{min-width:0;text-align:right}.poscard .val{font-size:13px;white-space:normal;overflow-wrap:anywhere}.poscard .sub{white-space:normal;font-size:11px}}
 #gate{max-width:26rem;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
 #gate label{display:block;font-weight:600;margin-bottom:8px}
 #gate input{width:100%;font-size:1rem;padding:10px 12px;border-radius:8px}
