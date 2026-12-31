@@ -22,6 +22,7 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 | `/finance/fdic_insurance_limits.html` | History of FDIC Insurance Limits - sourced timeline of U.S. deposit insurance limits, from $2,500 in 1934 to $250,000 today |
 | `/automotive/maintenance_costs.html` | Car maintenance costs and Tesla business lines - Consumer Reports' 2023 maintenance and repair cost chart, plus an illustrated breakdown of Tesla's business lines |
 | `/retirement/planning/family_trust_structure.html` | Family Trust Structure - ownership, management, succession and separate business risks; grantor, family trust, holding company and separate LLCs diagram (source: The Marathon Group) |
+| `/retirement/planning/family_wealth_structure.html` | Family Wealth Structure - flowchart of trusts, holding company, LLCs, accounts and insurance, with verification notes (adapted from a @marcusegiebor Instagram post) |
 | `/technical/iphone_tips.html` | iPhone Tips - security, storage, hidden codes, Wi-Fi troubleshooting and a Pi-hole + Nextcloud home-server guide, collected from saved posts |
 | `/technical/mac_tips.html` | Mac Tips - privacy, trackpad and Finder settings for a new MacBook, collected from saved posts |
 | `/technical/whatsapp_tips.html` | WhatsApp Tips - two-step verification security PIN how-to and document-sharing caution |
@@ -49,6 +50,7 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 - https://www.baianomauricio.com/finance/fdic_insurance_limits.html (History of FDIC Insurance Limits)
 - https://www.baianomauricio.com/automotive/maintenance_costs.html (Car maintenance costs and Tesla business lines)
 - https://www.baianomauricio.com/retirement/planning/family_trust_structure.html (Family Trust Structure reference)
+- https://www.baianomauricio.com/retirement/planning/family_wealth_structure.html (Family Wealth Structure flowchart)
 - https://www.baianomauricio.com/technical/iphone_tips.html (iPhone Tips reference)
 - https://www.baianomauricio.com/technical/mac_tips.html (Mac Tips reference)
 - https://www.baianomauricio.com/technical/whatsapp_tips.html (WhatsApp Tips reference)
