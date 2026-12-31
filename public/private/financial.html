@@ -100,11 +100,11 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
 </head>
 <body>
 <div id="gate" hidden><form id="gate-form" autocomplete="off"><label for="passphrase">Passphrase</label><input type="password" id="passphrase" autocomplete="current-password" autocapitalize="none" spellcheck="false"><button type="submit" id="unlock">Unlock</button><p class="error" id="error" role="alert"></p></form></div><div id="fin" hidden>
-<header><div class="topbar"><span class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,16 16,2 26,8" fill="#222"/><polygon points="16,16 26,8 28,20" fill="#444"/><polygon points="16,16 28,20 20,29" fill="#777"/><polygon points="16,16 20,29 8,27" fill="#a8c3a0"/><polygon points="16,16 8,27 3,15" fill="#188038"/><polygon points="16,16 3,15 8,5" fill="#5da86e"/><polygon points="16,16 8,5 16,2" fill="#333"/></svg> Financial Project</span><span class="seg" role="group" aria-label="Sections"><button type="button" id="view-chart" aria-pressed="true">Chart</button><button type="button" id="view-pos" aria-pressed="true">Positions</button><button type="button" id="view-tx" aria-pressed="true">Transactions</button><button type="button" id="view-an" aria-pressed="false">Analysis</button></span><span class="actions"><button type="button" id="back">← Private home</button> <button type="button" id="settings-btn" aria-expanded="false" aria-controls="settings">Settings</button> <button type="button" id="lock">Lock</button></span></div><h1>Financial Dashboard</h1><sub id="payload-note"></sub><br><sub>Local only — files never leave this machine. Drop one or more confirmations CSVs; adding more appends and dedups on order+reference.</sub></header>
+<header><div class="topbar"><span class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,16 16,2 26,8" fill="#222"/><polygon points="16,16 26,8 28,20" fill="#444"/><polygon points="16,16 28,20 20,29" fill="#777"/><polygon points="16,16 20,29 8,27" fill="#a8c3a0"/><polygon points="16,16 8,27 3,15" fill="#188038"/><polygon points="16,16 3,15 8,5" fill="#5da86e"/><polygon points="16,16 8,5 16,2" fill="#333"/></svg> Financial Project</span><span class="seg" role="group" aria-label="Sections"><button type="button" id="view-chart" aria-pressed="true">Chart</button><button type="button" id="view-pos" aria-pressed="true">Positions</button><button type="button" id="view-tx" aria-pressed="true">Transactions</button><button type="button" id="view-an" aria-pressed="false">Analysis</button></span><span class="actions"><button type="button" id="back">← Private home</button> <button type="button" id="settings-btn" aria-expanded="false" aria-controls="settings">Settings</button> <button type="button" id="lock">Lock</button></span></div><h1>Financial Dashboard</h1><sub id="payload-note"></sub><br><sub>Local only — files never leave this machine. Drop transactions CSV, positions snapshot CSV, prices JSON, logos JSON, lot-relief CSV, or classifications JSON; adding more appends and dedups on order+reference.</sub></header>
 <main>
 <div id="settings-overlay" hidden></div>
 <section id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
-  <div class="drawer-head"><div><h3 id="settings-title">Settings</h3><p class="note">Session only · Lock clears everything</p></div>
+  <div class="drawer-head"><div><h3 id="settings-title">Settings</h3><p class="note">Session only · Lock clears loaded data; display preferences stay for this session (idle lock resets to 5m)</p></div>
   <button type="button" id="settings-close" aria-label="Close settings">✕</button></div>
   <p class="eyebrow">Your data</p>
   <div id="drop">⬆ Drop files here<br><span class="note">Transactions CSV · Positions snapshot CSV · Prices JSON · Logos JSON · Lot-relief CSV · Classifications JSON<br>Read in your browser only, never uploaded.</span><input type="file" id="file" accept=".csv,.json" multiple hidden></div>
@@ -446,6 +446,7 @@ function drawValueChart(){
     }
   }
   if(!daily.length&&!pts.length&&rows.length){
+    window._finEstimate=true;
     const qty={}, lastPx={}; let cash=0;
     const sorted=[...rows].sort((a,b)=>(a.trade_date||"").localeCompare(b.trade_date||""));
     for(const r of sorted){ const sym=(r.symbol||"").toUpperCase(), q=num(r.quantity), p=num(r.price);
@@ -504,6 +505,7 @@ function drawValueChart(){
       b.setAttribute("aria-pressed",String(!!valueLayers[k]));
       b.style.borderColor=kinds2[k]; if(valueLayers[k]){b.style.background=kinds2[k];b.style.color="#fff";}
       b.onclick=()=>{valueLayers[k]=!valueLayers[k];drawValueChart();}; legend2.appendChild(b); }
+    if(window._finEstimate)legend2.appendChild(el("span","note","Includes holdings valued at last trade price (estimate \u2014 no price history)"));
     return;
   }
   if(!pts.length&&!invested.length&&!daily.length){
@@ -796,9 +798,13 @@ function derivePositions(){
   }
   const snap=new Map(), snapCash=new Map();
   for(const r of snapshotRows){
-    const b=r.broker||broker||"", sym=(r.symbol||"").toUpperCase(); if(!sym)continue;
+    let b=r.broker||broker||""; const sym=(r.symbol||"").toUpperCase(); if(!sym)continue;
     if(sym==="CASH"){ snapCash.set(b,num(r.quantity)??num(r.market_value)); continue; }
     if(broker&&b&&b!==broker)continue;
+    if(!b){ const same=[...new Set([...map.values()].filter(x=>x.symbol===sym).map(x=>x.broker).filter(Boolean))];
+      const any=[...new Set(allRows.filter(x=>!x._deleted).map(x=>x.broker||"").filter(Boolean))];
+      if(same.length===1)b=same[0]; else if(!same.length&&any.length===1)b=any[0]; }
+    if(b&&map.has(key("",sym))&&!map.has(key(b,sym))){ const bp=map.get(key("",sym)); map.delete(key("",sym)); bp.broker=b; map.set(key(b,sym),bp); }
     snap.set(key(b,sym),r);
     if(!map.has(key(b,sym)))map.set(key(b,sym),{broker:b,symbol:sym,qty:0,lots:[],row:r});
   }
@@ -808,7 +814,7 @@ function derivePositions(){
     const snapQty=s?num(s.quantity):null;
     const lp=latestPrice(pos.symbol);
     const price=(lp?lp.price:null)||(s&&num(s.price))||lastPrice[pos.symbol]||null;
-    const traded=allRows.some(r=>!r._deleted&&(r.symbol||"").toUpperCase()===pos.symbol&&(r.broker||"")===(pos.broker||"")&&["BUY","SELL","TRANSFER","SPLIT","ASSIGN","EXERCISE"].some(k=>r._type.startsWith(k)));
+    const traded=allRows.some(r=>!r._deleted&&(r.symbol||"").toUpperCase()===pos.symbol&&((r.broker||"")===(pos.broker||"")||!(r.broker||"")||!(pos.broker||""))&&["BUY","SELL","TRANSFER","SPLIT","ASSIGN","EXERCISE"].some(k=>r._type.startsWith(k)));
     const effQty=(pos.qty===0&&snapQty&&!traded)?snapQty:pos.qty;
     const mv=(s&&num(s.market_value)!==null&&pos.qty===0&&!traded)?num(s.market_value):price!==null?effQty*price*mult(pos.symbol):((s&&num(s.market_value))??null);
     const fifoBasis=pos.lots&&pos.lots.length?pos.lots.reduce((sum,l)=>sum+l.qty*l.price,0)*mult(pos.symbol):null;
@@ -816,7 +822,7 @@ function derivePositions(){
     const c=classifyRow(pos.row,lastPrice).c||{};
     out.push({...pos,qty:effQty,snapQty,price,mv,basis,
       gain:(mv!==null&&basis!==null)?mv-basis:null,
-      diff:(snapQty!==null&&pos.qty!==0&&Math.abs(snapQty-pos.qty)>0.0001)?snapQty-pos.qty:null,
+      diff:(snapQty!==null&&traded&&Math.abs(snapQty-pos.qty)>0.0001)?snapQty-pos.qty:null,
       label:c.label||"—",sector:c.sector||"—",industry:c.industry||"—",style:c.style,size:c.size});
   }
   if(snapCash.has("")&&cash.size===1){const only=[...cash.keys()][0]; if(!snapCash.has(only))snapCash.set(only,snapCash.get("")); snapCash.delete("");}
@@ -1230,7 +1236,7 @@ function drawManage(){ const p=$("manage-panel"); p.textContent=""; if(!manageOn
   mk("Find near-duplicates",()=>{ const seen2={}, out=[];
     for(const r of allRows){ if(r._deleted)continue;
       const k=[r.trade_date,(r.symbol||"").toUpperCase(),r.quantity,r.settlement_amount].join("|");
-      if(seen2[k])out.push(k+" (refs "+(seen2[k].reference_number||"?")+" / "+(r.reference_number||"?")+")"); else seen2[k]=r; }
+      if(seen2[k])out.push([r.trade_date,(r.symbol||"").toUpperCase(),prefs.hidevalues==="on"?"\u2022\u2022\u2022":r.quantity,money(num(r.settlement_amount))].join("|")+" (refs "+(seen2[k].reference_number||"?")+" / "+(r.reference_number||"?")+")"); else seen2[k]=r; }
     const d=el("div","note",out.length?out.length+" near-duplicate group(s): "+out.slice(0,20).join(" \u00b7 "):"No near-duplicates found.");
     p.appendChild(d); });
   const dl=(name,text)=>{ const a=document.createElement("a");
@@ -1293,7 +1299,7 @@ document.addEventListener("keydown",e=>{
     if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
   }});
-$("clear-loaded").onclick=async()=>{allRows=[];seen=new Set();snapshotRows=[];snapshotAsOf="";snapshotsByDate={};
+$("clear-loaded").onclick=async()=>{allRows=[];seen=new Set();snapshotRows=[];snapshotAsOf="";snapshotsByDate={};yearDefaultApplied=false;
   lotOverrides=[];logos={};prices={};loadedFiles=[];dupDetails=[];txMonth="";drawLoaded();$("settings-source").textContent="";render();await loadEmbedded();};
 $("pos-prev").onclick=()=>{posPage--;drawPositions();};
 $("pos-next").onclick=()=>{posPage++;drawPositions();};
