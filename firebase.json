@@ -50,7 +50,7 @@
           },
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; connect-src 'none'; img-src data:; font-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'sha256-s5hLS+o76P2Q3XUuAMu5tC7gmuKuVBe9/m7pal/ZE34=' 'sha256-NCM27X2JcSY6vIGAogsj7hm5MAbwSa4kuRDF61wmdEg='"
+            "value": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; connect-src 'none'; img-src data:; font-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'sha256-s5hLS+o76P2Q3XUuAMu5tC7gmuKuVBe9/m7pal/ZE34=' 'sha256-2onxfnXRI6UJM+W0HpYiPf7p6VCYyciv2pVvyJi3oRA='"
           }
         ],
         "source": "/private/**"
@@ -83,7 +83,7 @@
           },
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; connect-src 'none'; img-src data:; font-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-s5hLS+o76P2Q3XUuAMu5tC7gmuKuVBe9/m7pal/ZE34=' 'sha256-NCM27X2JcSY6vIGAogsj7hm5MAbwSa4kuRDF61wmdEg='"
+            "value": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; connect-src 'none'; img-src data:; font-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-s5hLS+o76P2Q3XUuAMu5tC7gmuKuVBe9/m7pal/ZE34=' 'sha256-2onxfnXRI6UJM+W0HpYiPf7p6VCYyciv2pVvyJi3oRA='"
           }
         ],
         "source": "/private/projects.html"
