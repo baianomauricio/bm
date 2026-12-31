@@ -94,6 +94,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
 #value-chart{min-height:560px}
 #value-chart svg{width:100%;height:auto;display:block}
 .chart-foot{border-top:1px solid #eee;margin-top:14px;padding-top:10px}
+.heatmap{width:100%;overflow-x:auto}.hm-row{display:flex;gap:3px;align-items:center;margin:2px 0}.hm-year{flex:0 0 44px;font-size:12px;color:#777}.hm-month{flex:1;display:flex;gap:2px}.hm-cell{flex:1;min-width:8px;height:16px;border-radius:3px;background:#eee;border:0;padding:0;cursor:pointer}.hm-cell:focus-visible{outline:2px solid #222;outline-offset:1px}.hm-head{display:flex;gap:3px}.hm-head span{flex:1;text-align:center;font-size:11px;color:#777}
 </style>
 </head>
 <body>
@@ -163,6 +164,7 @@ header .actions button{background:var(--card);color:var(--ink);border:1px solid 
       <select id="an-size" aria-label="Size filter"><option value="">All sizes</option><option>Large</option><option>Mid</option><option>Small</option></select>
       <select id="an-sector" aria-label="Sector filter"><option value="">All sectors</option></select>
     </div>
+    <div id="an-heatmap"></div>
     <div id="an-summary"></div>
     <div id="an-cards"></div>
   </section>
@@ -231,7 +233,7 @@ function lock(){
   destroyCharts(); dayFilter=""; posPage=0; $("day-clear").hidden=true; $("day-clear").textContent=""; $("pos-pager").hidden=true; $("pos-count").textContent="";
   try{sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("fin-cols");}catch(e){}
   allRows=[]; seen=new Set(); loadedFiles=[]; dupDetails=[]; manageOn=false; undoStack=[]; window._finChart=null; drawLoaded(); const _t=$("toast"); if(_t)_t.remove(); snapshotRows=[]; snapshotAsOf=""; lotOverrides=[]; logos={}; $("settings").hidden=true; $("settings-overlay").hidden=true; $("settings-btn").setAttribute("aria-expanded","false"); showPos=true; showTx=true; showAn=false; showChart=true; valueRange={preset:"All",start:"",end:""}; try{sessionStorage.removeItem("fin-sections");sessionStorage.removeItem("fin-prefs");}catch(e){} applySections(); classifications={}; $("style-agg").textContent=""; $("pies").replaceChildren(); $("style-note").textContent=""; sessionKeyBytes=null;
-  $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("value-chart").textContent=""; $("value-legend").textContent=""; $("value-chart").textContent=""; $("an-cards").textContent=""; $("an-summary").textContent=""; snapshotsByDate={}; prices={}; $("flows").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
+  $("rows").replaceChildren(); $("posrows").replaceChildren(); $("posstrip").replaceChildren(); $("value-chart").textContent=""; $("value-legend").textContent=""; $("value-chart").textContent=""; $("an-cards").textContent=""; $("an-heatmap").textContent=""; hmMode="count"; hmYears="2020"; $("an-summary").textContent=""; snapshotsByDate={}; prices={}; $("flows").replaceChildren(); $("poshead").replaceChildren(); $("pos-note").textContent=""; $("pos-asof").textContent=""; $("cards").replaceChildren(); $("months").replaceChildren();
   $("sugg").replaceChildren(); $("sugg").hidden=true; for(const id of["type","year","broker"]){const s=$(id);s.textContent="";s.appendChild(new Option("All "+id+"s",""));} $("count").textContent=""; $("payload-note").textContent=""; $("q").value=""; $("file").value="";
   visibleCols=new Set(COLUMNS.map(c=>c.id)); sortId=null; page=0; $("colpanel").hidden=true;
   $("app").hidden=true;
@@ -994,7 +996,61 @@ function bucketOf(p){
   if(/^[A-Z]{5}X$/.test(s)||/mutual fund/.test(desc))return "Mutual funds";
   return "Stocks";
 }
-function drawAnalysis(){
+let hmMode="count", hmYears="2020";
+function drawHeatmap(){
+  const host=$("an-heatmap"); host.textContent="";
+  const broker=$("broker").value;
+  const rows=allRows.filter(r=>!r._deleted&&r.trade_date&&(!broker||(r.broker||"")===broker));
+  const colors={BUY:"#188038",SELL:"#b3261e",DEPOSIT:"#234f86",WITHDRAWAL:"#7b1fa2",OTHER:"#999"};
+  const kind=r=>["BUY","SELL","DEPOSIT","WITHDRAWAL"].includes(r._type)?r._type:"OTHER";
+  const cells={};
+  for(const r of rows){ const d=new Date(r.trade_date+"T00:00:00Z");
+    const wk=Math.floor((d.getUTCDate()-1)/7);
+    const k=d.getUTCFullYear()+"-"+d.getUTCMonth()+"-"+wk;
+    cells[k]=cells[k]||{total:0,vol:0,by:{},dates:[]};
+    const amt=Math.abs(num(r.settlement_amount)??num(r.principal_amount)??0);
+    cells[k].total++; cells[k].vol+=amt;
+    cells[k].by[kind(r)]=(cells[k].by[kind(r)]||0)+(hmMode==="volume"?amt:1);
+    cells[k].dates.push(r.trade_date); }
+  const maxV=Math.max(1,...Object.values(cells).map(c=>hmMode==="volume"?c.vol:c.total));
+  const ctl=el("div","controls","");
+  for(const [label,val] of [["Count","count"],["$ volume","volume"]]){
+    const b=el("button","",label); b.type="button"; b.setAttribute("aria-pressed",String(hmMode===val));
+    b.onclick=()=>{hmMode=val;drawHeatmap();}; ctl.appendChild(b); }
+  for(const [label,val] of [["All years","all"],["2020+","2020"],["Last 5","last5"]]){
+    const b=el("button","",label); b.type="button"; b.setAttribute("aria-pressed",String(hmYears===val));
+    b.onclick=()=>{hmYears=val;drawHeatmap();}; ctl.appendChild(b); }
+  host.appendChild(el("h3","","Transaction activity"));
+  host.appendChild(ctl);
+  const wrap=el("div","heatmap","");
+  const head=el("div","hm-head",""); head.appendChild(el("span","",""));
+  for(const m of ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"])head.appendChild(el("span","",m));
+  wrap.appendChild(head);
+  const nowY=new Date().getFullYear();
+  const y0=hmYears==="all"?2005:hmYears==="2020"?2020:nowY-4;
+  for(let y=nowY;y>=y0;y--){
+    const row=el("div","hm-row",""); row.appendChild(el("span","hm-year",String(y)));
+    for(let m=0;m<12;m++){ const mb=el("div","hm-month","");
+      for(let w=0;w<5;w++){ const c=cells[y+"-"+m+"-"+w];
+        const b=el("button","hm-cell",""); b.type="button";
+        if(c){ const sorted=Object.entries(c.by).sort((a,b2)=>b2[1]-a[1]);
+          const dom=sorted[0][0];
+          const inten=0.25+0.75*((hmMode==="volume"?c.vol:c.total)/maxV);
+          b.style.background=colors[dom]; b.style.opacity=String(inten);
+          if(sorted.length>1)b.style.boxShadow="inset -4px 0 0 "+colors[sorted[1][0]];
+          const breakdown=sorted.map(([k,v])=>k+" "+(hmMode==="volume"?(prefs.hidevalues==="on"?"$\u2022\u2022\u2022":money(v)):v)).join(", ");
+          b.title=y+"-"+String(m+1).padStart(2,"0")+" week "+(w+1)+": "+c.total+" transactions ("+breakdown+")";
+          b.setAttribute("aria-label",b.title);
+          b.onclick=()=>{ dayFilter=""; $("q").value=y+"-"+String(m+1).padStart(2,"0");
+            showTx=true; applySections(); page=0; drawTable(); drawPositions(); };
+        } else { b.disabled=true; b.setAttribute("aria-hidden","true"); }
+        mb.appendChild(b); }
+      row.appendChild(mb); }
+    wrap.appendChild(row); }
+  host.appendChild(wrap);
+  host.appendChild(el("p","note","Weekly cells in month blocks; darker = more "+(hmMode==="volume"?"dollar volume":"transactions")+". Green buys, red sells, blue deposits, purple withdrawals, grey other. Click a cell to filter Transactions to that month."));
+}
+function drawAnalysis(){ drawHeatmap();
   const host=$("an-cards"); host.textContent="";
   const positions=derivePositions();
   drawAnalysisSummary(positions);
