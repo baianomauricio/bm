@@ -1010,7 +1010,7 @@ function drawHeatmap(){
     cells[k]=cells[k]||{total:0,vol:0,by:{},dates:[]};
     const amt=Math.abs(num(r.settlement_amount)??num(r.principal_amount)??0);
     cells[k].total++; cells[k].vol+=amt;
-    cells[k].by[kind(r)]=(cells[k].by[kind(r)]||0)+(hmMode==="volume"?amt:1);
+    cells[k].by[kind(r)]=cells[k].by[kind(r)]||{n:0,vol:0}; cells[k].by[kind(r)].n++; cells[k].by[kind(r)].vol+=amt;
     cells[k].dates.push(r.trade_date); }
   const maxV=Math.max(1,...Object.values(cells).map(c=>hmMode==="volume"?c.vol:c.total));
   const ctl=el("div","controls","");
@@ -1033,13 +1033,13 @@ function drawHeatmap(){
     for(let m=0;m<12;m++){ const mb=el("div","hm-month","");
       for(let w=0;w<5;w++){ const c=cells[y+"-"+m+"-"+w];
         const b=el("button","hm-cell",""); b.type="button";
-        if(c){ const sorted=Object.entries(c.by).sort((a,b2)=>b2[1]-a[1]);
+        if(c){ const metric=v=>hmMode==="volume"?v.vol:v.n; const sorted=Object.entries(c.by).sort((a,b2)=>metric(b2[1])-metric(a[1]));
           const dom=sorted[0][0];
           const inten=0.25+0.75*((hmMode==="volume"?c.vol:c.total)/maxV);
           b.style.background=colors[dom]; b.style.opacity=String(inten);
           if(sorted.length>1)b.style.boxShadow="inset -4px 0 0 "+colors[sorted[1][0]];
-          const breakdown=sorted.map(([k,v])=>k+" "+(hmMode==="volume"?(prefs.hidevalues==="on"?"$\u2022\u2022\u2022":money(v)):v)).join(", ");
-          b.title=y+"-"+String(m+1).padStart(2,"0")+" week "+(w+1)+": "+c.total+" transactions ("+breakdown+")";
+          const mask=prefs.hidevalues==="on"; const breakdown=sorted.map(([k,v])=>k+" "+v.n+" ("+(mask?"$\u2022\u2022\u2022":money(v.vol))+")").join(", ");
+          b.title=y+"-"+String(m+1).padStart(2,"0")+" week "+(w+1)+": "+breakdown+" \u2014 total "+c.total+" transactions, "+(mask?"$\u2022\u2022\u2022":money(c.vol));
           b.setAttribute("aria-label",b.title);
           b.onclick=()=>{ dayFilter=""; $("q").value=y+"-"+String(m+1).padStart(2,"0");
             showTx=true; applySections(); page=0; drawTable(); drawPositions(); };
