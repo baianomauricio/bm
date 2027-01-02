@@ -20,6 +20,7 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 | `/finance/stocks/sp500_large_down_days.html` | S&P 500 Number of Large Down Days - year-by-year heatmap of large S&P 500 declines from 1950 through December 24, 2026 |
 | `/finance/stocks/tax_control_triangle.html` | The Tax Control Triangle - taxable, tax-deferred and tax-free buckets diagram with a worked $180k example (source: retirement-planning seminar slide, owner's photographs) |
 | `/finance/fdic_insurance_limits.html` | History of FDIC Insurance Limits - sourced timeline of U.S. deposit insurance limits, from $2,500 in 1934 to $250,000 today |
+| `/finance/fund_comparison.html` | Fund Comparison - SPAXX, VUSXX, FDRXX, SWVXX, STRC and TRBCX side by side: yield, expense ratio, minimum, price risk, returns and holdings (sources on page, checked 2027-01-01) |
 | `/automotive/maintenance_costs.html` | Car maintenance costs and Tesla business lines - Consumer Reports' 2023 maintenance and repair cost chart, plus an illustrated breakdown of Tesla's business lines |
 | `/retirement/planning/family_trust_structure.html` | Family Trust Structure - ownership, management, succession and separate business risks; grantor, family trust, holding company and separate LLCs diagram (source: The Marathon Group) |
 | `/retirement/planning/family_wealth_structure.html` | Family Wealth Structure - flowchart of trusts, holding company, LLCs, accounts and insurance, with verification notes (adapted from a @marcusegiebor Instagram post) |
@@ -48,6 +49,7 @@ This site is the personal member of a three-site collection: [mauriciosilva.com]
 - https://www.baianomauricio.com/finance/stocks/tax_control_triangle.html (The Tax Control Triangle reference)
 - https://www.baianomauricio.com/finance/stocks/sp500_large_down_days.html (S&P 500 Number of Large Down Days)
 - https://www.baianomauricio.com/finance/fdic_insurance_limits.html (History of FDIC Insurance Limits)
+- https://www.baianomauricio.com/finance/fund_comparison.html (Fund comparison)
 - https://www.baianomauricio.com/automotive/maintenance_costs.html (Car maintenance costs and Tesla business lines)
 - https://www.baianomauricio.com/retirement/planning/family_trust_structure.html (Family Trust Structure reference)
 - https://www.baianomauricio.com/retirement/planning/family_wealth_structure.html (Family Wealth Structure flowchart)
