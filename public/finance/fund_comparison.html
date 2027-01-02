@@ -49,7 +49,8 @@
     .price { font-size: .75rem; color: #555; margin-top: 10px; }
     .price span { display: block; font-size: 2.2rem; font-weight: 600; color: #222; letter-spacing: -.01em; margin-right: 2px; white-space: nowrap; }
     .meta { font-size: .75rem; color: #555; }
-    .btn { display: block; text-align: center; margin: 14px 0; padding: 8px 10px; border: 1px solid #222; border-radius: 999px; font-size: .85rem; color: #222; text-decoration: none; }
+    .btn { display: inline-block; align-self: start; margin: 10px 0; padding: 10px 2px; font-size: .85rem; color: #1a4f9c; text-decoration: none; }
+    .btn:hover, .btn:focus-visible { text-decoration: underline; }
     .btn:hover { background: #222; color: #fff; }
     .card ul { list-style: none; font-size: .8rem; }
     .card li { display: flex; gap: 8px; padding: 3px 0; }
@@ -179,7 +180,7 @@
   <p class="price"><span>12.08%</span> <button type="button" class="tip" data-tip="strcyield" aria-expanded="false">dividend yield</button></p>
   <p class="meta asof">12.00% rate &divide; $99.30 close, Dec 31, 2026</p>
   <p class="meta">About <strong><span class="earn" data-y="12.0847">$1,208</span></strong> a year on <span class="bal">$10,000</span></p>
-  <a class="btn" href="https://www.strategy.com/stretch" target="_blank" rel="noopener">Strategy page &#8599;</a>
+  <a class="btn" aria-label="STRC source page" href="https://www.strategy.com/stretch" target="_blank" rel="noopener">Strategy page &#8599;</a>
   <ul><li class="off"><span class="no" role="img" aria-label="No">&#10005;</span><span>Government money market fund</span></li><li class="off"><span class="no" role="img" aria-label="No">&#10005;</span><span>No minimum to invest</span></li><li class="off"><span class="no" role="img" aria-label="No">&#10005;</span><span>Mostly direct U.S. Treasuries</span></li><li class="off"><span class="no" role="img" aria-label="No">&#10005;</span><span>Aims for a stable $1.00 price</span></li></ul>
    <p class="meta">No fund fee (a stock, not a fund) (as of Dec 31, 2026)</p>
    <p class="meta risk">Risk: price can fall (52-week low $71.25), the rate can be lowered, and dividends are paid only if declared.</p>
@@ -191,7 +192,7 @@
   <p class="price"><span>4.19%</span> <button type="button" class="tip" data-tip="sec" aria-expanded="false">7-day SEC yield</button></p>
   <p class="meta asof">as of Dec 31, 2026</p>
   <p class="meta">About <strong><span class="earn" data-y="4.19">$419</span></strong> a year on <span class="bal">$10,000</span></p>
-  <a class="btn" href="https://investor.vanguard.com/investment-products/mutual-funds/profile/vusxx" target="_blank" rel="noopener">Vanguard fund page &#8599;</a>
+  <a class="btn" aria-label="VUSXX source page" href="https://investor.vanguard.com/investment-products/mutual-funds/profile/vusxx" target="_blank" rel="noopener">Vanguard fund page &#8599;</a>
   <ul><li class="on"><span class="yes" role="img" aria-label="Yes">&#10003;</span><span>Government money market fund</span></li><li class="off"><span class="no" role="img" aria-label="No">&#10005;</span><span>No minimum to invest</span></li><li class="on"><span class="yes" role="img" aria-label="Yes">&#10003;</span><span>Mostly direct U.S. Treasuries</span></li><li class="on"><span class="yes" role="img" aria-label="Yes">&#10003;</span><span>Aims for a stable $1.00 price</span></li></ul>
    <p class="meta">Expense ratio 0.07% a year (as of Dec 18, 2026)</p>
    <p class="meta risk">Risk: aims for a stable $1.00 price — not guaranteed, not FDIC insured.</p>
@@ -203,7 +204,7 @@
   <p class="price"><span>4.06%</span> <button type="button" class="tip" data-tip="sec" aria-expanded="false">7-day SEC yield</button></p>
   <p class="meta asof">as of Dec 31, 2026</p>
   <p class="meta">About <strong><span class="earn" data-y="4.06">$406</span></strong> a year on <span class="bal">$10,000</span></p>
-  <a class="btn" href="https://www.schwabassetmanagement.com/products/swvxx" target="_blank" rel="noopener">Schwab fund page &#8599;</a>
+  <a class="btn" aria-label="SWVXX source page" href="https://www.schwabassetmanagement.com/products/swvxx" target="_blank" rel="noopener">Schwab fund page &#8599;</a>
   <ul><li class="off"><span class="no" role="img" aria-label="No">&#10005;</span><span>Government money market fund</span></li><li class="on"><span class="yes" role="img" aria-label="Yes">&#10003;</span><span>No minimum to invest</span></li><li class="off"><span class="no" role="img" aria-label="No">&#10005;</span><span>Mostly direct U.S. Treasuries</span></li><li class="on"><span class="yes" role="img" aria-label="Yes">&#10003;</span><span>Aims for a stable $1.00 price</span></li></ul>
    <p class="meta">Expense ratio 0.34% a year (as of Dec 31, 2026)</p>
    <p class="meta risk">Risk: aims for a stable $1.00 price — not guaranteed, not FDIC insured.</p>
@@ -215,7 +216,7 @@
   <p class="price"><span>3.90%</span> <button type="button" class="tip" data-tip="sec" aria-expanded="false">7-day SEC yield</button></p>
   <p class="meta asof">as of Dec 31, 2026</p>
   <p class="meta">About <strong><span class="earn" data-y="3.9">$390</span></strong> a year on <span class="bal">$10,000</span></p>
-  <a class="btn" href="https://fundresearch.fidelity.com/mutual-funds/summary/316067107" target="_blank" rel="noopener">Fidelity fund page &#8599;</a>
+  <a class="btn" aria-label="FDRXX source page" href="https://fundresearch.fidelity.com/mutual-funds/summary/316067107" target="_blank" rel="noopener">Fidelity fund page &#8599;</a>
   <ul><li class="on"><span class="yes" role="img" aria-label="Yes">&#10003;</span><span>Government money market fund</span></li><li class="on"><span class="yes" role="img" aria-label="Yes">&#10003;</span><span>No minimum to invest</span></li><li class="off"><span class="no" role="img" aria-label="No">&#10005;</span><span>Mostly direct U.S. Treasuries</span></li><li class="on"><span class="yes" role="img" aria-label="Yes">&#10003;</span><span>Aims for a stable $1.00 price</span></li></ul>
    <p class="meta">Expense ratio 0.35% a year (as of Dec 31, 2026)</p>
    <p class="meta risk">Risk: aims for a stable $1.00 price — not guaranteed, not FDIC insured.</p>
@@ -227,7 +228,7 @@
   <p class="price"><span>3.83%</span> <button type="button" class="tip" data-tip="sec" aria-expanded="false">7-day SEC yield</button></p>
   <p class="meta asof">as of Dec 31, 2026</p>
   <p class="meta">About <strong><span class="earn" data-y="3.83">$383</span></strong> a year on <span class="bal">$10,000</span></p>
-  <a class="btn" href="https://fundresearch.fidelity.com/mutual-funds/summary/31617H102" target="_blank" rel="noopener">Fidelity fund page &#8599;</a>
+  <a class="btn" aria-label="SPAXX source page" href="https://fundresearch.fidelity.com/mutual-funds/summary/31617H102" target="_blank" rel="noopener">Fidelity fund page &#8599;</a>
   <ul><li class="on"><span class="yes" role="img" aria-label="Yes">&#10003;</span><span>Government money market fund</span></li><li class="on"><span class="yes" role="img" aria-label="Yes">&#10003;</span><span>No minimum to invest</span></li><li class="off"><span class="no" role="img" aria-label="No">&#10005;</span><span>Mostly direct U.S. Treasuries</span></li><li class="on"><span class="yes" role="img" aria-label="Yes">&#10003;</span><span>Aims for a stable $1.00 price</span></li></ul>
    <p class="meta">Expense ratio 0.42% a year (as of Dec 31, 2026)</p>
    <p class="meta risk">Risk: aims for a stable $1.00 price — not guaranteed, not FDIC insured.</p>
@@ -240,7 +241,7 @@
   <p class="meta asof">Paid Dec 15, 2026 · NAV $156.92 (Dec 31, 2026) · 2026 return &minus;6.73%</p>
    <p class="meta">A distribution is not a yield: it lowers the share price by about the amount paid and may be taxable. Not annualized.</p>
   <p class="meta">About <strong><span class="earn" data-y="23.5534">$2,355</span></strong> distribution on <span class="bal">$10,000</span> if a $36.96/share payout repeated (one-off, Dec 15, 2026 — not income or yield)</p>
-  <a class="btn" href="https://www.troweprice.com/personal-investing/tools/fund-research/TRBCX" target="_blank" rel="noopener">T. Rowe Price page &#8599;</a>
+  <a class="btn" aria-label="TRBCX source page" href="https://www.troweprice.com/personal-investing/tools/fund-research/TRBCX" target="_blank" rel="noopener">T. Rowe Price page &#8599;</a>
   <ul><li class="off"><span class="no" role="img" aria-label="No">&#10005;</span><span>Government money market fund</span></li><li class="off"><span class="no" role="img" aria-label="No">&#10005;</span><span>No minimum to invest</span></li><li class="off"><span class="no" role="img" aria-label="No">&#10005;</span><span>Mostly direct U.S. Treasuries</span></li><li class="off"><span class="no" role="img" aria-label="No">&#10005;</span><span>Aims for a stable $1.00 price</span></li></ul>
    <p class="meta">Expense ratio 0.70% a year (as of Dec 31, 2026)</p>
    <p class="meta risk">Risk: follows the stock market — value moves daily, can fall.</p>
